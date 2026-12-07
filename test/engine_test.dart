@@ -1,6 +1,13 @@
+import 'dart:async';
+
+import 'package:chesspro/core/providers.dart';
+import 'package:chesspro/data/chesscom.dart';
 import 'package:chesspro/engine/engine.dart';
+import 'package:chesspro/features/games/review_controller.dart';
 import 'package:chesspro/training/engine_review.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart' hide Evaluation;
+import 'package:shared_preferences/shared_preferences.dart';
 
 /// Answers with prepared scores, in order.
 class FakeEngine implements Engine {
@@ -18,7 +25,60 @@ class FakeEngine implements Engine {
   void dispose() {}
 }
 
+/// Never answers until disposed, like a search in progress.
+class SlowEngine implements Engine {
+  final _answer = Completer<Evaluation>();
+
+  @override
+  Future<Evaluation> evaluate(String fen, {required int depth}) =>
+      _answer.future;
+
+  @override
+  void dispose() {
+    if (!_answer.isCompleted) {
+      _answer.completeError(const EngineFailure('The engine stopped.'));
+    }
+  }
+}
+
+const game = ImportedGame(
+  url: 'new',
+  ended: 0,
+  white: true,
+  score: 1,
+  opponent: 'someone',
+  rating: 1000,
+  opponentRating: 1000,
+  speed: 'blitz',
+  moves: 'e4 e5',
+);
+
 void main() {
+  test('clearing the data stops analysis and forgets reviews', () async {
+    SharedPreferences.setMockInitialValues({
+      'reviews': '{"old":[[0,null,null]]}',
+    });
+    final prefs = await SharedPreferences.getInstance();
+    final container = ProviderContainer(
+      overrides: [
+        prefsProvider.overrideWithValue(prefs),
+        engineFactoryProvider.overrideWithValue(SlowEngine.new),
+      ],
+    );
+    addTearDown(container.dispose);
+    container.listen(reviewProvider, (_, _) {});
+
+    final run = container.read(reviewProvider.notifier).analyse([game]);
+    expect(container.read(reviewProvider).running, game.url);
+
+    await prefs.remove('reviews');
+    container.read(dataEpochProvider.notifier).bump();
+    expect(container.read(reviewProvider).reviews, isEmpty);
+    expect(container.read(reviewProvider).running, isNull);
+    await run;
+    expect(prefs.getString('reviews'), isNull);
+  });
+
   test('reads exact scores only', () {
     expect(parseInfo('info depth 9 score cp -34 nodes 5 pv e2e4')!.cp, -34);
     expect(parseInfo('info depth 9 score mate 3 pv a1a2')!.mate, 3);

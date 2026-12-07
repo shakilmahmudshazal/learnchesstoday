@@ -75,5 +75,10 @@ class StockfishWorker implements Engine {
   void dispose() {
     _worker?.terminate();
     _worker = null;
+    // A terminated worker never answers, so end the wait here.
+    final pending = _pending;
+    if (pending != null && !pending.isCompleted) {
+      pending.completeError(const EngineFailure('The engine stopped.'));
+    }
   }
 }

@@ -53,7 +53,9 @@ class ReviewController extends Notifier<ReviewState> {
 
   @override
   ReviewState build() {
-    ref.onDispose(() => _engine?.dispose());
+    // Also runs before a rebuild, which stops any analysis in progress.
+    ref.onDispose(cancel);
+    ref.watch(dataEpochProvider);
     final raw = ref.watch(prefsProvider).getString(_key);
     if (raw == null) return const ReviewState();
     try {
@@ -90,6 +92,8 @@ class ReviewController extends Notifier<ReviewState> {
   /// Analyses every game given that has no review yet.
   Future<void> analyse(List<ImportedGame> games) async {
     if (state.running != null) return;
+    // Unmounted once the data has been cleared; nothing may be written then.
+    final started = ref;
     final queue = [
       for (final g in games)
         if (!state.reviews.containsKey(g.url)) g,
@@ -105,28 +109,34 @@ class ReviewController extends Notifier<ReviewState> {
             'Engine analysis is only available in the web app.',
           );
         }
-        void progress(int done, int total) => state = ReviewState(
-          reviews: reviews,
-          running: game.url,
-          done: done,
-          total: total,
-          queued: queue.length - i - 1,
-        );
+        void progress(int done, int total) {
+          if (!started.mounted) return;
+          state = ReviewState(
+            reviews: reviews,
+            running: game.url,
+            done: done,
+            total: total,
+            queued: queue.length - i - 1,
+          );
+        }
+
         progress(0, game.sans.length + 1);
         final review = await reviewGame(
           engine,
           game.sans,
           onProgress: progress,
-          cancelled: () => _cancel,
+          cancelled: () => _cancel || !started.mounted,
         );
+        if (!started.mounted) return;
         final entries = [...reviews.entries, MapEntry(game.url, review)];
         reviews = Map.fromEntries(
           entries.skip(entries.length > _kept ? entries.length - _kept : 0),
         );
         await _save(reviews);
       }
-      state = ReviewState(reviews: reviews);
+      if (started.mounted) state = ReviewState(reviews: reviews);
     } on Object catch (e) {
+      if (!started.mounted) return;
       _engine?.dispose();
       _engine = null;
       final message = _cancel

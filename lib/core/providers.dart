@@ -262,6 +262,7 @@ class UserDataNotifier extends Notifier<UserData> {
     state = const UserData({}, Stats());
     ref.invalidate(myCoursesProvider);
     ref.invalidate(handleProvider);
+    ref.read(dataEpochProvider.notifier).bump();
   }
 
   void save(String courseId, CourseProgress progress, {int points = 0}) {
@@ -334,4 +335,15 @@ class HandleNotifier extends Notifier<String?> {
     unawaited(ref.read(repositoryProvider).setHandle(handle ?? ''));
     unawaited(ref.read(userDataProvider.notifier).pushHandle(handle ?? ''));
   }
+}
+
+/// Changes when the data on this device is cleared, so that anything holding
+/// some of it in memory can start again.
+final dataEpochProvider = NotifierProvider<DataEpoch, int>(DataEpoch.new);
+
+class DataEpoch extends Notifier<int> {
+  @override
+  int build() => 0;
+
+  void bump() => state++;
 }
