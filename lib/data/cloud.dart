@@ -3,15 +3,25 @@ import 'progress.dart';
 
 typedef CloudData = ({Map<String, CourseProgress> courses, Stats stats});
 
+/// A sign-in problem with a message fit to show.
+class AuthFailure implements Exception {
+  const AuthFailure(this.message);
+  final String message;
+}
+
 /// Everything the app needs from a server. The app runs fully without one.
 abstract class Cloud {
   Stream<CloudUser?> get users;
   CloudUser? get currentUser;
-  Future<void> signIn();
+  Future<void> signInWithGoogle();
+  Future<void> signInWithEmail(String email, String password);
+  Future<void> createAccount(String name, String email, String password);
+  Future<void> resetPassword(String email);
   Future<void> signOut();
 
-  /// Removes the account and everything stored for it.
-  Future<void> deleteAccount();
+  /// Removes the account and everything stored for it. Email accounts must
+  /// give their password again.
+  Future<void> deleteAccount({String? password});
 
   Future<CloudData> pull(String uid);
   Future<void> pushCourse(String uid, String courseId, CourseProgress progress);

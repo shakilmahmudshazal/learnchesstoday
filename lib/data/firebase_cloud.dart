@@ -12,23 +12,71 @@ class FirebaseCloud implements Cloud {
 
   static CloudUser? _user(User? u) => u == null
       ? null
-      : CloudUser(u.uid, u.displayName ?? 'Player', u.email ?? '');
+      : CloudUser(
+          u.uid,
+          (u.displayName ?? '').isEmpty ? 'Player' : u.displayName!,
+          u.email ?? '',
+          usesPassword: u.providerData.any((p) => p.providerId == 'password'),
+        );
 
   @override
-  Stream<CloudUser?> get users => _auth.authStateChanges().map(_user);
+  Stream<CloudUser?> get users => _auth.userChanges().map(_user);
 
   @override
   CloudUser? get currentUser => _user(_auth.currentUser);
 
+  static String _message(String code) => switch (code) {
+    'invalid-credential' ||
+    'wrong-password' ||
+    'user-not-found' => 'That email and password do not match.',
+    'email-already-in-use' =>
+      'An account with that email already exists. Sign in instead.',
+    'weak-password' => 'Choose a stronger password.',
+    'invalid-email' => 'That email address is not valid.',
+    'too-many-requests' => 'Too many attempts. Try again later.',
+    'user-disabled' => 'This account has been disabled.',
+    'network-request-failed' => 'No connection. Try again.',
+    'operation-not-allowed' => 'This sign-in method is not enabled.',
+    _ => 'Sign-in did not complete.',
+  };
+
+  static Future<T> _guard<T>(Future<T> Function() task) async {
+    try {
+      return await task();
+    } on FirebaseAuthException catch (e) {
+      debugPrint('Auth error: ${e.code}');
+      throw AuthFailure(_message(e.code));
+    }
+  }
+
   @override
-  Future<void> signIn() async {
+  Future<void> signInWithGoogle() => _guard(() async {
     final google = GoogleAuthProvider();
     if (kIsWeb) {
       await _auth.signInWithPopup(google);
     } else {
       await _auth.signInWithProvider(google);
     }
-  }
+  });
+
+  @override
+  Future<void> signInWithEmail(String email, String password) => _guard(
+    () => _auth.signInWithEmailAndPassword(email: email, password: password),
+  );
+
+  @override
+  Future<void> createAccount(String name, String email, String password) =>
+      _guard(() async {
+        final result = await _auth.createUserWithEmailAndPassword(
+          email: email,
+          password: password,
+        );
+        await result.user!.updateDisplayName(name);
+      });
+
+  @override
+  Future<void> resetPassword(String email) =>
+      _guard(() => _auth.sendPasswordResetEmail(email: email));
 
   @override
   Future<void> signOut() => _auth.signOut();
@@ -41,15 +89,20 @@ class FirebaseCloud implements Cloud {
       _db.collection('leaderboard');
 
   @override
-  Future<void> deleteAccount() async {
+  Future<void> deleteAccount({String? password}) async {
     final user = _auth.currentUser!;
     // Sign in again first, so deleting cannot fail half way for a stale login.
-    final google = GoogleAuthProvider();
-    if (kIsWeb) {
-      await user.reauthenticateWithPopup(google);
-    } else {
-      await user.reauthenticateWithProvider(google);
-    }
+    await _guard(() async {
+      if (password != null) {
+        await user.reauthenticateWithCredential(
+          EmailAuthProvider.credential(email: user.email!, password: password),
+        );
+      } else if (kIsWeb) {
+        await user.reauthenticateWithPopup(GoogleAuthProvider());
+      } else {
+        await user.reauthenticateWithProvider(GoogleAuthProvider());
+      }
+    });
     final mine = await _community.where('authorId', isEqualTo: user.uid).get();
     final progress = await _userDoc(user.uid).collection('courses').get();
     for (final doc in [...mine.docs, ...progress.docs]) {

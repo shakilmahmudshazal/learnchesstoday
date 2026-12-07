@@ -137,6 +137,7 @@ class UserDataNotifier extends Notifier<UserData> {
   /// Set once this device and the server agree; nothing is pushed before then,
   /// so a fresh device can never overwrite saved progress.
   String? _syncedUid;
+  String? _syncingUid;
 
   LocalRepository get _local => ref.read(repositoryProvider);
   Cloud? get _cloud => ref.read(cloudProvider);
@@ -157,8 +158,9 @@ class UserDataNotifier extends Notifier<UserData> {
     await Future<void>.value();
     if (user == null) {
       _syncedUid = null;
+      _syncingUid = null;
       ref.read(syncStateProvider.notifier).set(SyncState.off);
-    } else if (user.uid != _syncedUid) {
+    } else if (user.uid != _syncedUid && user.uid != _syncingUid) {
       await sync(user.uid);
     }
   }
@@ -166,6 +168,7 @@ class UserDataNotifier extends Notifier<UserData> {
   Future<void> sync(String uid) async {
     final status = ref.read(syncStateProvider.notifier);
     status.set(SyncState.syncing);
+    _syncingUid = uid;
     try {
       // Another account's data must not leak into this one.
       if (_local.owner != null && _local.owner != uid) await reset();
@@ -192,6 +195,8 @@ class UserDataNotifier extends Notifier<UserData> {
     } on Object catch (e) {
       debugPrint('Sync failed: $e');
       status.set(SyncState.failed);
+    } finally {
+      _syncingUid = null;
     }
   }
 

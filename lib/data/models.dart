@@ -53,6 +53,7 @@ class BoardEntry {
 }
 
 class CloudUser {
-  const CloudUser(this.uid, this.name, this.email);
+  const CloudUser(this.uid, this.name, this.email, {this.usesPassword = false});
   final String uid, name, email;
+  final bool usesPassword;
 }

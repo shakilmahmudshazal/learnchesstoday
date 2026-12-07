@@ -10,7 +10,7 @@ Live at https://learnchesstoday.web.app
 - Spaced repetition (FSRS) with a review queue, XP and daily streaks.
 - Search by name or by moves.
 - Create courses by pasting PGN or playing moves; publish them.
-- Google sign-in, cross-device sync and an opt-in leaderboard.
+- Google and email sign-in, cross-device sync and an opt-in leaderboard.
 
 ## Run and check
     flutter pub get
@@ -24,7 +24,6 @@ Live at https://learnchesstoday.web.app
     firebase deploy --only hosting,firestore:rules
 
 ## Setup still needed
-- Enable Google sign-in: Firebase console, Authentication, Sign-in method.
 - Android and iOS apps are not registered in Firebase; there, the app keeps
   progress on the device only.
 

@@ -9,8 +9,9 @@ class PrivacyScreen extends StatelessWidget {
     'Without an account':
         'Your progress, streak and courses are stored only in this browser.',
     'With an account':
-        'Signing in with Google gives us your name and email address, held by '
-        'Firebase Authentication. Your progress, XP and streak are stored '
+        'Signing in with Google or with email gives us your name and email '
+        'address, held by Firebase Authentication, which also handles '
+        'passwords. Your progress, XP and streak are stored '
         'in Google Cloud Firestore so they follow you between devices.',
     'What others can see':
         'Nothing, unless you choose to. Publishing a course shows the course '

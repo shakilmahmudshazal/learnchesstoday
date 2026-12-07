@@ -4,7 +4,9 @@ import 'package:go_router/go_router.dart';
 
 import '../../core/providers.dart';
 import '../../core/widgets.dart';
+import '../../data/cloud.dart';
 import '../../data/models.dart';
+import 'email_form.dart';
 
 class AccountScreen extends ConsumerStatefulWidget {
   const AccountScreen({super.key});
@@ -33,6 +35,8 @@ class _AccountScreenState extends ConsumerState<AccountScreen> {
     setState(() => _busy = true);
     try {
       await task();
+    } on AuthFailure catch (e) {
+      if (mounted) showMessage(context, e.message);
     } on Object catch (e) {
       debugPrint('$e');
       if (mounted) showMessage(context, failure);
@@ -63,7 +67,7 @@ class _AccountScreenState extends ConsumerState<AccountScreen> {
     _name.clear();
   }, 'Could not leave the leaderboard.');
 
-  Future<void> _delete() async {
+  Future<void> _delete(CloudUser user) async {
     final ok = await confirm(
       context,
       title: 'Delete your account?',
@@ -73,9 +77,17 @@ class _AccountScreenState extends ConsumerState<AccountScreen> {
           'undone.',
       action: 'Delete everything',
     );
-    if (!ok) return;
+    if (!ok || !mounted) return;
+    String? password;
+    if (user.usesPassword) {
+      password = await showDialog<String>(
+        context: context,
+        builder: (_) => const _PasswordDialog(),
+      );
+      if (password == null || password.isEmpty || !mounted) return;
+    }
     await _run(() async {
-      await ref.read(cloudProvider)!.deleteAccount();
+      await ref.read(cloudProvider)!.deleteAccount(password: password);
       await ref.read(userDataProvider.notifier).reset();
     }, 'Could not delete the account. Try again.');
   }
@@ -106,12 +118,21 @@ class _AccountScreenState extends ConsumerState<AccountScreen> {
           else if (user == null) ...[
             const Text('Sign in to keep your progress across devices.'),
             const SizedBox(height: 8),
-            FilledButton(
+            OutlinedButton.icon(
               onPressed: _busy
                   ? null
-                  : () => _run(cloud.signIn, 'Sign-in did not complete.'),
-              child: const Text('Sign in with Google'),
+                  : () => _run(
+                      cloud.signInWithGoogle,
+                      'Sign-in did not complete.',
+                    ),
+              icon: const Icon(Icons.login),
+              label: const Text('Continue with Google'),
             ),
+            const Padding(
+              padding: EdgeInsets.symmetric(vertical: 12),
+              child: Text('or use your email', textAlign: TextAlign.center),
+            ),
+            const EmailForm(),
           ] else ...[
             Text(user.name, style: text.titleLarge),
             Text(user.email),
@@ -167,7 +188,7 @@ class _AccountScreenState extends ConsumerState<AccountScreen> {
                   child: const Text('Sign out'),
                 ),
                 TextButton(
-                  onPressed: _busy ? null : _delete,
+                  onPressed: _busy ? null : () => _delete(user),
                   child: const Text('Delete account'),
                 ),
               ],
@@ -182,4 +203,42 @@ class _AccountScreenState extends ConsumerState<AccountScreen> {
       ),
     );
   }
+}
+
+class _PasswordDialog extends StatefulWidget {
+  const _PasswordDialog();
+
+  @override
+  State<_PasswordDialog> createState() => _PasswordDialogState();
+}
+
+class _PasswordDialogState extends State<_PasswordDialog> {
+  final _password = TextEditingController();
+
+  @override
+  void dispose() {
+    _password.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) => AlertDialog(
+    title: const Text('Enter your password'),
+    content: TextField(
+      controller: _password,
+      obscureText: true,
+      autofocus: true,
+      onSubmitted: (v) => Navigator.pop(context, v),
+    ),
+    actions: [
+      TextButton(
+        onPressed: () => Navigator.pop(context),
+        child: const Text('Cancel'),
+      ),
+      FilledButton(
+        onPressed: () => Navigator.pop(context, _password.text),
+        child: const Text('Delete account'),
+      ),
+    ],
+  );
 }
