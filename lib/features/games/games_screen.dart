@@ -288,7 +288,7 @@ class _GamesScreenState extends ConsumerState<GamesScreen> {
       Text('Stockfish analysis', style: text.titleLarge),
       if (analysed == 0)
         const Text(
-          'The engine runs in your browser. Open a game to analyse '
+          'The engine runs on your device. Open a game to analyse '
           'it, or analyse your latest ten together.',
         )
       else ...[

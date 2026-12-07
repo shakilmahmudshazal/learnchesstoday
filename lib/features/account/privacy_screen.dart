@@ -7,15 +7,16 @@ class PrivacyScreen extends StatelessWidget {
 
   static const _sections = {
     'Without an account':
-        'Your progress, streak and courses are stored only in this browser.',
+        'Your progress, streak and courses are stored only on this device or '
+        'browser.',
     'With an account':
         'Signing in with Google or with email gives us your name and email '
         'address, held by Firebase Authentication, which also handles '
         'passwords. Your progress, XP and streak are stored '
         'in Google Cloud Firestore so they follow you between devices.',
     'Chess.com games':
-        'If you enter a Chess.com username, your browser asks Chess.com for '
-        'that player\'s public games. The games stay in this browser. When '
+        'If you enter a Chess.com username, the app asks Chess.com for '
+        'that player\'s public games. The games stay on your device. When '
         'you are signed in, only the username is saved to your account. '
         'This site is not affiliated with Chess.com.',
     'What others can see':
@@ -27,11 +28,16 @@ class PrivacyScreen extends StatelessWidget {
         'The Account page deletes your account, progress, leaderboard entry '
         'and published courses.',
     'Engine analysis':
-        'Stockfish runs inside your browser; your games are not sent anywhere '
-        'for analysis. Stockfish and Stockfish.js are free software under '
-        'the GNU GPL version 3. Source: github.com/nmrugg/stockfish.js and '
-        'github.com/official-stockfish/Stockfish. This app\'s own source: '
+        'Stockfish runs on your device; your games are not sent anywhere for '
+        'analysis. Stockfish, Stockfish.js and multistockfish are free '
+        'software under the GNU GPL version 3. Source: '
+        'github.com/official-stockfish/Stockfish, '
+        'github.com/nmrugg/stockfish.js and '
+        'github.com/lichess-org/dart-multistockfish. This app\'s own source: '
         'github.com/shakilmahmudshazal/learnchesstoday.',
+    'Android updates':
+        'The Android app asks GitHub whether a newer version exists, and '
+        'downloads it only when you press Update.',
     'Credits':
         'Opening names and moves come from lichess-org/chess-openings, '
         'released into the public domain (CC0). Coach notes are drafts '

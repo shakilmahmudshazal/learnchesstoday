@@ -1,5 +1,14 @@
 import 'package:firebase_core/firebase_core.dart';
 
+/// Android app identifiers, public in the same way.
+const androidFirebaseOptions = FirebaseOptions(
+  apiKey: 'AIzaSyASbAaf0uRWtITUK3mFrOpfroPGKWk06_0',
+  appId: '1:608173454079:android:d152df32682da694c9d2ca',
+  messagingSenderId: '608173454079',
+  projectId: 'learnchesstoday',
+  storageBucket: 'learnchesstoday.firebasestorage.app',
+);
+
 /// Web app identifiers. These are public by design; access is controlled by
 /// firestore.rules.
 const webFirebaseOptions = FirebaseOptions(

@@ -15,7 +15,7 @@ final engineFactoryProvider = Provider<Engine? Function()>(
   (ref) => createEngine,
 );
 
-final engineAvailableProvider = Provider<bool>((ref) => kIsWeb);
+final engineAvailableProvider = Provider<bool>((ref) => engineSupported);
 
 class ReviewState {
   const ReviewState({
@@ -106,7 +106,7 @@ class ReviewController extends Notifier<ReviewState> {
         final engine = _engine ??= ref.read(engineFactoryProvider)();
         if (engine == null) {
           throw const EngineFailure(
-            'Engine analysis is only available in the web app.',
+            'Engine analysis is not available on this device.',
           );
         }
         void progress(int done, int total) {

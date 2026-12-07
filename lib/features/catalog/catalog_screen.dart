@@ -10,6 +10,7 @@ import '../../core/providers.dart';
 import '../../data/catalog.dart';
 import '../review/review_screen.dart';
 import '../trainer/board.dart';
+import '../update/update_card.dart';
 import 'filters.dart';
 import 'move_search.dart';
 
@@ -103,6 +104,7 @@ class _CatalogScreenState extends ConsumerState<CatalogScreen> {
               '${data.stats.xp} XP',
             ),
             const SizedBox(height: 12),
+            const UpdateCard(),
             if (due > 0)
               Card(
                 child: ListTile(

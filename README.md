@@ -21,9 +21,14 @@ Live at https://learnchesstoday.web.app
 ## Android
 
 [Download the APK](https://github.com/shakilmahmudshazal/learnchesstoday/releases/latest/download/learnchesstoday.apk).
-It does not yet include sign-in, sync, community, leaderboard or engine review;
-those are web only. It is signed with a debug key, so it is for sideloading,
-not for an app store.
+It includes Google and email sign-in and Stockfish game review, and offers
+newer releases from inside the app. It is signed with a debug key, so it is for
+sideloading, not for an app store. Updates install only over a build signed with
+the same key.
+
+To release: raise `version` in `pubspec.yaml` and `appVersion` in
+`lib/data/updates.dart`, then attach the APK, named `learnchesstoday.apk`, to a
+GitHub release tagged `v<version>`.
 
 Build it with `flutter build apk --release --obfuscate --split-debug-info=build/symbols`.
 

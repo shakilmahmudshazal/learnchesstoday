@@ -7,6 +7,9 @@ import '../../core/providers.dart';
 import '../../core/widgets.dart';
 import '../../data/cloud.dart';
 import '../../data/models.dart';
+import '../../data/updates.dart';
+import '../update/update_card.dart';
+import '../update/update_providers.dart';
 import 'email_form.dart';
 
 class AccountScreen extends ConsumerStatefulWidget {
@@ -91,6 +94,19 @@ class _AccountScreenState extends ConsumerState<AccountScreen> {
       await ref.read(cloudProvider)!.deleteAccount(password: password);
       await ref.read(userDataProvider.notifier).reset();
     }, 'Could not delete the account. Try again.');
+  }
+
+  Future<void> _checkUpdate() async {
+    ref.invalidate(updateProvider);
+    String? message;
+    try {
+      if (await ref.read(updateProvider.future) == null) {
+        message = 'You have the latest version.';
+      }
+    } on UpdateFailure catch (e) {
+      message = e.message;
+    }
+    if (message != null && mounted) showMessage(context, message);
   }
 
   @override
@@ -217,6 +233,18 @@ class _AccountScreenState extends ConsumerState<AccountScreen> {
                 ),
             ],
           ),
+          if (ref.watch(updatesSupportedProvider)) ...[
+            const Divider(height: 32),
+            Text('App version $appVersion', style: text.titleMedium),
+            const UpdateCard(),
+            Align(
+              alignment: Alignment.centerLeft,
+              child: TextButton(
+                onPressed: _checkUpdate,
+                child: const Text('Check for updates'),
+              ),
+            ),
+          ],
           const SizedBox(height: 24),
           TextButton(
             onPressed: () => context.go('/privacy'),

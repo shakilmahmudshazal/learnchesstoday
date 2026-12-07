@@ -14,12 +14,17 @@ Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
   final prefs = await SharedPreferences.getInstance();
 
-  // Only the web app is registered so far. If the server cannot be reached the
-  // app still works, with progress kept on the device.
+  // Web and Android are registered. If the server cannot be reached the app
+  // still works, with progress kept on the device.
+  final options = kIsWeb
+      ? webFirebaseOptions
+      : defaultTargetPlatform == TargetPlatform.android
+      ? androidFirebaseOptions
+      : null;
   Cloud? cloud;
-  if (kIsWeb) {
+  if (options != null) {
     try {
-      await Firebase.initializeApp(options: webFirebaseOptions);
+      await Firebase.initializeApp(options: options);
       cloud = FirebaseCloud();
     } on Object catch (e) {
       debugPrint('Firebase unavailable: $e');
