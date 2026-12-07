@@ -19,6 +19,7 @@ class ChessBoard extends StatefulWidget {
     this.arrow,
     this.hintSquare,
     this.wrongSquare,
+    this.badge,
     this.showCoordinates = true,
     this.onMove,
   });
@@ -29,6 +30,9 @@ class ChessBoard extends StatefulWidget {
   final MoveSquares? arrow;
   final String? hintSquare;
   final String? wrongSquare;
+
+  /// A mark shown at the corner of one square.
+  final ({String square, Widget child})? badge;
   final bool showCoordinates;
 
   /// Null makes the board read-only.
@@ -110,6 +114,26 @@ class _ChessBoardState extends State<ChessBoard> {
                       size,
                     ),
                   ),
+                ),
+              if (widget.badge != null)
+                Builder(
+                  builder: (_) {
+                    final at = _center(widget.badge!.square, size);
+                    final mark = size * 0.42;
+                    // Over the top right corner, but never off the board.
+                    return Positioned(
+                      left: math.min(
+                        at.dx + size / 2 - mark * 0.6,
+                        box.maxWidth - mark,
+                      ),
+                      top: math.max(at.dy - size / 2 - mark * 0.4, 0),
+                      width: mark,
+                      height: mark,
+                      child: IgnorePointer(
+                        child: FittedBox(child: widget.badge!.child),
+                      ),
+                    );
+                  },
                 ),
             ],
           );

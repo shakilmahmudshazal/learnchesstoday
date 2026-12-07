@@ -7,9 +7,12 @@ import 'package:go_router/go_router.dart';
 import '../../core/providers.dart';
 import '../../core/widgets.dart';
 import '../../data/chesscom.dart';
+import '../../training/engine_review.dart';
 import '../../training/game_analysis.dart';
+import '../../training/move_grades.dart';
 import 'game_view.dart';
 import 'games_providers.dart';
+import 'quality_badge.dart';
 import 'review_controller.dart';
 
 class GamesScreen extends ConsumerStatefulWidget {
@@ -256,15 +259,17 @@ class _GamesScreenState extends ConsumerState<GamesScreen> {
     if (!ref.watch(engineAvailableProvider)) return const [];
     final state = ref.watch(reviewProvider);
     final recent = [for (final r in reports.take(10)) r.game];
-    var analysed = 0, blunders = 0, mistakes = 0;
+    var analysed = 0;
     var accuracy = 0.0;
+    final counts = {for (final q in MoveQuality.values) q: 0};
     for (final r in reports) {
       final review = state.reviews[r.game.url];
       if (review == null) continue;
       analysed++;
       accuracy += review.accuracy(white: r.game.white);
-      for (final ply in review.slips(white: r.game.white)) {
-        review.loss(ply) >= 30 ? blunders++ : mistakes++;
+      final moves = gradeMoves(review, r.game.sans, bookPlies: r.bookPlies);
+      for (final e in countQualities(moves, white: r.game.white).entries) {
+        counts[e.key] = counts[e.key]! + e.value;
       }
     }
     final waiting = recent
@@ -278,12 +283,24 @@ class _GamesScreenState extends ConsumerState<GamesScreen> {
           'The engine runs in your browser. Open a game to analyse '
           'it, or analyse your latest ten together.',
         )
-      else
+      else ...[
         Text(
-          '$analysed games analysed: $blunders blunders, $mistakes '
-          'mistakes, estimated accuracy '
-          '${(accuracy / analysed).toStringAsFixed(0)}',
+          '$analysed games analysed, estimated accuracy '
+          '${(accuracy / analysed).toStringAsFixed(1)}. Your moves:',
         ),
+        const SizedBox(height: 8),
+        Wrap(
+          spacing: 8,
+          runSpacing: 8,
+          children: [
+            for (final q in MoveQuality.values)
+              Chip(
+                avatar: QualityBadge(q),
+                label: Text('${q.label} ${counts[q]}'),
+              ),
+          ],
+        ),
+      ],
       const SizedBox(height: 8),
       if (state.running != null) ...[
         LinearProgressIndicator(

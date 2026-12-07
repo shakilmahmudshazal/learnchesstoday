@@ -1,3 +1,6 @@
+import 'package:chesspro/features/games/eval_bar.dart';
+import 'package:chesspro/features/games/eval_graph.dart';
+import 'package:chesspro/features/games/review_panel.dart';
 import 'package:chesspro/core/app.dart';
 import 'package:chesspro/core/providers.dart';
 import 'package:chesspro/features/catalog/catalog_screen.dart';
@@ -216,6 +219,8 @@ void main() {
     SharedPreferences.setMockInitialValues({
       'handle': 'me',
       'games': '{"handle":"me","syncedAt":$now,"games":[$games]}',
+      'reviews2':
+          '{"u0":[${List.filled(4, '[20,null,null,null,null]').join(',')}]}',
     });
     final prefs = await SharedPreferences.getInstance();
     await tester.pumpWidget(
@@ -230,8 +235,6 @@ void main() {
     await tester.pumpAndSettle();
     GoRouter.of(tester.element(find.byType(CatalogScreen))).go('/games');
     await tester.pumpAndSettle();
-    expect(find.text('Analyse 10 recent games'), findsOneWidget);
-
     final list = find.byType(ListView).last;
     final scrollable = tester.state<ScrollableState>(
       find.descendant(of: list, matching: find.byType(Scrollable)).first,
@@ -240,5 +243,30 @@ void main() {
     await tester.pumpAndSettle();
     expect(scrollable.position.pixels, greaterThan(200));
     expect(tester.takeException(), isNull);
+    expect(find.text('Analyse 9 recent games'), findsOneWidget);
+
+    // A reviewed game shows the graph, the stats and the move list, on wide
+    // and narrow screens.
+    for (final size in const [Size(1200, 800), Size(380, 700)]) {
+      tester.view.physicalSize = size;
+      await tester.pumpAndSettle();
+      await tester.scrollUntilVisible(
+        find.text('vs P0 (950)'),
+        200,
+        scrollable: find.descendant(
+          of: list,
+          matching: find.byType(Scrollable),
+        ),
+      );
+      await tester.tap(find.text('vs P0 (950)'));
+      await tester.pumpAndSettle();
+      expect(find.byType(EvalBar), findsOneWidget);
+      expect(find.byType(EvalGraph), findsOneWidget);
+      expect(find.byType(ReviewStats), findsOneWidget);
+      expect(find.byType(MoveList), findsOneWidget);
+      expect(tester.takeException(), isNull);
+      await tester.tap(find.byType(BackButton).last);
+      await tester.pumpAndSettle();
+    }
   });
 }

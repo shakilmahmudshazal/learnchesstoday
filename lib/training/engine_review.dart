@@ -3,11 +3,23 @@ import 'dart:math';
 import '../chess/position.dart';
 import '../engine/engine.dart';
 
-enum MoveQuality { good, best, inaccuracy, mistake, blunder }
+/// Best first.
+enum MoveQuality {
+  brilliant,
+  great,
+  best,
+  excellent,
+  good,
+  book,
+  inaccuracy,
+  mistake,
+  miss,
+  blunder,
+}
 
 /// A position's score from White's point of view.
 class Score {
-  const Score({this.cp, this.mate, this.best});
+  const Score({this.cp, this.mate, this.best, this.secondCp, this.secondMate});
 
   final int? cp;
 
@@ -15,6 +27,12 @@ class Score {
   /// the winner: positive for White.
   final int? mate;
   final String? best;
+  final int? secondCp, secondMate;
+
+  /// The score had the second best move been played instead.
+  Score? get second => secondCp == null && secondMate == null
+      ? null
+      : Score(cp: secondCp, mate: secondMate);
 
   /// White's winning chance from 0 to 100.
   double get winning {
@@ -31,12 +49,14 @@ class Score {
     return '${pawns > 0 ? '+' : ''}${pawns.toStringAsFixed(1)}';
   }
 
-  List<Object?> toJson() => [cp, mate, best];
+  List<Object?> toJson() => [cp, mate, best, secondCp, secondMate];
 
   factory Score.fromJson(List<dynamic> j) => Score(
     cp: (j[0] as num?)?.toInt(),
     mate: (j[1] as num?)?.toInt(),
     best: j[2] as String?,
+    secondCp: (j[3] as num?)?.toInt(),
+    secondMate: (j[4] as num?)?.toInt(),
   );
 }
 
@@ -56,30 +76,27 @@ class GameReview {
     return max(0, lost);
   }
 
-  MoveQuality quality(int ply, String playedUci) {
-    if (scores[ply].best == playedUci) return MoveQuality.best;
-    final lost = loss(ply);
-    if (lost >= 30) return MoveQuality.blunder;
-    if (lost >= 20) return MoveQuality.mistake;
-    if (lost >= 10) return MoveQuality.inaccuracy;
-    return MoveQuality.good;
-  }
-
   /// This app's estimate from 0 to 100; other sites calculate it differently.
-  double accuracy({required bool white}) {
+  /// [from] and [to] limit the estimate to part of the game.
+  double accuracy({required bool white, int from = 0, int? to}) {
     var total = 0.0;
     var count = 0;
-    for (var i = white ? 0 : 1; i < plies; i += 2) {
+    for (var i = from; i < min(to ?? plies, plies); i++) {
+      if (i.isEven != white) continue;
       total += (103.1668 * exp(-0.04354 * loss(i)) - 3.1669).clamp(0, 100);
       count++;
     }
     return count == 0 ? 100 : total / count;
   }
 
-  /// Plies where one side lost at least [threshold] points.
-  List<int> slips({required bool white, double threshold = 20}) => [
+  /// The winning chance of whoever moves at [ply], in the position [at].
+  double chanceFor(int ply, Score at) =>
+      ply.isEven ? at.winning : 100 - at.winning;
+
+  /// Plies where one side lost more than [threshold] points.
+  List<int> slips({required bool white, double threshold = 10}) => [
     for (var i = white ? 0 : 1; i < plies; i += 2)
-      if (loss(i) >= threshold) i,
+      if (loss(i) > threshold) i,
   ];
 }
 
@@ -114,6 +131,8 @@ Future<GameReview> reviewGame(
           cp: e.cp == null ? null : e.cp! * sign,
           mate: e.mate == null ? null : e.mate! * sign,
           best: e.best,
+          secondCp: e.secondCp == null ? null : e.secondCp! * sign,
+          secondMate: e.secondMate == null ? null : e.secondMate! * sign,
         ),
       );
     }

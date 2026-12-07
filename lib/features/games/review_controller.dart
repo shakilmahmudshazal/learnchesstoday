@@ -45,7 +45,7 @@ final reviewProvider = NotifierProvider<ReviewController, ReviewState>(
 
 /// Analyses games one at a time and remembers the results on this device.
 class ReviewController extends Notifier<ReviewState> {
-  static const _key = 'reviews';
+  static const _key = 'reviews2';
   static const _kept = 50;
 
   Engine? _engine;

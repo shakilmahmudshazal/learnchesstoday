@@ -12,8 +12,9 @@ Live at https://learnchesstoday.web.app
 - Filter by side and level; choose board colours.
 - Import public Chess.com games by username: results by opening, and where a
   game left your learned lines or known theory.
-- Stockfish analysis of those games, run in the browser: evaluation, best
-  move, inaccuracies, mistakes and blunders.
+- Game review of those games with Stockfish, run in the browser: evaluation
+  bar, timeline, accuracy, move grades from brilliant to blunder and best-move
+  arrows. The grading is this app's own, not Chess.com's.
 - Create courses by pasting PGN or playing moves; publish them.
 - Google and email sign-in, cross-device sync and an opt-in leaderboard.
 

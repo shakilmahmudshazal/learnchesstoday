@@ -48,7 +48,11 @@ class StockfishWorker implements Engine {
       }
     }.toJS;
     await _ask(['uci'], (l) => l == 'uciok');
-    await _ask(['isready'], (l) => l == 'readyok');
+    // Two lines, to tell when only one move was good.
+    await _ask([
+      'setoption name MultiPV value 2',
+      'isready',
+    ], (l) => l == 'readyok');
   }
 
   @override
@@ -57,15 +61,23 @@ class StockfishWorker implements Engine {
     final result = _queue.then((_) async {
       await (_ready ??= _start());
       var latest = const Evaluation();
+      Evaluation? second;
       String? best;
       await _ask(['position fen $fen', 'go depth $depth'], (line) {
-        latest = parseInfo(line) ?? latest;
+        final info = parseInfo(line);
+        if (info != null) info.rank == 1 ? latest = info : second = info;
         if (!line.startsWith('bestmove ')) return false;
         final move = line.split(' ')[1];
         best = move == '(none)' ? null : move;
         return true;
       });
-      return Evaluation(cp: latest.cp, mate: latest.mate, best: best);
+      return Evaluation(
+        cp: latest.cp,
+        mate: latest.mate,
+        best: best,
+        secondCp: second?.cp,
+        secondMate: second?.mate,
+      );
     });
     _queue = result.then((_) {}, onError: (_) {});
     return result;

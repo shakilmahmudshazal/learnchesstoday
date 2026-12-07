@@ -74,6 +74,7 @@ class LocalRepository {
             'handle',
             'games',
             'reviews',
+            'reviews2',
           ].contains(key)) {
         await _prefs.remove(key);
       }

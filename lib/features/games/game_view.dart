@@ -1,21 +1,31 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../chess/position.dart';
 import '../../training/engine_review.dart';
 import '../../training/game_analysis.dart';
+import '../../training/move_grades.dart';
 import '../trainer/board.dart';
 import '../trainer/layout.dart';
 import 'eval_bar.dart';
+import 'eval_graph.dart';
 import 'games_providers.dart';
+import 'quality_badge.dart';
 import 'review_controller.dart';
+import 'review_panel.dart';
 
-const _qualityNames = {
-  MoveQuality.best: 'the engine\'s first choice',
+const _qualityPhrases = {
+  MoveQuality.brilliant: 'brilliant',
+  MoveQuality.great: 'a great move',
+  MoveQuality.best: 'the best move',
+  MoveQuality.excellent: 'excellent',
   MoveQuality.good: 'a good move',
+  MoveQuality.book: 'a book move',
   MoveQuality.inaccuracy: 'an inaccuracy',
   MoveQuality.mistake: 'a mistake',
+  MoveQuality.miss: 'a missed chance',
   MoveQuality.blunder: 'a blunder',
 };
 
@@ -54,26 +64,6 @@ class _GameViewState extends ConsumerState<GameView> {
 
   static String _number(int ply) => '${ply ~/ 2 + 1}${ply.isEven ? '.' : '…'}';
 
-  /// What the engine thought of the move that led to this position.
-  String _verdict(GameReview review, int ply, MoveSquares played) {
-    final (before, _, _) = _replay(ply);
-    final san = _sans[ply];
-    final promotion = RegExp(r'=([QRBN])').firstMatch(san)?[1]?.toLowerCase();
-    final uci = '${played.from}${played.to}${promotion ?? ''}';
-    final quality = review.quality(ply, uci);
-    final best = review.scores[ply].best;
-    var text = '${_number(ply)} $san is ${_qualityNames[quality]}.';
-    if (best != null && quality.index >= MoveQuality.inaccuracy.index) {
-      final bestSan = before.sanFor(
-        best.substring(0, 2),
-        best.substring(2, 4),
-        promotion: best.length > 4 ? best[4] : 'q',
-      );
-      if (bestSan != null) text = '$text Better was $bestSan.';
-    }
-    return text;
-  }
-
   @override
   Widget build(BuildContext context) {
     final report = widget.report;
@@ -108,147 +98,195 @@ class _GameViewState extends ConsumerState<GameView> {
         ? position.squaresFor(deviation.expected)
         : null;
 
-    return Scaffold(
-      appBar: AppBar(title: Text('vs ${game.opponent}')),
-      body: BoardLayout(
-        board: ChessBoard(
-          position: position,
-          lastMove: last,
-          whiteAtBottom: game.white,
-          arrow: arrow,
+    final moves = review == null
+        ? const <MoveInfo>[]
+        : gradeMoves(review, _sans, bookPlies: report.bookPlies);
+    final info = shown > 0 && shown <= moves.length ? moves[shown - 1] : null;
+
+    Widget player(bool mine) => Row(
+      children: [
+        Expanded(
+          child: Text(
+            mine
+                ? 'You (${game.rating})'
+                : '${game.opponent} (${game.opponentRating})',
+            overflow: TextOverflow.ellipsis,
+            style: text.titleSmall,
+          ),
         ),
-        panel: Column(
-          crossAxisAlignment: CrossAxisAlignment.stretch,
+        if (review != null)
+          Text(
+            'Accuracy ${review.accuracy(white: mine == game.white).toStringAsFixed(1)}',
+            style: text.labelMedium,
+          ),
+      ],
+    );
+
+    final coach = Card(
+      child: Padding(
+        padding: const EdgeInsets.all(14),
+        child: Row(
+          crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Text(report.opening, style: text.titleMedium),
-            if (review != null) ...[
-              const SizedBox(height: 8),
-              EvalBar(review.scores[shown]),
+            if (info != null) ...[
+              QualityBadge(info.quality, size: 28),
+              const SizedBox(width: 10),
             ],
-            Card(
-              child: Padding(
-                padding: const EdgeInsets.all(14),
-                child: Text(
-                  [
-                    if (review != null && shown > 0 && last != null)
-                      _verdict(review, shown - 1, last),
-                    theory,
-                    if (best != null) 'The arrow is the engine\'s choice.',
-                  ].join('\n'),
-                  style: text.bodyLarge,
-                ),
+            Expanded(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  if (info != null) ...[
+                    Text(
+                      '${_number(shown - 1)} ${_sans[shown - 1]} is '
+                      '${_qualityPhrases[info.quality]}.',
+                      style: text.titleSmall,
+                    ),
+                    if (info.bestSan != null &&
+                        info.quality.index >= MoveQuality.good.index &&
+                        info.quality != MoveQuality.book)
+                      Text('Best was ${info.bestSan}.'),
+                  ],
+                  Text(theory, style: text.bodyMedium),
+                  if (best != null)
+                    Text(
+                      'The arrow is the best move now.',
+                      style: text.labelSmall,
+                    ),
+                ],
               ),
             ),
-            Row(
-              mainAxisAlignment: MainAxisAlignment.center,
-              children: [
-                IconButton(
-                  tooltip: 'Start',
-                  onPressed: () => _go(0),
-                  icon: const Icon(Icons.first_page),
-                ),
-                IconButton(
-                  tooltip: 'Back',
-                  onPressed: () => _go(_ply - 1),
-                  icon: const Icon(Icons.chevron_left),
-                ),
-                Text(
-                  shown == 0
-                      ? '—'
-                      : '${_number(shown - 1)} ${_sans[shown - 1]}',
-                ),
-                IconButton(
-                  tooltip: 'Forward',
-                  onPressed: () => _go(_ply + 1),
-                  icon: const Icon(Icons.chevron_right),
-                ),
-                IconButton(
-                  tooltip: 'End',
-                  onPressed: () => _go(_sans.length),
-                  icon: const Icon(Icons.last_page),
-                ),
-              ],
-            ),
-            if (review != null)
-              ..._summary(review, text)
-            else if (running) ...[
-              LinearProgressIndicator(
-                value: state.total == 0 ? null : state.done / state.total,
-              ),
-              Text('Analysing position ${state.done} of ${state.total}'),
-              TextButton(
-                onPressed: ref.read(reviewProvider.notifier).cancel,
-                child: const Text('Stop'),
-              ),
-            ] else if (ref.watch(engineAvailableProvider))
-              FilledButton.icon(
-                onPressed: state.running != null
-                    ? null
-                    : () => ref.read(reviewProvider.notifier).analyse([game]),
-                icon: const Icon(Icons.memory),
-                label: Text(
-                  state.running != null
-                      ? 'Another game is being analysed'
-                      : 'Analyse with Stockfish',
-                ),
-              ),
-            if (state.error != null)
-              Text(
-                state.error!,
-                style: TextStyle(color: Theme.of(context).colorScheme.error),
-              ),
-            const SizedBox(height: 8),
-            if (report.course != null)
-              OutlinedButton(
-                onPressed: () {
-                  final router = GoRouter.of(context);
-                  trainFromSide(ref, report.course!.id, white: game.white);
-                  Navigator.of(context).pop();
-                  router.go('/course/${report.course!.id}');
-                },
-                child: Text('Train the ${report.course!.title}'),
-              ),
-            const SizedBox(height: 8),
-            SelectableText(game.url, style: text.labelSmall),
           ],
         ),
       ),
     );
-  }
 
-  List<Widget> _summary(GameReview review, TextTheme text) {
-    final white = widget.report.game.white;
-    final slips = review.slips(white: white, threshold: 10);
-    return [
-      Text(
-        'Estimated accuracy: you '
-        '${review.accuracy(white: white).toStringAsFixed(0)}, opponent '
-        '${review.accuracy(white: !white).toStringAsFixed(0)}',
-        style: text.titleSmall,
-      ),
-      const SizedBox(height: 8),
-      if (slips.isEmpty)
-        const Text('No inaccuracies or worse in your moves.')
-      else
-        Wrap(
-          spacing: 6,
-          runSpacing: 6,
-          children: [
-            for (final ply in slips)
-              ActionChip(
-                label: Text(
-                  '${_number(ply)} ${_sans[ply]}'
-                  '${review.loss(ply) >= 30
-                      ? ' ??'
-                      : review.loss(ply) >= 20
-                      ? ' ?'
-                      : ' ?!'}',
-                ),
-                onPressed: () => _go(ply + 1),
-              ),
-          ],
+    final controls = Row(
+      mainAxisAlignment: MainAxisAlignment.center,
+      children: [
+        IconButton(
+          tooltip: 'Start',
+          onPressed: () => _go(0),
+          icon: const Icon(Icons.first_page),
         ),
-      const SizedBox(height: 8),
-    ];
+        IconButton(
+          tooltip: 'Back',
+          onPressed: () => _go(_ply - 1),
+          icon: const Icon(Icons.chevron_left),
+        ),
+        Text(shown == 0 ? '—' : '${_number(shown - 1)} ${_sans[shown - 1]}'),
+        IconButton(
+          tooltip: 'Forward',
+          onPressed: () => _go(_ply + 1),
+          icon: const Icon(Icons.chevron_right),
+        ),
+        IconButton(
+          tooltip: 'End',
+          onPressed: () => _go(_sans.length),
+          icon: const Icon(Icons.last_page),
+        ),
+      ],
+    );
+
+    return CallbackShortcuts(
+      bindings: {
+        const SingleActivator(LogicalKeyboardKey.arrowLeft): () =>
+            _go(_ply - 1),
+        const SingleActivator(LogicalKeyboardKey.arrowRight): () =>
+            _go(_ply + 1),
+        const SingleActivator(LogicalKeyboardKey.arrowUp): () => _go(0),
+        const SingleActivator(LogicalKeyboardKey.arrowDown): () =>
+            _go(_sans.length),
+      },
+      child: Focus(
+        autofocus: true,
+        child: Scaffold(
+          appBar: AppBar(title: Text('vs ${game.opponent}')),
+          body: BoardLayout(
+            side: EvalBar(review?.scores[shown], whiteAtBottom: game.white),
+            above: player(false),
+            below: player(true),
+            board: ChessBoard(
+              position: position,
+              lastMove: last,
+              whiteAtBottom: game.white,
+              arrow: arrow,
+              badge: info == null
+                  ? null
+                  : (square: info.to, child: QualityBadge(info.quality)),
+            ),
+            panel: Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                Text(report.opening, style: text.titleMedium),
+                coach,
+                if (review != null)
+                  EvalGraph(
+                    review: review,
+                    moves: moves,
+                    ply: shown,
+                    onSelect: _go,
+                  ),
+                controls,
+                if (review == null && running) ...[
+                  LinearProgressIndicator(
+                    value: state.total == 0 ? null : state.done / state.total,
+                  ),
+                  Text('Analysing position ${state.done} of ${state.total}'),
+                  TextButton(
+                    onPressed: ref.read(reviewProvider.notifier).cancel,
+                    child: const Text('Stop'),
+                  ),
+                ] else if (review == null && ref.watch(engineAvailableProvider))
+                  FilledButton.icon(
+                    onPressed: state.running != null
+                        ? null
+                        : () =>
+                              ref.read(reviewProvider.notifier).analyse([game]),
+                    icon: const Icon(Icons.memory),
+                    label: Text(
+                      state.running != null
+                          ? 'Another game is being analysed'
+                          : 'Game review with Stockfish',
+                    ),
+                  ),
+                if (state.error != null)
+                  Text(
+                    state.error!,
+                    style: TextStyle(
+                      color: Theme.of(context).colorScheme.error,
+                    ),
+                  ),
+                if (review != null) ...[
+                  const SizedBox(height: 8),
+                  ReviewStats(
+                    game: game,
+                    review: review,
+                    moves: moves,
+                    ply: shown,
+                    onSelect: _go,
+                  ),
+                ],
+                const SizedBox(height: 12),
+                MoveList(sans: _sans, moves: moves, ply: shown, onSelect: _go),
+                const SizedBox(height: 12),
+                if (report.course != null)
+                  OutlinedButton(
+                    onPressed: () {
+                      final router = GoRouter.of(context);
+                      trainFromSide(ref, report.course!.id, white: game.white);
+                      Navigator.of(context).pop();
+                      router.go('/course/${report.course!.id}');
+                    },
+                    child: Text('Train the ${report.course!.title}'),
+                  ),
+                const SizedBox(height: 8),
+                SelectableText(game.url, style: text.labelSmall),
+              ],
+            ),
+          ),
+        ),
+      ),
+    );
   }
 }
