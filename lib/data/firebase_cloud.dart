@@ -3,7 +3,9 @@ import 'dart:convert';
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/foundation.dart';
+import 'package:google_sign_in/google_sign_in.dart';
 
+import '../core/firebase_options.dart';
 import 'cloud.dart';
 import 'models.dart';
 import 'progress.dart';
@@ -51,13 +53,34 @@ class FirebaseCloud implements Cloud {
     }
   }
 
+  /// Android's own account picker. Signing in through a browser tab loses its
+  /// state on the way back on many phones.
+  Future<AuthCredential> _androidGoogle() async {
+    try {
+      await (_googleReady ??= GoogleSignIn.instance.initialize(
+        serverClientId: googleServerClientId,
+      ));
+      final account = await GoogleSignIn.instance.authenticate();
+      return GoogleAuthProvider.credential(
+        idToken: account.authentication.idToken,
+      );
+    } on GoogleSignInException catch (e) {
+      debugPrint('Google sign-in: ${e.code} ${e.description}');
+      throw AuthFailure(switch (e.code) {
+        GoogleSignInExceptionCode.canceled => 'Sign-in was cancelled.',
+        _ => 'Google sign-in failed: ${e.description ?? e.code.name}',
+      });
+    }
+  }
+
+  static Future<void>? _googleReady;
+
   @override
   Future<void> signInWithGoogle() => _guard(() async {
-    final google = GoogleAuthProvider();
     if (kIsWeb) {
-      await _auth.signInWithPopup(google);
+      await _auth.signInWithPopup(GoogleAuthProvider());
     } else {
-      await _auth.signInWithProvider(google);
+      await _auth.signInWithCredential(await _androidGoogle());
     }
   });
 
@@ -81,7 +104,11 @@ class FirebaseCloud implements Cloud {
       _guard(() => _auth.sendPasswordResetEmail(email: email));
 
   @override
-  Future<void> signOut() => _auth.signOut();
+  Future<void> signOut() async {
+    await _auth.signOut();
+    // So the next sign-in offers the choice of account again.
+    if (_googleReady != null) await GoogleSignIn.instance.signOut();
+  }
 
   DocumentReference<Map<String, dynamic>> _userDoc(String uid) =>
       _db.collection('users').doc(uid);
@@ -102,7 +129,7 @@ class FirebaseCloud implements Cloud {
       } else if (kIsWeb) {
         await user.reauthenticateWithPopup(GoogleAuthProvider());
       } else {
-        await user.reauthenticateWithProvider(GoogleAuthProvider());
+        await user.reauthenticateWithCredential(await _androidGoogle());
       }
     });
     final mine = await _community.where('authorId', isEqualTo: user.uid).get();

@@ -5,7 +5,7 @@ import 'package:crypto/crypto.dart';
 import 'package:http/http.dart' as http;
 
 /// Must match `version` in pubspec.yaml; a test checks this.
-const appVersion = '1.1.0';
+const appVersion = '1.1.1';
 
 const _latestRelease =
     'https://api.github.com/repos/shakilmahmudshazal/learnchesstoday/releases/latest';
