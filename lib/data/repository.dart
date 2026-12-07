@@ -58,10 +58,22 @@ class LocalRepository {
       ? _prefs.remove('boardName')
       : _prefs.setString('boardName', name);
 
+  String? get handle => _prefs.getString('handle');
+
+  /// Empty records a removal, so it reaches other devices.
+  Future<void> setHandle(String handle) => _prefs.setString('handle', handle);
+
   Future<void> clearUserData() async {
     for (final key in _prefs.getKeys().toList()) {
       if (key.startsWith(_prefix) ||
-          ['stats', 'mine', 'owner', 'boardName'].contains(key)) {
+          [
+            'stats',
+            'mine',
+            'owner',
+            'boardName',
+            'handle',
+            'games',
+          ].contains(key)) {
         await _prefs.remove(key);
       }
     }

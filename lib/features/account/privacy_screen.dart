@@ -13,6 +13,11 @@ class PrivacyScreen extends StatelessWidget {
         'address, held by Firebase Authentication, which also handles '
         'passwords. Your progress, XP and streak are stored '
         'in Google Cloud Firestore so they follow you between devices.',
+    'Chess.com games':
+        'If you enter a Chess.com username, your browser asks Chess.com for '
+        'that player\'s public games. The games stay in this browser. When '
+        'you are signed in, only the username is saved to your account. '
+        'This site is not affiliated with Chess.com.',
     'What others can see':
         'Nothing, unless you choose to. Publishing a course shows the course '
         'and your first name or chosen public name. Joining the '

@@ -94,6 +94,7 @@ void main() {
     final router = GoRouter.of(tester.element(find.byType(CatalogScreen)));
     for (final path in [
       '/review',
+      '/games',
       '/create',
       '/community',
       '/leaderboard',
@@ -149,6 +150,52 @@ void main() {
     await tester.pump();
     await tester.pump(const Duration(seconds: 20));
     expect(find.textContaining('Time is up.'), findsOneWidget);
+    expect(tester.takeException(), isNull);
+  });
+
+  testWidgets('training from a game uses the side played', (tester) async {
+    tester.view.physicalSize = const Size(360, 740);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.reset);
+    final now = DateTime.now().millisecondsSinceEpoch;
+    SharedPreferences.setMockInitialValues({
+      'handle': 'me',
+      'games':
+          '{"handle":"me","syncedAt":$now,"games":[{"url":"u",'
+          '"ended":1,"white":true,"score":1,"opponent":"Them","rating":900,'
+          '"opponentRating":950,"speed":"blitz","moves":"e4 d5 exd5 Qxd5"}]}',
+    });
+    final prefs = await SharedPreferences.getInstance();
+    await tester.pumpWidget(
+      ProviderScope(
+        overrides: [prefsProvider.overrideWithValue(prefs)],
+        child: const ChessProApp(),
+      ),
+    );
+    await tester.pumpAndSettle();
+    GoRouter.of(tester.element(find.byType(CatalogScreen))).go('/games');
+    await tester.pumpAndSettle();
+
+    await tester.scrollUntilVisible(
+      find.text('vs Them (950)'),
+      200,
+      scrollable: find
+          .descendant(
+            of: find.byType(ListView).last,
+            matching: find.byType(Scrollable),
+          )
+          .first,
+    );
+    await tester.ensureVisible(find.text('vs Them (950)'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('vs Them (950)'));
+    await tester.pumpAndSettle();
+    await tester.ensureVisible(find.textContaining('Train the Scandinavian'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.textContaining('Train the Scandinavian'));
+    await tester.pumpAndSettle();
+    expect(prefs.getString('progress.scandinavian'), contains('"white":true'));
+    expect(find.text('How much do you want to learn?'), findsOneWidget);
     expect(tester.takeException(), isNull);
   });
 }

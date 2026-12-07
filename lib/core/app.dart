@@ -7,6 +7,7 @@ import '../features/account/privacy_screen.dart';
 import '../features/catalog/catalog_screen.dart';
 import '../features/community/community_screen.dart';
 import '../features/creator/creator_screen.dart';
+import '../features/games/games_screen.dart';
 import '../features/leaderboard/leaderboard_screen.dart';
 import '../features/review/review_screen.dart';
 import '../features/trainer/trainer_screen.dart';
@@ -36,6 +37,7 @@ class _ChessProAppState extends ConsumerState<ChessProApp> {
               courseId: state.pathParameters['id']!,
             ),
           ),
+          GoRoute(path: 'games', builder: (_, _) => const GamesScreen()),
           GoRoute(path: 'review', builder: (_, _) => const ReviewScreen()),
           GoRoute(path: 'create', builder: (_, _) => const CreatorScreen()),
           GoRoute(

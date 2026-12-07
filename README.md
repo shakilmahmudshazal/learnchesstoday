@@ -10,6 +10,8 @@ Live at https://learnchesstoday.web.app
 - Spaced repetition (FSRS) with a review queue, XP and daily streaks.
 - Search by name or by moves.
 - Filter by side and level; choose board colours.
+- Import public Chess.com games by username: results by opening, and where a
+  game left your learned lines or known theory. No engine evaluation.
 - Create courses by pasting PGN or playing moves; publish them.
 - Google and email sign-in, cross-device sync and an opt-in leaderboard.
 

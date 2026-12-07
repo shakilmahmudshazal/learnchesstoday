@@ -14,6 +14,15 @@ service cloud.firestore {
         && request.resource.data.keys().hasOnly(['stats'])
         && text(request.resource.data.stats, 500);
 
+      // The Chess.com username to import games for.
+      match /settings/chesscom {
+        allow read, delete: if owns(uid);
+        allow create, update: if owns(uid)
+          && request.resource.data.keys().hasOnly(['handle'])
+          && request.resource.data.handle is string
+          && request.resource.data.handle.size() <= 30;
+      }
+
       // Courses the user wrote, synced between their devices.
       match /mine/{courseId} {
         allow read, delete: if owns(uid);

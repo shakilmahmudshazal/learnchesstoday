@@ -8,6 +8,9 @@ typedef CloudData = ({
 
   /// The public leaderboard name, or null when not joined.
   String? boardName,
+
+  /// The Chess.com username, empty if removed, null if never set.
+  String? handle,
 });
 
 /// A sign-in problem with a message fit to show.
@@ -32,6 +35,7 @@ abstract class Cloud {
 
   Future<CloudData> pull(String uid);
   Future<void> pushCourse(String uid, String courseId, CourseProgress progress);
+  Future<void> pushHandle(String uid, String handle);
   Future<void> pushStats(String uid, Stats stats);
   Future<void> pushOwnCourse(String uid, UserCourse course);
 

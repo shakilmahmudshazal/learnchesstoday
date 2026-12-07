@@ -14,7 +14,12 @@ class FakeCloud implements Cloud {
   final stats = <String, Stats>{};
   final mine = <String, Map<String, UserCourse>>{};
   final boardNames = <String, String>{};
+  final handles = <String, String>{};
   bool offline = false;
+
+  @override
+  Future<void> pushHandle(String uid, String handle) async =>
+      handles[uid] = handle;
 
   @override
   Future<void> pushOwnCourse(String uid, UserCourse c) async =>
@@ -31,6 +36,7 @@ class FakeCloud implements Cloud {
       stats: stats[uid] ?? const Stats(),
       mine: <UserCourse>[...?mine[uid]?.values],
       boardName: boardNames[uid],
+      handle: handles[uid],
     );
   }
 
@@ -135,5 +141,14 @@ void main() {
     await settle();
     expect(cloud.mine['u1']!['my-1']!.deleted, isTrue);
     expect(cloud.mine['u1']!['my-1']!.pgn, isEmpty);
+  });
+
+  test('the Chess.com username follows the account', () async {
+    cloud.handles['u1'] = 'Player_One';
+    await signIn('u1');
+    expect(container.read(handleProvider), 'Player_One');
+    container.read(handleProvider.notifier).set(null);
+    await settle();
+    expect(cloud.handles['u1'], '');
   });
 }

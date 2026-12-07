@@ -111,6 +111,7 @@ class FirebaseCloud implements Cloud {
     for (final doc in [...mine.docs, ...progress.docs, ...own.docs]) {
       await doc.reference.delete();
     }
+    await _chessCom(user.uid).delete();
     await _board.doc(user.uid).delete();
     await _userDoc(user.uid).delete();
     await user.delete();
@@ -142,12 +143,14 @@ class FirebaseCloud implements Cloud {
       }
     }
     final entry = await _board.doc(uid).get();
+    final chessCom = await _chessCom(uid).get();
     final raw = stats.data()?['stats'] as String?;
     return (
       courses: progress,
       stats: raw == null ? const Stats() : Stats.decode(raw),
       mine: mine,
       boardName: entry.data()?['name'] as String?,
+      handle: chessCom.data()?['handle'] as String?,
     );
   }
 
@@ -165,6 +168,13 @@ class FirebaseCloud implements Cloud {
   @override
   Future<void> pushStats(String uid, Stats stats) =>
       _userDoc(uid).set({'stats': stats.encode()});
+
+  DocumentReference<Map<String, dynamic>> _chessCom(String uid) =>
+      _userDoc(uid).collection('settings').doc('chesscom');
+
+  @override
+  Future<void> pushHandle(String uid, String handle) =>
+      _chessCom(uid).set({'handle': handle});
 
   @override
   Future<void> pushOwnCourse(String uid, UserCourse course) =>

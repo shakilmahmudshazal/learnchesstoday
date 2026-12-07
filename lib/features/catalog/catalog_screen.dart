@@ -115,6 +115,11 @@ class _CatalogScreenState extends ConsumerState<CatalogScreen> {
               runSpacing: 8,
               children: [
                 OutlinedButton.icon(
+                  onPressed: () => context.go('/games'),
+                  icon: const Icon(Icons.query_stats),
+                  label: const Text('My Chess.com games'),
+                ),
+                OutlinedButton.icon(
                   onPressed: () => context.go('/create'),
                   icon: const Icon(Icons.edit_outlined),
                   label: const Text('Create a course'),

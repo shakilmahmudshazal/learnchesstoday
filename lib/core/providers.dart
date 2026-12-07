@@ -208,7 +208,16 @@ class UserDataNotifier extends Notifier<UserData> {
       await _local.saveStats(state.stats);
       final mine = ref.read(myCoursesProvider.notifier).merge(remote.mine);
       await _local.setBoardName(remote.boardName);
+      // The account's username wins, so an old device cannot undo a change.
+      final accountHandle = remote.handle;
+      if (accountHandle != null && accountHandle != _local.handle) {
+        await _local.setHandle(accountHandle);
+        ref.invalidate(handleProvider);
+      }
       _syncedUid = uid;
+      if (accountHandle == null && _local.handle != null) {
+        await _cloud!.pushHandle(uid, _local.handle!);
+      }
       for (final course in mine) {
         await _cloud!.pushOwnCourse(uid, course);
       }
@@ -237,10 +246,22 @@ class UserDataNotifier extends Notifier<UserData> {
     }
   }
 
+  Future<void> pushHandle(String handle) async {
+    final uid = _syncedUid;
+    if (uid == null) return;
+    try {
+      await _cloud!.pushHandle(uid, handle);
+    } on Object catch (e) {
+      debugPrint('Could not save the username: $e');
+      ref.read(syncStateProvider.notifier).set(SyncState.failed);
+    }
+  }
+
   Future<void> reset() async {
     await _local.clearUserData();
     state = const UserData({}, Stats());
     ref.invalidate(myCoursesProvider);
+    ref.invalidate(handleProvider);
   }
 
   void save(String courseId, CourseProgress progress, {int points = 0}) {
@@ -293,5 +314,24 @@ class BoardStyleNotifier extends Notifier<BoardStyle> {
   void set(BoardStyle style) {
     state = style;
     unawaited(ref.read(prefsProvider).setString('boardStyle', style.name));
+  }
+}
+
+/// The Chess.com username to import from, if any.
+final handleProvider = NotifierProvider<HandleNotifier, String?>(
+  HandleNotifier.new,
+);
+
+class HandleNotifier extends Notifier<String?> {
+  @override
+  String? build() {
+    final stored = ref.watch(repositoryProvider).handle;
+    return stored == null || stored.isEmpty ? null : stored;
+  }
+
+  void set(String? handle) {
+    state = handle;
+    unawaited(ref.read(repositoryProvider).setHandle(handle ?? ''));
+    unawaited(ref.read(userDataProvider.notifier).pushHandle(handle ?? ''));
   }
 }
