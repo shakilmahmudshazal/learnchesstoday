@@ -1,0 +1,29 @@
+[
+  {
+    "id": "italian",
+    "title": "Italian Game",
+    "side": "white",
+    "level": "Beginner",
+    "summary": "Quick development, pressure on f7 and a slow build-up in the centre.",
+    "intro": "You are White. Put a pawn on e4, bring out the knight and aim the bishop at f7. Castle early, then prepare the d4 break.",
+    "essentialCount": 3
+  },
+  {
+    "id": "london",
+    "title": "London System",
+    "side": "white",
+    "level": "Beginner",
+    "summary": "A solid setup you can play against most Black replies.",
+    "intro": "You are White. Play d4 and develop the bishop to f4 before e3 closes it in. The pawns on c3, d4 and e3 give you a sturdy centre.",
+    "essentialCount": 3
+  },
+  {
+    "id": "caro-kann",
+    "title": "Caro-Kann Defence",
+    "side": "black",
+    "level": "Intermediate",
+    "summary": "A sturdy answer to 1.e4 that keeps your light-squared bishop active.",
+    "intro": "You are Black. Support d5 with c6, so you can challenge the centre without shutting in your light-squared bishop.",
+    "essentialCount": 3
+  }
+]

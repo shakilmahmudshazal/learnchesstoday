@@ -1,0 +1,12 @@
+1. e4 c6 {Prepare ...d5.}
+2. d4 d5 {Challenge the centre at once.}
+3. e5 {[name: Advance Variation]} (
+    3. Nc3 {[name: Classical Variation]} dxe4 {Trade and free your game.} 4. Nxe4 Bf5 {Develop with tempo on the knight.} 5. Ng3 Bg6 {Stay on the good diagonal.} 6. h4 h6 {Give the bishop a square on h7.} 7. Nf3 Nd7 {Stop Ne5 and develop.} )
+  ( 3. exd5 {[name: Exchange Variation]} cxd5 {Recapture towards the centre.} 4. Bd3 (
+        4. c4 {[name: Panov Attack]} Nf6 {Develop and defend d5.} 5. Nc3 e6 {Make the centre solid.} 6. Nf3 Be7 {Get ready to castle.} )
+      Nc6 {Pressure d4.} 5. c3 Nf6 {Develop.} 6. Bf4 Bg4 {Get the bishop out before playing ...e6.} )
+  ( 3. Nd2 {[name: Nd2 line]} dxe4 {Same plan as against Nc3.} 4. Nxe4 Bf5 {Develop with tempo.} 5. Ng3 Bg6 {Keep the bishop.} 6. Nf3 Nd7 {Control e5.} )
+  ( 3. f3 {[name: Fantasy Variation]} e6 {Stay solid and do not open the game for White.} 4. Nc3 Bb4 {Pin the knight that guards e4.} )
+Bf5 {The bishop gets out before ...e6.}
+4. Nf3 e6 {Support d5.}
+5. Be2 c5 {Attack the base of White's pawn chain.}

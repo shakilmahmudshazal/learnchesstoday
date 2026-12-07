@@ -1,0 +1,12 @@
+1. d4 {Claim the centre.} d5
+  ( 1... Nf6 {[name: King's Indian setup]} 2. Bf4 {Same bishop, same idea.} g6 3. e3 {Open the f1 bishop.} Bg7 4. Nf3 {Develop.} O-O 5. Be2 {Prepare to castle.} d6 6. h3 {Give your f4 bishop a retreat on h2.} )
+2. Bf4 {Get the bishop out before e3.} Nf6
+  ( 2... c5 {[name: Early c5]} 3. e3 {Support d4.} Nc6 4. c3 {Complete the pawn triangle.} Qb6 5. Qb3 {Defend b2 and offer a queen trade.} c4 6. Qc2 {Keep the queens on and watch the b1-h7 diagonal.} g6 7. Nd2 {Develop and prepare Ngf3.} )
+  ( 2... Bf5 {[name: Mirrored bishop]} 3. e3 {Open lines.} e6 4. c4 {With Black's bishop gone from the queenside, hit d5 and b7.} Nf6 5. Nc3 {Add pressure on d5.} )
+3. e3 {Support d4 and free the f1 bishop.} c5
+  ( 3... e6 {[name: Classical e6]} 4. Nf3 {Develop.} Bd6 5. Bg3 {Keep the bishop. If Black takes, hxg3 opens your h-file.} O-O 6. Bd3 {Aim at h7.} c5 7. c3 {Keep d4 firm.} )
+4. c3 {[name: Main setup] Complete the pawn triangle.} Nc6
+5. Nd2 {This knight keeps the c-pawn free.} e6
+6. Ngf3 {Control e5.} Bd6
+7. Bg3 {Avoid giving up your good bishop on your own terms.} O-O
+8. Bd3 {Your pieces point at the kingside.}
