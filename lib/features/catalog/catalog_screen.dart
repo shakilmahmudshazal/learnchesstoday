@@ -1,9 +1,11 @@
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../chess/course.dart';
 import '../../chess/position.dart';
+import '../../core/open_url.dart';
 import '../../core/providers.dart';
 import '../../data/catalog.dart';
 import '../review/review_screen.dart';
@@ -129,6 +131,12 @@ class _CatalogScreenState extends ConsumerState<CatalogScreen> {
                   icon: const Icon(Icons.public),
                   label: const Text('Community courses'),
                 ),
+                if (kIsWeb)
+                  OutlinedButton.icon(
+                    onPressed: () => openUrl(apkUrl),
+                    icon: const Icon(Icons.android),
+                    label: const Text('Download Android app (APK)'),
+                  ),
               ],
             ),
             const SizedBox(height: 12),

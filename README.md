@@ -18,6 +18,15 @@ Live at https://learnchesstoday.web.app
 - Create courses by pasting PGN or playing moves; publish them.
 - Google and email sign-in, cross-device sync and an opt-in leaderboard.
 
+## Android
+
+[Download the APK](https://github.com/shakilmahmudshazal/learnchesstoday/releases/latest/download/learnchesstoday.apk).
+It does not yet include sign-in, sync, community, leaderboard or engine review;
+those are web only. It is signed with a debug key, so it is for sideloading,
+not for an app store.
+
+Build it with `flutter build apk --release --obfuscate --split-debug-info=build/symbols`.
+
 ## Run and check
     flutter pub get
     flutter run -d chrome

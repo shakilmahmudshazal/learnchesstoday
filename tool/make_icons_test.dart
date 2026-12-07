@@ -1,4 +1,4 @@
-// Regenerates the web icons from the app's own knight.
+// Regenerates the web and Android icons from the app's own knight.
 // Run with: flutter test tool/make_icons_test.dart
 import 'dart:io';
 import 'dart:ui' as ui;
@@ -27,6 +27,19 @@ void main() {
   testWidgets('write icons', (tester) async {
     await tester.runAsync(() async {
       await _icon('web/favicon.png', 32, 0.02);
+      for (final (density, size) in [
+        ('mdpi', 48),
+        ('hdpi', 72),
+        ('xhdpi', 96),
+        ('xxhdpi', 144),
+        ('xxxhdpi', 192),
+      ]) {
+        await _icon(
+          'android/app/src/main/res/mipmap-$density/ic_launcher.png',
+          size,
+          0.08,
+        );
+      }
       for (final size in [192, 512]) {
         await _icon('web/icons/Icon-$size.png', size, 0.08);
         // Maskable icons are cropped to a circle, so keep a wide margin.

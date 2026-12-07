@@ -256,7 +256,15 @@ class _GamesScreenState extends ConsumerState<GamesScreen> {
 
   /// Stockfish over several games at once.
   List<Widget> _engine(List<GameReport> reports, TextTheme text) {
-    if (!ref.watch(engineAvailableProvider)) return const [];
+    if (!ref.watch(engineAvailableProvider)) {
+      return const [
+        SizedBox(height: 16),
+        Text(
+          'Game review with Stockfish is in the web app: '
+          'learnchesstoday.web.app',
+        ),
+      ];
+    }
     final state = ref.watch(reviewProvider);
     final recent = [for (final r in reports.take(10)) r.game];
     var analysed = 0;
