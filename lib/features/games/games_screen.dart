@@ -10,6 +10,7 @@ import '../../data/chesscom.dart';
 import '../../training/game_analysis.dart';
 import 'game_view.dart';
 import 'games_providers.dart';
+import 'review_controller.dart';
 
 class GamesScreen extends ConsumerStatefulWidget {
   const GamesScreen({super.key});
@@ -178,6 +179,7 @@ class _GamesScreenState extends ConsumerState<GamesScreen> {
           '${(reviewed.reduce((a, b) => a + b) / reviewed.length).toStringAsFixed(1)}'
           ' over ${reviewed.length} reviewed games',
         ),
+      ..._engine(reports, text),
       const SizedBox(height: 16),
       Text('Where you left your lines', style: text.titleLarge),
       if (slips.isEmpty)
@@ -245,6 +247,69 @@ class _GamesScreenState extends ConsumerState<GamesScreen> {
           title: Text('vs ${r.game.opponent} (${r.game.opponentRating})'),
           subtitle: Text('${r.opening} · ${r.game.speed}'),
           onTap: () => _open(r),
+        ),
+    ];
+  }
+
+  /// Stockfish over several games at once.
+  List<Widget> _engine(List<GameReport> reports, TextTheme text) {
+    if (!ref.watch(engineAvailableProvider)) return const [];
+    final state = ref.watch(reviewProvider);
+    final recent = [for (final r in reports.take(10)) r.game];
+    var analysed = 0, blunders = 0, mistakes = 0;
+    var accuracy = 0.0;
+    for (final r in reports) {
+      final review = state.reviews[r.game.url];
+      if (review == null) continue;
+      analysed++;
+      accuracy += review.accuracy(white: r.game.white);
+      for (final ply in review.slips(white: r.game.white)) {
+        review.loss(ply) >= 30 ? blunders++ : mistakes++;
+      }
+    }
+    final waiting = recent
+        .where((g) => !state.reviews.containsKey(g.url))
+        .length;
+    return [
+      const SizedBox(height: 16),
+      Text('Stockfish analysis', style: text.titleLarge),
+      if (analysed == 0)
+        const Text(
+          'The engine runs in your browser. Open a game to analyse '
+          'it, or analyse your latest ten together.',
+        )
+      else
+        Text(
+          '$analysed games analysed: $blunders blunders, $mistakes '
+          'mistakes, estimated accuracy '
+          '${(accuracy / analysed).toStringAsFixed(0)}',
+        ),
+      const SizedBox(height: 8),
+      if (state.running != null) ...[
+        LinearProgressIndicator(
+          value: state.total == 0 ? null : state.done / state.total,
+        ),
+        Text('Analysing… ${state.queued} more waiting'),
+        TextButton(
+          onPressed: ref.read(reviewProvider.notifier).cancel,
+          child: const Text('Stop'),
+        ),
+      ] else if (waiting > 0)
+        Align(
+          alignment: Alignment.centerLeft,
+          child: FilledButton.icon(
+            onPressed: () => ref.read(reviewProvider.notifier).analyse(recent),
+            icon: const Icon(Icons.memory),
+            label: Text(
+              'Analyse $waiting recent '
+              '${waiting == 1 ? 'game' : 'games'}',
+            ),
+          ),
+        ),
+      if (state.error != null)
+        Text(
+          state.error!,
+          style: TextStyle(color: Theme.of(context).colorScheme.error),
         ),
     ];
   }

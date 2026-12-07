@@ -26,6 +26,12 @@ class PrivacyScreen extends StatelessWidget {
     'Deleting':
         'The Account page deletes your account, progress, leaderboard entry '
         'and published courses.',
+    'Engine analysis':
+        'Stockfish runs inside your browser; your games are not sent anywhere '
+        'for analysis. Stockfish and Stockfish.js are free software under '
+        'the GNU GPL version 3. Source: github.com/nmrugg/stockfish.js and '
+        'github.com/official-stockfish/Stockfish. This app\'s own source: '
+        'github.com/shakilmahmudshazal/learnchesstoday.',
     'Credits':
         'Opening names and moves come from lichess-org/chess-openings, '
         'released into the public domain (CC0). Coach notes are drafts '

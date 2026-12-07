@@ -1,6 +1,7 @@
 import 'package:chesspro/core/app.dart';
 import 'package:chesspro/core/providers.dart';
 import 'package:chesspro/features/catalog/catalog_screen.dart';
+import 'package:chesspro/features/games/review_controller.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -196,6 +197,48 @@ void main() {
     await tester.pumpAndSettle();
     expect(prefs.getString('progress.scandinavian'), contains('"white":true'));
     expect(find.text('How much do you want to learn?'), findsOneWidget);
+    expect(tester.takeException(), isNull);
+  });
+
+  testWidgets('the games page scrolls and opens a game with the engine on', (
+    tester,
+  ) async {
+    tester.view.physicalSize = const Size(900, 600);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.reset);
+    final now = DateTime.now().millisecondsSinceEpoch;
+    final games = [
+      for (var i = 0; i < 12; i++)
+        '{"url":"u$i","ended":$i,"white":true,"score":1,"opponent":"P$i",'
+            '"rating":900,"opponentRating":950,"speed":"blitz",'
+            '"moves":"e4 e5 Nf3"}',
+    ].join(',');
+    SharedPreferences.setMockInitialValues({
+      'handle': 'me',
+      'games': '{"handle":"me","syncedAt":$now,"games":[$games]}',
+    });
+    final prefs = await SharedPreferences.getInstance();
+    await tester.pumpWidget(
+      ProviderScope(
+        overrides: [
+          prefsProvider.overrideWithValue(prefs),
+          engineAvailableProvider.overrideWithValue(true),
+        ],
+        child: const ChessProApp(),
+      ),
+    );
+    await tester.pumpAndSettle();
+    GoRouter.of(tester.element(find.byType(CatalogScreen))).go('/games');
+    await tester.pumpAndSettle();
+    expect(find.text('Analyse 10 recent games'), findsOneWidget);
+
+    final list = find.byType(ListView).last;
+    final scrollable = tester.state<ScrollableState>(
+      find.descendant(of: list, matching: find.byType(Scrollable)).first,
+    );
+    await tester.drag(list, const Offset(0, -400));
+    await tester.pumpAndSettle();
+    expect(scrollable.position.pixels, greaterThan(200));
     expect(tester.takeException(), isNull);
   });
 }

@@ -11,7 +11,9 @@ Live at https://learnchesstoday.web.app
 - Search by name or by moves.
 - Filter by side and level; choose board colours.
 - Import public Chess.com games by username: results by opening, and where a
-  game left your learned lines or known theory. No engine evaluation.
+  game left your learned lines or known theory.
+- Stockfish analysis of those games, run in the browser: evaluation, best
+  move, inaccuracies, mistakes and blunders.
 - Create courses by pasting PGN or playing moves; publish them.
 - Google and email sign-in, cross-device sync and an opt-in leaderboard.
 
@@ -43,3 +45,7 @@ Annotated courses are `assets/courses/<id>.pgn` plus an entry in
 `assets/courses/index.json`. Variations become separate lines, and
 `{[name: ...]}` in a comment names a branch. The notes are drafts and have not
 been reviewed by a strong player.
+
+## Licence
+GNU General Public License version 3, see `LICENSE`. The bundled Stockfish
+engine is described in `web/engine/SOURCE.md`.

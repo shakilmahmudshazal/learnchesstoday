@@ -12,6 +12,8 @@ class Position {
   bool get whiteToMove => _game.turn == c.Color.WHITE;
   bool get inCheck => _game.in_check;
   String get fen => _game.fen;
+  bool get isCheckmate => _game.in_checkmate;
+  bool get isDraw => _game.in_stalemate || _game.insufficient_material;
 
   BoardPiece? pieceAt(String square) {
     final p = _game.get(square);
