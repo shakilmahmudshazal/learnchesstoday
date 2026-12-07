@@ -1,8 +1,11 @@
+import 'dart:convert';
 import 'dart:io';
 import 'dart:math';
 
 import 'package:chesspro/chess/course.dart';
 import 'package:chesspro/chess/pgn.dart';
+import 'package:chesspro/data/catalog.dart';
+import 'package:chesspro/data/courses.dart';
 import 'package:chesspro/data/library.dart';
 import 'package:chesspro/data/progress.dart';
 import 'package:chesspro/features/catalog/filters.dart';
@@ -38,7 +41,7 @@ void main() {
     ]);
 
     test('groups every family and keeps ids unique', () {
-      expect(library.courses.length, greaterThan(140));
+      expect(library.courses.length, greaterThan(110));
       final ids = library.courses.map((c) => c.id).toList();
       expect(ids.toSet().length, ids.length);
       for (final c in library.courses) {
@@ -59,6 +62,36 @@ void main() {
           );
         }
       }
+    });
+
+    test('each opening appears once, with a level', () {
+      final index = jsonDecode(
+        File('assets/courses/index.json').readAsStringSync(),
+      ) as List;
+      final guided = [
+        for (final meta in index.cast<Map<String, dynamic>>())
+          buildCourse(
+            meta,
+            File('assets/courses/${meta['id']}.pgn').readAsStringSync(),
+          ),
+      ];
+      final all = mergeCatalog(guided, library.courses);
+      final titles = all.map((c) => c.title).toList();
+      expect(titles.toSet().length, titles.length);
+      expect(titles.where((t) => t.contains(', with')), isEmpty);
+      expect(titles, isNot(contains("King's Gambit Accepted")));
+      expect(all.every((c) => levels.contains(c.level)), isTrue);
+      for (final c in all) {
+        final ids = c.lines.map((l) => l.id).toList();
+        expect(ids.toSet().length, ids.length, reason: c.title);
+      }
+      expect(all.first.id, 'italian');
+      expect(all.first.lines.length, greaterThan(50));
+      expect(all.first.lines.first.name, 'Giuoco Piano');
+      stdout.writeln(
+        'catalog: ${all.length} courses, '
+        '${all.fold(0, (n, c) => n + c.lines.length)} lines',
+      );
     });
 
     test('defences are trained as Black', () {

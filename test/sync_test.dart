@@ -12,7 +12,13 @@ class FakeCloud implements Cloud {
   final auth = StreamController<CloudUser?>.broadcast();
   final courses = <String, Map<String, CourseProgress>>{};
   final stats = <String, Stats>{};
+  final mine = <String, Map<String, UserCourse>>{};
+  final boardNames = <String, String>{};
   bool offline = false;
+
+  @override
+  Future<void> pushOwnCourse(String uid, UserCourse c) async =>
+      (mine[uid] ??= {})[c.id] = c;
 
   @override
   Stream<CloudUser?> get users => auth.stream;
@@ -20,7 +26,12 @@ class FakeCloud implements Cloud {
   @override
   Future<CloudData> pull(String uid) async {
     if (offline) throw Exception('offline');
-    return (courses: {...?courses[uid]}, stats: stats[uid] ?? const Stats());
+    return (
+      courses: <String, CourseProgress>{...?courses[uid]},
+      stats: stats[uid] ?? const Stats(),
+      mine: <UserCourse>[...?mine[uid]?.values],
+      boardName: boardNames[uid],
+    );
   }
 
   @override
@@ -104,5 +115,25 @@ void main() {
     expect(data().courses, isEmpty);
     expect(cloud.courses['u2'], isNull);
     expect(cloud.courses['u1']!['a']!.lines.keys, {'private'});
+  });
+
+  test('own courses follow the account, including deletions', () async {
+    cloud.mine['u1'] = {
+      'my-1': const UserCourse(
+        id: 'my-1',
+        title: 'T',
+        white: true,
+        pgn: '1. e4 *',
+        updatedAt: 1,
+      ),
+    };
+    cloud.boardNames['u1'] = 'Knight';
+    await signIn('u1');
+    expect(container.read(myCoursesProvider).single.title, 'T');
+    expect(container.read(repositoryProvider).boardName, 'Knight');
+    container.read(myCoursesProvider.notifier).remove('my-1');
+    await settle();
+    expect(cloud.mine['u1']!['my-1']!.deleted, isTrue);
+    expect(cloud.mine['u1']!['my-1']!.pgn, isEmpty);
   });
 }

@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
 import '../features/account/account_screen.dart';
@@ -9,17 +10,19 @@ import '../features/creator/creator_screen.dart';
 import '../features/leaderboard/leaderboard_screen.dart';
 import '../features/review/review_screen.dart';
 import '../features/trainer/trainer_screen.dart';
+import 'board_colors.dart';
+import 'providers.dart';
 
 const accent = Color(0xFF2FA572);
 
-class ChessProApp extends StatefulWidget {
+class ChessProApp extends ConsumerStatefulWidget {
   const ChessProApp({super.key});
 
   @override
-  State<ChessProApp> createState() => _ChessProAppState();
+  ConsumerState<ChessProApp> createState() => _ChessProAppState();
 }
 
-class _ChessProAppState extends State<ChessProApp> {
+class _ChessProAppState extends ConsumerState<ChessProApp> {
   final _router = GoRouter(
     routes: [
       GoRoute(
@@ -61,6 +64,7 @@ class _ChessProAppState extends State<ChessProApp> {
     title: 'Learn Chess Today',
     debugShowCheckedModeBanner: false,
     theme: ThemeData(
+      extensions: [BoardColors(ref.watch(boardStyleProvider))],
       colorScheme: ColorScheme.fromSeed(
         seedColor: accent,
         brightness: Brightness.dark,

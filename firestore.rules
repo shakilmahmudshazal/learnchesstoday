@@ -14,6 +14,14 @@ service cloud.firestore {
         && request.resource.data.keys().hasOnly(['stats'])
         && text(request.resource.data.stats, 500);
 
+      // Courses the user wrote, synced between their devices.
+      match /mine/{courseId} {
+        allow read, delete: if owns(uid);
+        allow create, update: if owns(uid)
+          && request.resource.data.keys().hasOnly(['data'])
+          && text(request.resource.data.data, 100000);
+      }
+
       match /courses/{courseId} {
         allow read, delete: if owns(uid);
         allow create, update: if owns(uid)

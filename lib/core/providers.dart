@@ -7,12 +7,14 @@ import 'package:shared_preferences/shared_preferences.dart';
 
 import '../chess/course.dart';
 import '../chess/pgn.dart';
+import '../data/catalog.dart';
 import '../data/cloud.dart';
 import '../data/courses.dart';
 import '../data/library.dart';
 import '../data/models.dart';
 import '../data/progress.dart';
 import '../data/repository.dart';
+import 'board_colors.dart';
 
 final prefsProvider = Provider<SharedPreferences>(
   (ref) => throw UnimplementedError('Overridden in main'),
@@ -68,22 +70,41 @@ class MyCourses extends Notifier<List<UserCourse>> {
     unawaited(ref.read(repositoryProvider).saveCourses(next));
   }
 
-  void save(UserCourse course) => _set([
+  List<UserCourse> _with(UserCourse course) => [
     for (final c in state)
       if (c.id != course.id) c,
     course,
-  ]);
+  ];
 
-  void remove(String id) => _set([
-    for (final c in state)
-      if (c.id != id) c,
-  ]);
+  void save(UserCourse course) {
+    final stamped = course.stamped(ref.read(clockProvider)());
+    _set(_with(stamped));
+    unawaited(ref.read(userDataProvider.notifier).pushOwnCourse(stamped));
+  }
+
+  /// Keeps a marker, so other devices learn that it was deleted.
+  void remove(String id) {
+    final old = state.where((c) => c.id == id).firstOrNull;
+    if (old != null) save(old.asDeleted());
+  }
+
+  /// Newest change wins. Returns the merged list.
+  List<UserCourse> merge(List<UserCourse> remote) {
+    final byId = {for (final c in state) c.id: c};
+    for (final c in remote) {
+      final local = byId[c.id];
+      if (local == null || c.updatedAt > local.updatedAt) byId[c.id] = c;
+    }
+    _set(byId.values.toList());
+    return state;
+  }
 }
 
-/// Everything listed in the catalog: guided first, then yours, then library.
+/// Everything listed in the catalog: your own courses, then one per opening.
 final catalogProvider = FutureProvider<List<Course>>((ref) async {
   final mine = <Course>[];
   for (final c in ref.watch(myCoursesProvider)) {
+    if (c.deleted) continue;
     try {
       mine.add(courseFromUser(c, CourseSource.mine));
     } on FormatException catch (e) {
@@ -92,7 +113,7 @@ final catalogProvider = FutureProvider<List<Course>>((ref) async {
   }
   final guided = await ref.watch(guidedProvider.future);
   final library = await ref.watch(libraryProvider.future);
-  return [...guided, ...mine, ...library.courses];
+  return [...mine, ...mergeCatalog(guided, library.courses)];
 });
 
 final courseProvider = FutureProvider.family<Course?, String>((ref, id) async {
@@ -185,7 +206,12 @@ class UserDataNotifier extends Notifier<UserData> {
         await _local.saveProgress(e.key, e.value);
       }
       await _local.saveStats(state.stats);
+      final mine = ref.read(myCoursesProvider.notifier).merge(remote.mine);
+      await _local.setBoardName(remote.boardName);
       _syncedUid = uid;
+      for (final course in mine) {
+        await _cloud!.pushOwnCourse(uid, course);
+      }
       // Read the latest state: a line may finish while this runs.
       for (final id in courses.keys) {
         await _cloud!.pushCourse(uid, id, state.course(id));
@@ -197,6 +223,17 @@ class UserDataNotifier extends Notifier<UserData> {
       status.set(SyncState.failed);
     } finally {
       _syncingUid = null;
+    }
+  }
+
+  Future<void> pushOwnCourse(UserCourse course) async {
+    final uid = _syncedUid;
+    if (uid == null) return;
+    try {
+      await _cloud!.pushOwnCourse(uid, course);
+    } on Object catch (e) {
+      debugPrint('Could not save the course to the server: $e');
+      ref.read(syncStateProvider.notifier).set(SyncState.failed);
     }
   }
 
@@ -238,5 +275,23 @@ class UserDataNotifier extends Notifier<UserData> {
       debugPrint('Could not save to the server: $e');
       ref.read(syncStateProvider.notifier).set(SyncState.failed);
     }
+  }
+}
+
+final boardStyleProvider = NotifierProvider<BoardStyleNotifier, BoardStyle>(
+  BoardStyleNotifier.new,
+);
+
+class BoardStyleNotifier extends Notifier<BoardStyle> {
+  @override
+  BoardStyle build() =>
+      BoardStyle.values.asNameMap()[ref
+          .watch(prefsProvider)
+          .getString('boardStyle')] ??
+      BoardStyle.green;
+
+  void set(BoardStyle style) {
+    state = style;
+    unawaited(ref.read(prefsProvider).setString('boardStyle', style.name));
   }
 }

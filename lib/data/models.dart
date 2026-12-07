@@ -8,6 +8,8 @@ class UserCourse {
     this.authorId = '',
     this.authorName = '',
     this.publishedId,
+    this.updatedAt = 0,
+    this.deleted = false,
   });
 
   final String id, title, pgn, authorId, authorName;
@@ -16,13 +18,35 @@ class UserCourse {
   /// Id of the community copy, when published.
   final String? publishedId;
 
-  UserCourse withPublished(String? publishedId) => UserCourse(
+  /// Milliseconds since the epoch of the last change.
+  final int updatedAt;
+  final bool deleted;
+
+  UserCourse _copy({
+    required String? publishedId,
+    required int updatedAt,
+    bool deleted = false,
+  }) => UserCourse(
     id: id,
     title: title,
     white: white,
-    pgn: pgn,
+    pgn: deleted ? '' : pgn,
     publishedId: publishedId,
+    updatedAt: updatedAt,
+    deleted: deleted,
   );
+
+  UserCourse withPublished(String? publishedId) =>
+      _copy(publishedId: publishedId, updatedAt: updatedAt, deleted: deleted);
+
+  UserCourse stamped(DateTime now) => _copy(
+    publishedId: publishedId,
+    updatedAt: now.millisecondsSinceEpoch,
+    deleted: deleted,
+  );
+
+  UserCourse asDeleted() =>
+      _copy(publishedId: null, updatedAt: updatedAt, deleted: true);
 
   Map<String, Object?> toJson() => {
     'id': id,
@@ -30,6 +54,8 @@ class UserCourse {
     'white': white,
     'pgn': pgn,
     'publishedId': publishedId,
+    'updatedAt': updatedAt,
+    'deleted': deleted,
   };
 
   factory UserCourse.fromJson(Map<String, dynamic> j) => UserCourse(
@@ -38,6 +64,8 @@ class UserCourse {
     white: j['white'] as bool,
     pgn: j['pgn'] as String,
     publishedId: j['publishedId'] as String?,
+    updatedAt: (j['updatedAt'] as num?)?.toInt() ?? 0,
+    deleted: j['deleted'] as bool? ?? false,
   );
 }
 

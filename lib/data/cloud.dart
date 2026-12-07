@@ -1,7 +1,14 @@
 import 'models.dart';
 import 'progress.dart';
 
-typedef CloudData = ({Map<String, CourseProgress> courses, Stats stats});
+typedef CloudData = ({
+  Map<String, CourseProgress> courses,
+  Stats stats,
+  List<UserCourse> mine,
+
+  /// The public leaderboard name, or null when not joined.
+  String? boardName,
+});
 
 /// A sign-in problem with a message fit to show.
 class AuthFailure implements Exception {
@@ -26,6 +33,7 @@ abstract class Cloud {
   Future<CloudData> pull(String uid);
   Future<void> pushCourse(String uid, String courseId, CourseProgress progress);
   Future<void> pushStats(String uid, Stats stats);
+  Future<void> pushOwnCourse(String uid, UserCourse course);
 
   Future<List<UserCourse>> communityCourses();
   Future<UserCourse?> communityCourse(String id);

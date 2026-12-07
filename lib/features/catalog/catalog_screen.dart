@@ -5,6 +5,7 @@ import 'package:go_router/go_router.dart';
 import '../../chess/course.dart';
 import '../../chess/position.dart';
 import '../../core/providers.dart';
+import '../../data/catalog.dart';
 import '../review/review_screen.dart';
 import '../trainer/board.dart';
 import 'filters.dart';
@@ -21,6 +22,8 @@ class _CatalogScreenState extends ConsumerState<CatalogScreen> {
   final _search = TextEditingController();
   bool? _white;
   CourseSource? _source;
+  String? _level;
+  bool _started = false;
   List<String> _moves = const [];
 
   @override
@@ -72,13 +75,20 @@ class _CatalogScreenState extends ConsumerState<CatalogScreen> {
         loading: () => const Center(child: CircularProgressIndicator()),
         error: (e, _) => Center(child: Text('Could not load courses.\n$e')),
         data: (all) {
-          final shown = filterCourses(
+          var shown = filterCourses(
             all,
             query: _search.text,
             white: _white,
             source: _source,
+            level: _level,
             moves: _moves,
           );
+          if (_started) {
+            shown = [
+              for (final c in shown)
+                if (data.course(c.id).lines.isNotEmpty) c,
+            ];
+          }
           final due = dueLines(all, data, now).length;
           final lineCount = all.fold(0, (n, c) => n + c.lines.length);
           final header = <Widget>[
@@ -153,6 +163,13 @@ class _CatalogScreenState extends ConsumerState<CatalogScreen> {
                   _white == false,
                   () => _white = _white == false ? null : false,
                 ),
+                for (final level in levels)
+                  _chip(
+                    level,
+                    _level == level,
+                    () => _level = _level == level ? null : level,
+                  ),
+                _chip('Started', _started, () => _started = !_started),
                 for (final (source, label) in const [
                   (CourseSource.guided, 'With coach notes'),
                   (CourseSource.mine, 'Mine'),

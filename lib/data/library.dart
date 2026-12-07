@@ -3,6 +3,7 @@ import 'dart:convert';
 import 'package:flutter/services.dart';
 
 import '../chess/course.dart';
+import 'levels.dart';
 
 /// Every named line from the open lichess-org/chess-openings data.
 class OpeningLibrary {
@@ -17,6 +18,29 @@ class OpeningLibrary {
     for (final t in pgn.split(' '))
       if (t.isNotEmpty && !t.endsWith('.')) t,
   ];
+
+  /// The course a name belongs to: "King's Gambit Accepted" and
+  /// "London System, with Bd3" join their parent openings.
+  static String familyOf(String name) {
+    final base = name
+        .split(':')
+        .first
+        .split(',')
+        .first
+        .replaceFirst(RegExp(r' (Accepted|Declined)$'), '');
+    return const {
+          'Vienna Gambit': 'Vienna Game',
+          "Queen's Pawn": "Queen's Pawn Game",
+        }[base] ??
+        base;
+  }
+
+  /// What distinguishes a line within its course.
+  static String _lineName(String name, String family) {
+    var rest = name.startsWith(family) ? name.substring(family.length) : name;
+    rest = rest.replaceFirst(RegExp(r'^[ ,:]+'), '');
+    return rest.isEmpty ? 'Main line' : rest;
+  }
 
   static String _slug(String name) => name
       .toLowerCase()
@@ -33,7 +57,7 @@ class OpeningLibrary {
         final id = _moves(cells[2]).join(' ');
         final name = cells[1];
         names[id] = name;
-        families.putIfAbsent(name.split(':').first, () => {})[id] = name;
+        families.putIfAbsent(familyOf(name), () => {})[id] = name;
       }
     }
 
@@ -46,10 +70,9 @@ class OpeningLibrary {
         // Sorting puts such an extension directly after its prefix.
         if (i + 1 < ids.length && ids[i + 1].startsWith('${ids[i]} ')) continue;
         final name = entry.value[ids[i]]!;
-        final colon = name.indexOf(': ');
         lines.add(
           CourseLine(
-            name: colon < 0 ? 'Main line' : name.substring(colon + 2),
+            name: _lineName(name, entry.key),
             moves: [for (final san in ids[i].split(' ')) MoveStep(san)],
           ),
         );
@@ -61,7 +84,7 @@ class OpeningLibrary {
           id: 'lib-${_slug(entry.key)}',
           title: entry.key,
           playsWhite: !black,
-          level: 'Library',
+          level: levelFor(entry.key),
           summary:
               '${lines.length} named '
               '${lines.length == 1 ? 'line' : 'lines'}, moves and names only.',

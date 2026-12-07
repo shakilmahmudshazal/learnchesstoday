@@ -8,6 +8,7 @@ List<Course> filterCourses(
   String query = '',
   bool? white,
   CourseSource? source,
+  String? level,
   List<String> moves = const [],
 }) {
   final q = query.trim().toLowerCase();
@@ -24,6 +25,7 @@ List<Course> filterCourses(
         (c) =>
             (white == null || c.playsWhite == white) &&
             (source == null || c.source == source) &&
+            (level == null || c.level == level) &&
             (q.isEmpty ||
                 c.title.toLowerCase().contains(q) ||
                 c.lines.any((l) => l.name.toLowerCase().contains(q))) &&

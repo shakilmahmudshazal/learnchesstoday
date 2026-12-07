@@ -19,7 +19,7 @@
   },
   {
     "id": "caro-kann",
-    "title": "Caro-Kann Defence",
+    "title": "Caro-Kann Defense",
     "side": "black",
     "level": "Intermediate",
     "summary": "A sturdy answer to 1.e4 that keeps your light-squared bishop active.",
@@ -64,7 +64,7 @@
   },
   {
     "id": "sicilian",
-    "title": "Sicilian Defence",
+    "title": "Sicilian Defense",
     "side": "black",
     "level": "Advanced",
     "summary": "Unbalanced play for the win against 1.e4.",
@@ -73,7 +73,7 @@
   },
   {
     "id": "french",
-    "title": "French Defence",
+    "title": "French Defense",
     "side": "black",
     "level": "Intermediate",
     "summary": "A solid chain with a clear plan: hit it with ...c5.",
@@ -82,7 +82,7 @@
   },
   {
     "id": "scandinavian",
-    "title": "Scandinavian Defence",
+    "title": "Scandinavian Defense",
     "side": "black",
     "level": "Beginner",
     "summary": "A direct answer to 1.e4 with little theory.",
@@ -91,7 +91,7 @@
   },
   {
     "id": "kings-indian",
-    "title": "King's Indian Defence",
+    "title": "King's Indian Defense",
     "side": "black",
     "level": "Advanced",
     "summary": "Let White build a centre, then strike it.",

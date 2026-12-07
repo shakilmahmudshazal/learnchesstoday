@@ -149,7 +149,10 @@ class _CreatorScreenState extends ConsumerState<CreatorScreen> {
 
   @override
   Widget build(BuildContext context) {
-    final mine = ref.watch(myCoursesProvider);
+    final mine = [
+      for (final c in ref.watch(myCoursesProvider))
+        if (!c.deleted) c,
+    ];
     final user = ref.watch(authProvider).value;
     final text = Theme.of(context).textTheme;
     return Scaffold(

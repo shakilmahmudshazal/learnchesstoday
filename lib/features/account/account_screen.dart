@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
+import '../../core/board_colors.dart';
 import '../../core/providers.dart';
 import '../../core/widgets.dart';
 import '../../data/cloud.dart';
@@ -100,6 +101,12 @@ class _AccountScreenState extends ConsumerState<AccountScreen> {
     final sync = ref.watch(syncStateProvider);
     final joined = ref.read(repositoryProvider).boardName != null;
     final text = Theme.of(context).textTheme;
+    // A sync may bring the leaderboard name from another device.
+    ref.listen(syncStateProvider, (_, next) {
+      if (next == SyncState.synced) {
+        _name.text = ref.read(repositoryProvider).boardName ?? '';
+      }
+    });
 
     return Scaffold(
       appBar: AppBar(title: const Text('Account')),
@@ -194,6 +201,22 @@ class _AccountScreenState extends ConsumerState<AccountScreen> {
               ],
             ),
           ],
+          const Divider(height: 32),
+          Text('Board colours', style: text.titleMedium),
+          const SizedBox(height: 8),
+          Wrap(
+            spacing: 8,
+            children: [
+              for (final style in BoardStyle.values)
+                ChoiceChip(
+                  avatar: CircleAvatar(backgroundColor: style.dark),
+                  label: Text(style.label),
+                  selected: ref.watch(boardStyleProvider) == style,
+                  onSelected: (_) =>
+                      ref.read(boardStyleProvider.notifier).set(style),
+                ),
+            ],
+          ),
           const SizedBox(height: 24),
           TextButton(
             onPressed: () => context.go('/privacy'),

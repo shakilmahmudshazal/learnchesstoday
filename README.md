@@ -4,11 +4,12 @@ Chess opening trainer built with Flutter and Firebase.
 Live at https://learnchesstoday.web.app
 
 ## Features
-- Annotated courses, plus a library of every named line in the open
-  lichess-org/chess-openings data.
+- One course per opening, each with a level: 11 have coach notes, and every
+  named line in the open lichess-org/chess-openings data is covered.
 - Learn, Practice, Drill, Time, Puzzles and Arena modes.
 - Spaced repetition (FSRS) with a review queue, XP and daily streaks.
 - Search by name or by moves.
+- Filter by side and level; choose board colours.
 - Create courses by pasting PGN or playing moves; publish them.
 - Google and email sign-in, cross-device sync and an opt-in leaderboard.
 
@@ -32,7 +33,7 @@ Live at https://learnchesstoday.web.app
   Preventing that needs Cloud Functions (Blaze plan).
 - Reported community courses are reviewed by hand in the `reports` collection.
 - Security rules have not been tested with the Firebase emulator.
-- Courses you create are stored on one device unless published.
+- Opening levels outside the annotated courses are rough estimates.
 - No paid plans yet.
 
 ## Courses

@@ -1,3 +1,5 @@
+import 'dart:convert';
+
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/foundation.dart';
@@ -105,7 +107,8 @@ class FirebaseCloud implements Cloud {
     });
     final mine = await _community.where('authorId', isEqualTo: user.uid).get();
     final progress = await _userDoc(user.uid).collection('courses').get();
-    for (final doc in [...mine.docs, ...progress.docs]) {
+    final own = await _userDoc(user.uid).collection('mine').get();
+    for (final doc in [...mine.docs, ...progress.docs, ...own.docs]) {
       await doc.reference.delete();
     }
     await _board.doc(user.uid).delete();
@@ -125,10 +128,26 @@ class FirebaseCloud implements Cloud {
         debugPrint('Skipping unreadable progress ${doc.id}: $e');
       }
     }
+    final own = await _userDoc(uid).collection('mine').get();
+    final mine = <UserCourse>[];
+    for (final doc in own.docs) {
+      try {
+        mine.add(
+          UserCourse.fromJson(
+            jsonDecode(doc.data()['data'] as String) as Map<String, dynamic>,
+          ),
+        );
+      } on Object catch (e) {
+        debugPrint('Skipping unreadable course ${doc.id}: $e');
+      }
+    }
+    final entry = await _board.doc(uid).get();
     final raw = stats.data()?['stats'] as String?;
     return (
       courses: progress,
       stats: raw == null ? const Stats() : Stats.decode(raw),
+      mine: mine,
+      boardName: entry.data()?['name'] as String?,
     );
   }
 
@@ -146,6 +165,13 @@ class FirebaseCloud implements Cloud {
   @override
   Future<void> pushStats(String uid, Stats stats) =>
       _userDoc(uid).set({'stats': stats.encode()});
+
+  @override
+  Future<void> pushOwnCourse(String uid, UserCourse course) =>
+      _userDoc(uid)
+          .collection('mine')
+          .doc(course.id)
+          .set({'data': jsonEncode(course.toJson())});
 
   static UserCourse? _course(String id, Map<String, dynamic>? d) {
     if (d == null) return null;

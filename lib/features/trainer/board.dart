@@ -3,11 +3,10 @@ import 'dart:math' as math;
 import 'package:flutter/material.dart';
 
 import '../../chess/position.dart';
+import '../../core/board_colors.dart';
 import 'pieces.dart';
 
 const _files = 'abcdefgh';
-const _light = Color(0xFFE8E4D3);
-const _dark = Color(0xFF6E9172);
 
 /// Tap-to-move and drag-and-drop board. It only reports attempted moves;
 /// the owner decides whether they happen.
@@ -123,7 +122,9 @@ class _ChessBoardState extends State<ChessBoard> {
     final square = _square(row, col);
     final piece = widget.position.pieceAt(square);
     final isLight = (row + col).isEven;
-    var color = isLight ? _light : _dark;
+    final style =
+        Theme.of(context).extension<BoardColors>()?.style ?? BoardStyle.green;
+    var color = isLight ? style.light : style.dark;
     void tint(Color c) => color = Color.alphaBlend(c, color);
     if (square == widget.lastMove?.from || square == widget.lastMove?.to) {
       tint(const Color(0x66F5D547));
@@ -141,7 +142,7 @@ class _ChessBoardState extends State<ChessBoard> {
     final label = TextStyle(
       fontSize: size * 0.18,
       fontWeight: FontWeight.w700,
-      color: isLight ? _dark : _light,
+      color: isLight ? style.dark : style.light,
     );
     final draggable = widget.onMove != null && piece != null && _own(square);
 

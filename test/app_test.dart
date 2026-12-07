@@ -26,7 +26,14 @@ void main() {
       ),
     );
     await tester.pumpAndSettle();
-    await tester.tap(find.text('Italian Game').first);
+    await tester.scrollUntilVisible(
+      find.text('Italian Game'),
+      200,
+      scrollable: find.byType(Scrollable).first,
+    );
+    await tester.ensureVisible(find.text('Italian Game'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Italian Game'));
     await tester.pumpAndSettle();
     await tester.tap(find.text('Essentials'));
     await tester.pumpAndSettle();
@@ -55,7 +62,14 @@ void main() {
     );
     await tester.pumpAndSettle();
     expect(tester.takeException(), isNull);
-    await tester.tap(find.text('Italian Game').first);
+    await tester.scrollUntilVisible(
+      find.text('Italian Game'),
+      200,
+      scrollable: find.byType(Scrollable).first,
+    );
+    await tester.ensureVisible(find.text('Italian Game'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Italian Game'));
     await tester.pumpAndSettle();
     await tester.tap(find.text('Essentials'));
     await tester.pumpAndSettle();
@@ -85,7 +99,7 @@ void main() {
       '/leaderboard',
       '/account',
       '/privacy',
-      '/course/lib-french-defense',
+      '/course/french',
     ]) {
       router.go(path);
       await tester.pumpAndSettle();
