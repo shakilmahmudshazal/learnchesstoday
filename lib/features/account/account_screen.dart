@@ -96,17 +96,33 @@ class _AccountScreenState extends ConsumerState<AccountScreen> {
     }, 'Could not delete the account. Try again.');
   }
 
+  bool _checking = false;
+  String? _updateStatus;
+
   Future<void> _checkUpdate() async {
+    setState(() {
+      _checking = true;
+      _updateStatus = null;
+    });
     ref.invalidate(updateProvider);
-    String? message;
+    String message;
     try {
-      if (await ref.read(updateProvider.future) == null) {
-        message = 'You have the latest version.';
-      }
+      final update = await ref.read(updateProvider.future);
+      message = update == null
+          ? 'You have the latest version.'
+          : 'Version ${update.version} is ready. Press Update above.';
     } on UpdateFailure catch (e) {
       message = e.message;
+    } on Object catch (e) {
+      debugPrint('Update check failed: $e');
+      message = 'Could not check for updates.';
     }
-    if (message != null && mounted) showMessage(context, message);
+    if (mounted) {
+      setState(() {
+        _checking = false;
+        _updateStatus = message;
+      });
+    }
   }
 
   @override
@@ -240,10 +256,11 @@ class _AccountScreenState extends ConsumerState<AccountScreen> {
             Align(
               alignment: Alignment.centerLeft,
               child: TextButton(
-                onPressed: _checkUpdate,
-                child: const Text('Check for updates'),
+                onPressed: _checking ? null : _checkUpdate,
+                child: Text(_checking ? 'Checking…' : 'Check for updates'),
               ),
             ),
+            if (_updateStatus != null) Text(_updateStatus!),
           ],
           const SizedBox(height: 24),
           TextButton(

@@ -1,3 +1,5 @@
+import 'package:chesspro/chess/slides.dart';
+
 import 'dart:convert';
 import 'dart:io';
 
@@ -18,6 +20,44 @@ Position after(String moves) {
 }
 
 void main() {
+  group('piece movement', () {
+    List<(String, String)> moved(List<String> before, String san) {
+      final position = Position();
+      for (final s in before) {
+        position.play(s);
+      }
+      Map<String, BoardPiece> pieces() => {
+        for (final f in 'abcdefgh'.split(''))
+          for (var r = 1; r <= 8; r++) '$f$r': ?position.pieceAt('$f$r'),
+      };
+      final from = pieces();
+      expect(position.play(san), isNotNull);
+      return [for (final s in slidesBetween(from, pieces())) (s.from, s.to)];
+    }
+
+    test('follows a move, a capture and castling', () {
+      expect(moved([], 'e4'), [('e2', 'e4')]);
+      expect(moved(['e4', 'd5'], 'exd5'), [('e4', 'd5')]);
+      expect(moved(['e4', 'e5', 'Nf3', 'Nc6', 'Bc4', 'Bc5'], 'O-O').toSet(), {
+        ('e1', 'g1'),
+        ('h1', 'f1'),
+      });
+    });
+
+    test('stays still for a jump across many moves', () {
+      final later = Position();
+      for (final s in ['e4', 'e5', 'Nf3', 'Nc6', 'Bc4']) {
+        later.play(s);
+      }
+      final start = Position();
+      Map<String, BoardPiece> pieces(Position p) => {
+        for (final f in 'abcdefgh'.split(''))
+          for (var r = 1; r <= 8; r++) '$f$r': ?p.pieceAt('$f$r'),
+      };
+      expect(slidesBetween(pieces(start), pieces(later)), isEmpty);
+    });
+  });
+
   group('rules', () {
     test('castling moves the rook', () {
       final p = after('e4 e5 Nf3 Nc6 Bc4 Bc5 O-O');

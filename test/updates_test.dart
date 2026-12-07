@@ -46,6 +46,23 @@ void main() {
     );
   });
 
+  test('falls back to the release page when GitHub limits requests', () async {
+    final client = MockClient((request) async {
+      if (request.url.host == 'api.github.com') return http.Response('', 403);
+      return http.Response(
+        '',
+        302,
+        headers: {
+          'location': 'https://github.com/shakilmahmudshazal/learnchesstoday/releases/tag/v9.0.0',
+        },
+      );
+    });
+    final update = await checkForUpdate(client);
+    expect(update!.version, '9.0.0');
+    expect(update.url.path, endsWith('/releases/download/v9.0.0/$apkName'));
+    expect(await checkForUpdate(client, current: '9.0.0'), isNull);
+  });
+
   test('a download is checked against the published hash', () async {
     final folder = Directory.systemTemp.createTempSync();
     addTearDown(() => folder.deleteSync(recursive: true));

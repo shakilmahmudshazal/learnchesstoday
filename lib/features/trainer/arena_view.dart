@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 
 import '../../training/arena.dart';
 import 'board.dart';
+import 'coach_bubble.dart';
 import 'layout.dart';
 
 class ArenaView extends StatefulWidget {
@@ -13,6 +14,7 @@ class ArenaView extends StatefulWidget {
     required this.best,
     required this.onDone,
     required this.again,
+    this.top,
     this.header = const [],
   });
 
@@ -20,6 +22,7 @@ class ArenaView extends StatefulWidget {
   final int best;
   final void Function(ArenaGame game) onDone;
   final VoidCallback again;
+  final Widget? top;
   final List<Widget> header;
 
   @override
@@ -75,6 +78,7 @@ class _ArenaViewState extends State<ArenaView> {
         ? 'You reached the end of a line.'
         : 'Stay in book. Any move the course knows counts.';
     return BoardLayout(
+      top: widget.top,
       board: ChessBoard(
         position: _game.position,
         lastMove: _game.lastMove,
@@ -88,12 +92,7 @@ class _ArenaViewState extends State<ArenaView> {
           ...widget.header,
           Text('Score ${_game.score}', style: text.headlineMedium),
           Text('Best ${widget.best}', style: text.labelMedium),
-          Card(
-            child: Padding(
-              padding: const EdgeInsets.all(14),
-              child: Text(message, style: text.bodyLarge),
-            ),
-          ),
+          CoachBubble(message),
           if (_game.isOver)
             FilledButton(
               onPressed: widget.again,

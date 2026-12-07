@@ -79,7 +79,7 @@ class _DepthPicker extends ConsumerWidget {
             ),
             const SizedBox(height: 16),
             option(Depth.essentials, 'Essentials', 'The lines to start with'),
-            option(Depth.full, 'Everything', 'Every line in the course'),
+            option(Depth.full, 'All lines', 'Every line in the course'),
           ],
         ),
       ),
@@ -239,6 +239,39 @@ class _TrainerState extends ConsumerState<_Trainer> {
       return const Center(child: Text('No lines to train from this side.'));
     }
 
+    final top = Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        SegmentedButton<Depth>(
+          showSelectedIcon: false,
+          segments: [
+            for (final (depth, label) in const [
+              (Depth.essentials, 'Essentials'),
+              (Depth.full, 'All lines'),
+            ])
+              ButtonSegment(
+                value: depth,
+                label: Text(
+                  '$label (${widget.course.linesFor(depth, white: _white).length})',
+                ),
+              ),
+          ],
+          selected: {widget.depth},
+          onSelectionChanged: (chosen) => ref
+              .read(userDataProvider.notifier)
+              .save(_id, progress.copyWith(depth: chosen.single)),
+        ),
+        const SizedBox(height: 10),
+        LinearProgressIndicator(value: learned / lines.length),
+        const SizedBox(height: 4),
+        Text(
+          '$learned of ${lines.length} lines learned',
+          style: text.labelMedium,
+        ),
+        const SizedBox(height: 12),
+      ],
+    );
+
     final header = <Widget>[
       Wrap(
         spacing: 6,
@@ -276,10 +309,6 @@ class _TrainerState extends ConsumerState<_Trainer> {
               : '${_mode.label} line',
           style: text.titleMedium,
         ),
-      Text(
-        '$learned of ${lines.length} lines learned',
-        style: text.labelMedium,
-      ),
       if (_mode == CourseMode.drill)
         Text(
           'Run $_drillStreak · best ${progress.bestDrill}',
@@ -295,6 +324,7 @@ class _TrainerState extends ConsumerState<_Trainer> {
         best: progress.bestArena,
         onDone: _arenaDone,
         again: () => setState(() => _start(CourseMode.arena)),
+        top: top,
         header: header,
       );
     }
@@ -308,6 +338,7 @@ class _TrainerState extends ConsumerState<_Trainer> {
       timeLimit: _mode == CourseMode.time
           ? Duration(seconds: 5 + 3 * userMoves)
           : null,
+      top: top,
       header: header,
       onDone: _lineDone,
       next: () => setState(() => _start(_mode, previous: session.line.id)),
@@ -316,42 +347,30 @@ class _TrainerState extends ConsumerState<_Trainer> {
         Wrap(
           alignment: WrapAlignment.center,
           children: [
-            TextButton(
+            TextButton.icon(
+              icon: const Icon(Icons.replay, size: 18),
               onPressed: () => setState(
                 () => _start(
                   _mode,
                   line: _mode == CourseMode.puzzles ? null : session.line,
                 ),
               ),
-              child: const Text('Restart'),
+              label: const Text('Restart'),
             ),
-            TextButton(
+            TextButton.icon(
+              icon: const Icon(Icons.format_list_numbered, size: 18),
               onPressed: _chooseLine,
-              child: const Text('Choose line'),
+              label: const Text('Choose line'),
             ),
-            TextButton(
-              onPressed: () => ref
-                  .read(userDataProvider.notifier)
-                  .save(
-                    _id,
-                    progress.copyWith(
-                      depth: widget.depth == Depth.full
-                          ? Depth.essentials
-                          : Depth.full,
-                    ),
-                  ),
-              child: Text(
-                widget.depth == Depth.full ? 'Essentials only' : 'All lines',
-              ),
-            ),
-            TextButton(
+            TextButton.icon(
+              icon: const Icon(Icons.swap_vert, size: 18),
               onPressed: () {
                 ref
                     .read(userDataProvider.notifier)
                     .save(_id, progress.copyWith(white: !_white));
                 setState(() => _start(CourseMode.learn));
               },
-              child: Text('Play as ${_white ? 'Black' : 'White'}'),
+              label: Text('Play as ${_white ? 'Black' : 'White'}'),
             ),
           ],
         ),

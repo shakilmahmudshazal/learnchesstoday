@@ -14,6 +14,7 @@ class BoardLayout extends StatelessWidget {
     required this.board,
     required this.panel,
     this.side,
+    this.top,
     this.above,
     this.below,
   });
@@ -22,6 +23,9 @@ class BoardLayout extends StatelessWidget {
 
   /// A narrow column left of the board, as tall as it.
   final Widget? side;
+
+  /// Controls that head the panel, or sit over the board on a narrow screen.
+  final Widget? top;
 
   /// Strips over and under the board, each [stripHeight] tall.
   final Widget? above, below;
@@ -86,7 +90,12 @@ class BoardLayout extends StatelessWidget {
                 width: 336,
                 child: SingleChildScrollView(
                   padding: const EdgeInsets.symmetric(vertical: 16),
-                  child: panel,
+                  child: top == null
+                      ? panel
+                      : Column(
+                          crossAxisAlignment: CrossAxisAlignment.stretch,
+                          children: [top!, panel],
+                        ),
                 ),
               ),
             ],
@@ -97,6 +106,7 @@ class BoardLayout extends StatelessWidget {
         padding: const EdgeInsets.all(12),
         child: Column(
           children: [
+            if (top != null) SizedBox(width: double.infinity, child: top),
             _framed(box.maxWidth - 24),
             const SizedBox(height: 12),
             panel,

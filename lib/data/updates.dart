@@ -5,10 +5,11 @@ import 'package:crypto/crypto.dart';
 import 'package:http/http.dart' as http;
 
 /// Must match `version` in pubspec.yaml; a test checks this.
-const appVersion = '1.1.1';
+const appVersion = '1.2.0';
 
+const _repository = 'shakilmahmudshazal/learnchesstoday';
 const _latestRelease =
-    'https://api.github.com/repos/shakilmahmudshazal/learnchesstoday/releases/latest';
+    'https://api.github.com/repos/$_repository/releases/latest';
 const apkName = 'learnchesstoday.apk';
 
 class AppUpdate {
@@ -72,20 +73,58 @@ AppUpdate? updateFromRelease(
   return null;
 }
 
-Future<AppUpdate?> checkForUpdate(http.Client client) async {
+Future<AppUpdate?> checkForUpdate(
+  http.Client client, {
+  String current = appVersion,
+}) async {
   try {
     final response = await client
         .get(Uri.parse(_latestRelease))
         .timeout(const Duration(seconds: 20));
-    if (response.statusCode != 200) {
-      throw const UpdateFailure('Could not check for updates.');
+    if (response.statusCode == 200) {
+      return updateFromRelease(
+        jsonDecode(response.body) as Map<String, dynamic>,
+        current: current,
+      );
     }
-    return updateFromRelease(jsonDecode(response.body) as Map<String, dynamic>);
+    // GitHub limits this per network address, which mobile users share.
+    return await _fromReleasePage(client, current);
   } on UpdateFailure {
     rethrow;
   } on Object {
-    throw const UpdateFailure('Could not check for updates.');
+    throw const UpdateFailure(
+      'Could not check for updates. Check your connection and try again.',
+    );
   }
+}
+
+/// The release page redirects to the latest version, with no request limit.
+/// It gives no hash; Android still checks the signature when installing.
+Future<AppUpdate?> _fromReleasePage(http.Client client, String current) async {
+  final request = http.Request(
+    'GET',
+    Uri.https('github.com', '/$_repository/releases/latest'),
+  )..followRedirects = false;
+  final response = await client
+      .send(request)
+      .timeout(const Duration(seconds: 20));
+  final tag = RegExp(r'/releases/tag/(v[0-9.]+)$')
+      .firstMatch(response.headers['location'] ?? '')?[1];
+  if (tag == null) {
+    throw UpdateFailure(
+      'Could not check for updates (GitHub answered ${response.statusCode}).',
+    );
+  }
+  return updateFromRelease({
+    'tag_name': tag,
+    'assets': [
+      {
+        'name': apkName,
+        'browser_download_url':
+            'https://github.com/$_repository/releases/download/$tag/$apkName',
+      },
+    ],
+  }, current: current);
 }
 
 /// Saves the APK into [folder] and verifies it.

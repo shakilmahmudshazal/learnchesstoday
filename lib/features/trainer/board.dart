@@ -3,6 +3,7 @@ import 'dart:math' as math;
 import 'package:flutter/material.dart';
 
 import '../../chess/position.dart';
+import '../../chess/slides.dart';
 import '../../core/board_colors.dart';
 import 'pieces.dart';
 
@@ -42,9 +43,66 @@ class ChessBoard extends StatefulWidget {
   State<ChessBoard> createState() => _ChessBoardState();
 }
 
-class _ChessBoardState extends State<ChessBoard> {
+class _ChessBoardState extends State<ChessBoard>
+    with SingleTickerProviderStateMixin {
   String? _selected;
   String? _fen;
+
+  late final _motion =
+      AnimationController(
+        vsync: this,
+        duration: const Duration(milliseconds: 220),
+      )..addStatusListener((status) {
+        if (status == AnimationStatus.completed) {
+          setState(() => _slides = const []);
+        }
+      });
+
+  /// The pieces as last drawn. Positions are changed in place, so a copy is
+  /// the only way to tell what moved.
+  Map<String, BoardPiece>? _shown;
+  List<Slide> _slides = const [];
+
+  /// A move the user dragged into place, which needs no animation.
+  (String, String)? _dragged;
+
+  @override
+  void dispose() {
+    _motion.dispose();
+    super.dispose();
+  }
+
+  Map<String, BoardPiece> _pieces() => {
+    for (var row = 0; row < 8; row++)
+      for (var col = 0; col < 8; col++)
+        _square(row, col): ?widget.position.pieceAt(_square(row, col)),
+  };
+
+  void _animateChanges() {
+    final now = _pieces();
+    final before = _shown;
+    _shown = now;
+    if (before == null) return;
+    var slides = slidesBetween(before, now);
+    final unchanged = slides.isEmpty && _samePieces(before, now);
+    if (unchanged) return;
+    final dragged = _dragged;
+    _dragged = null;
+    if (dragged != null) {
+      slides = [
+        for (final s in slides)
+          if ((s.from, s.to) != dragged) s,
+      ];
+    }
+    if (MediaQuery.disableAnimationsOf(context)) slides = const [];
+    _slides = slides;
+    if (slides.isNotEmpty) _motion.forward(from: 0);
+  }
+
+  static bool _samePieces(
+    Map<String, BoardPiece> a,
+    Map<String, BoardPiece> b,
+  ) => a.length == b.length && a.entries.every((e) => b[e.key] == e.value);
 
   String _square(int row, int col) {
     final file = widget.whiteAtBottom ? col : 7 - col;
@@ -82,6 +140,7 @@ class _ChessBoardState extends State<ChessBoard> {
       _fen = widget.position.fen;
       _selected = null;
     }
+    _animateChanges();
     final targets = _selected == null
         ? const <String>{}
         : widget.position.targetsFrom(_selected!);
@@ -104,6 +163,7 @@ class _ChessBoardState extends State<ChessBoard> {
                     ),
                 ],
               ),
+              for (final slide in _slides) ..._moving(slide, size),
               if (widget.arrow != null)
                 IgnorePointer(
                   child: CustomPaint(
@@ -142,6 +202,35 @@ class _ChessBoardState extends State<ChessBoard> {
     );
   }
 
+  /// The piece in flight, above whatever it is about to take.
+  List<Widget> _moving(Slide slide, double size) {
+    Widget art(BoardPiece piece) => IgnorePointer(
+      child: CustomPaint(
+        size: Size.square(size),
+        painter: PiecePainter(piece.type, piece.white),
+      ),
+    );
+    final half = Offset(size / 2, size / 2);
+    final from = _center(slide.from, size) - half;
+    final to = _center(slide.to, size) - half;
+    return [
+      if (slide.captured != null)
+        Positioned(left: to.dx, top: to.dy, child: art(slide.captured!)),
+      AnimatedBuilder(
+        animation: _motion,
+        child: art(slide.piece),
+        builder: (context, child) {
+          final at = Offset.lerp(
+            from,
+            to,
+            Curves.easeInOutCubic.transform(_motion.value),
+          )!;
+          return Positioned(left: at.dx, top: at.dy, child: child!);
+        },
+      ),
+    ];
+  }
+
   Widget _buildSquare(int row, int col, double size, Set<String> targets) {
     final square = _square(row, col);
     final piece = widget.position.pieceAt(square);
@@ -157,7 +246,8 @@ class _ChessBoardState extends State<ChessBoard> {
     if (square == widget.hintSquare) tint(const Color(0xAAFF9F1C));
     if (square == widget.wrongSquare) tint(const Color(0xAAE5484D));
 
-    final art = piece == null
+    // Drawn by the overlay while it is still on its way.
+    final art = piece == null || _slides.any((s) => s.to == square)
         ? null
         : CustomPaint(
             size: Size.square(size),
@@ -174,6 +264,7 @@ class _ChessBoardState extends State<ChessBoard> {
       onWillAcceptWithDetails: (d) =>
           widget.position.targetsFrom(d.data).contains(square),
       onAcceptWithDetails: (d) {
+        _dragged = (d.data, square);
         setState(() => _selected = null);
         widget.onMove?.call(d.data, square);
       },

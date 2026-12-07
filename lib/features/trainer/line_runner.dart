@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 
 import '../../training/session.dart';
 import 'board.dart';
+import 'coach_bubble.dart';
 import 'layout.dart';
 
 /// Plays one session on screen. Give it a new key to start another.
@@ -15,6 +16,7 @@ class LineRunner extends StatefulWidget {
     required this.onDone,
     this.names = const {},
     this.timeLimit,
+    this.top,
     this.header = const [],
     this.footer = const [],
     this.next,
@@ -27,6 +29,7 @@ class LineRunner extends StatefulWidget {
   /// Position names by space-separated moves, shown while learning.
   final Map<String, String> names;
   final Duration? timeLimit;
+  final Widget? top;
   final List<Widget> header;
   final List<Widget> footer;
 
@@ -168,6 +171,7 @@ class _LineRunnerState extends State<LineRunner> {
     final text = Theme.of(context).textTheme;
 
     return BoardLayout(
+      top: widget.top,
       board: ChessBoard(
         position: position,
         lastMove: lastMove,
@@ -191,12 +195,7 @@ class _LineRunnerState extends State<LineRunner> {
               textAlign: TextAlign.end,
             ),
           ],
-          Card(
-            child: Padding(
-              padding: const EdgeInsets.all(14),
-              child: Text(_coach(), style: text.bodyLarge),
-            ),
-          ),
+          CoachBubble(_coach()),
           const SizedBox(height: 8),
           Row(
             children: [

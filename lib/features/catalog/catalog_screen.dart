@@ -4,9 +4,11 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../chess/course.dart';
+import '../../chess/notation.dart';
 import '../../chess/position.dart';
 import '../../core/open_url.dart';
 import '../../core/providers.dart';
+import '../../core/theme.dart';
 import '../../data/catalog.dart';
 import '../review/review_screen.dart';
 import '../trainer/board.dart';
@@ -164,9 +166,7 @@ class _CatalogScreenState extends ConsumerState<CatalogScreen> {
               ),
             ),
             const SizedBox(height: 8),
-            Wrap(
-              spacing: 8,
-              runSpacing: 8,
+            _Filters(
               children: [
                 _chip(
                   'White',
@@ -205,34 +205,69 @@ class _CatalogScreenState extends ConsumerState<CatalogScreen> {
             const SizedBox(height: 12),
             if (shown.isEmpty) const Text('No courses match.'),
           ];
-          return Center(
-            child: ConstrainedBox(
-              constraints: const BoxConstraints(maxWidth: 760),
-              // Built lazily: there are well over a hundred courses.
-              child: ListView.builder(
-                padding: const EdgeInsets.all(16),
-                itemCount: header.length + shown.length + 1,
-                itemBuilder: (context, i) {
-                  if (i < header.length) return header[i];
-                  final index = i - header.length;
-                  if (index < shown.length) {
-                    return CourseCard(
-                      shown[index],
-                      key: ValueKey(shown[index].id),
-                    );
-                  }
-                  return TextButton(
-                    onPressed: () => context.go('/privacy'),
-                    child: const Text('Privacy and credits'),
-                  );
-                },
-              ),
-            ),
+          return LayoutBuilder(
+            builder: (context, box) {
+              final columns = box.maxWidth >= 900 ? 2 : 1;
+              final rows = (shown.length / columns).ceil();
+              return Center(
+                child: ConstrainedBox(
+                  constraints: BoxConstraints(
+                    maxWidth: columns == 2 ? 1120 : 760,
+                  ),
+                  // Built lazily: there are well over a hundred courses.
+                  child: ListView.builder(
+                    padding: const EdgeInsets.all(16),
+                    itemCount: header.length + rows + 1,
+                    itemBuilder: (context, i) {
+                      if (i < header.length) return header[i];
+                      final row = i - header.length;
+                      if (row < rows) {
+                        final first = row * columns;
+                        return Row(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            for (var c = first; c < first + columns; c++) ...[
+                              if (c > first) const SizedBox(width: 12),
+                              Expanded(
+                                child: c < shown.length
+                                    ? CourseCard(
+                                        shown[c],
+                                        key: ValueKey(shown[c].id),
+                                      )
+                                    : const SizedBox.shrink(),
+                              ),
+                            ],
+                          ],
+                        );
+                      }
+                      return TextButton(
+                        onPressed: () => context.go('/privacy'),
+                        child: const Text('Privacy and credits'),
+                      );
+                    },
+                  ),
+                ),
+              );
+            },
           );
         },
       ),
     );
   }
+}
+
+/// A wrapping row of chips, or a single swipeable one on a narrow screen.
+class _Filters extends StatelessWidget {
+  const _Filters({required this.children});
+  final List<Widget> children;
+
+  @override
+  Widget build(BuildContext context) => MediaQuery.sizeOf(context).width >= 600
+      ? Wrap(spacing: 8, runSpacing: 8, children: children)
+      : SingleChildScrollView(
+          scrollDirection: Axis.horizontal,
+          child: Row(spacing: 8, children: children),
+        );
 }
 
 class CourseCard extends ConsumerWidget {
@@ -272,10 +307,13 @@ class CourseCard extends ConsumerWidget {
               SizedBox.square(
                 dimension: 112,
                 child: IgnorePointer(
-                  child: ChessBoard(
-                    position: _preview(),
-                    whiteAtBottom: course.playsWhite,
-                    showCoordinates: false,
+                  child: ClipRRect(
+                    borderRadius: BorderRadius.circular(6),
+                    child: ChessBoard(
+                      position: _preview(),
+                      whiteAtBottom: course.playsWhite,
+                      showCoordinates: false,
+                    ),
                   ),
                 ),
               ),
@@ -285,12 +323,53 @@ class CourseCard extends ConsumerWidget {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Text(course.title, style: text.titleLarge),
+                    const SizedBox(height: 4),
                     Text(
-                      '${course.playsWhite ? 'White' : 'Black'} · ${course.level}',
-                      style: text.labelMedium,
+                      scoresheet(
+                        course.lines.first.moves.take(5).map((m) => m.san),
+                      ),
+                      style: text.titleSmall?.copyWith(
+                        color: Palette.boxwood,
+                        fontFeatures: const [FontFeature.tabularFigures()],
+                      ),
                     ),
                     const SizedBox(height: 6),
-                    Text(course.summary, style: text.bodyMedium),
+                    Wrap(
+                      spacing: 14,
+                      crossAxisAlignment: WrapCrossAlignment.center,
+                      children: [
+                        Row(
+                          mainAxisSize: MainAxisSize.min,
+                          children: [
+                            Container(
+                              width: 12,
+                              height: 12,
+                              decoration: BoxDecoration(
+                                color: course.playsWhite
+                                    ? Palette.ivory
+                                    : Colors.black,
+                                shape: BoxShape.circle,
+                                border: Border.all(color: Palette.sage),
+                              ),
+                            ),
+                            const SizedBox(width: 6),
+                            Text(
+                              course.playsWhite ? 'White' : 'Black',
+                              style: text.labelMedium,
+                            ),
+                          ],
+                        ),
+                        Text(course.level, style: text.labelMedium),
+                      ],
+                    ),
+                    const SizedBox(height: 6),
+                    Text(
+                      // Always two lines tall, so cards side by side match.
+                      '${course.summary}\n',
+                      maxLines: 2,
+                      overflow: TextOverflow.ellipsis,
+                      style: text.bodyMedium?.copyWith(color: Palette.sage),
+                    ),
                     const SizedBox(height: 10),
                     LinearProgressIndicator(
                       value: lines.isEmpty ? 0 : learned / lines.length,

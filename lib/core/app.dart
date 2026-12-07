@@ -11,10 +11,8 @@ import '../features/games/games_screen.dart';
 import '../features/leaderboard/leaderboard_screen.dart';
 import '../features/review/review_screen.dart';
 import '../features/trainer/trainer_screen.dart';
-import 'board_colors.dart';
 import 'providers.dart';
-
-const accent = Color(0xFF2FA572);
+import 'theme.dart';
 
 class ChessProApp extends ConsumerStatefulWidget {
   const ChessProApp({super.key});
@@ -65,13 +63,7 @@ class _ChessProAppState extends ConsumerState<ChessProApp> {
   Widget build(BuildContext context) => MaterialApp.router(
     title: 'Learn Chess Today',
     debugShowCheckedModeBanner: false,
-    theme: ThemeData(
-      extensions: [BoardColors(ref.watch(boardStyleProvider))],
-      colorScheme: ColorScheme.fromSeed(
-        seedColor: accent,
-        brightness: Brightness.dark,
-      ),
-    ),
+    theme: appTheme(ref.watch(boardStyleProvider)),
     routerConfig: _router,
   );
 }

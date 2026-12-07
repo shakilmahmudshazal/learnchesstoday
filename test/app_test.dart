@@ -110,7 +110,7 @@ void main() {
       await tester.pumpAndSettle();
       expect(tester.takeException(), isNull, reason: path);
     }
-    await tester.tap(find.text('Everything'));
+    await tester.tap(find.text('All lines'));
     await tester.pumpAndSettle();
     expect(tester.takeException(), isNull);
   });
@@ -136,7 +136,7 @@ void main() {
     await tester.pumpAndSettle();
     GoRouter.of(tester.element(find.byType(CatalogScreen))).go('/course/my-1');
     await tester.pumpAndSettle();
-    await tester.tap(find.text('Everything'));
+    await tester.tap(find.text('All lines'));
     await tester.pumpAndSettle();
 
     Future<void> move(String from, String to) async {
