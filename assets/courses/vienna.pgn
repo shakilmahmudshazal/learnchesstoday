@@ -1,0 +1,9 @@
+1. e4 {Take the centre.} e5
+2. Nc3 {Defend e4 and keep the f-pawn free.} Nf6
+ ( 2... Nc6 {[name: Nc6 line]} 3. Bc4 {Eye f7.} Nf6 4. d3 {Solid support.} Bc5 5. f4 {Strike on the kingside.} d6 6. Nf3 {Develop.} )
+ ( 2... Bc5 {[name: Bc5 line]} 3. Nf3 {Develop and prepare to castle.} d6 4. d4 {Gain time on the bishop.} exd4 5. Nxd4 )
+3. f4 {[name: Vienna Gambit] Challenge e5 at once.} d5
+4. fxe5 {Take the pawn.} Nxe4
+5. Nf3 {Stop ...Qh4+ and develop.} Be7
+6. d4 {Build a broad centre.} O-O
+7. Bd3 {Challenge the strong knight.}

@@ -5,45 +5,209 @@ import 'package:go_router/go_router.dart';
 import '../../chess/course.dart';
 import '../../chess/position.dart';
 import '../../core/providers.dart';
+import '../review/review_screen.dart';
 import '../trainer/board.dart';
+import 'filters.dart';
+import 'move_search.dart';
 
-class CatalogScreen extends ConsumerWidget {
+class CatalogScreen extends ConsumerStatefulWidget {
   const CatalogScreen({super.key});
 
   @override
-  Widget build(BuildContext context, WidgetRef ref) {
-    final courses = ref.watch(coursesProvider);
+  ConsumerState<CatalogScreen> createState() => _CatalogScreenState();
+}
+
+class _CatalogScreenState extends ConsumerState<CatalogScreen> {
+  final _search = TextEditingController();
+  bool? _white;
+  CourseSource? _source;
+  List<String> _moves = const [];
+
+  @override
+  void dispose() {
+    _search.dispose();
+    super.dispose();
+  }
+
+  Widget _chip(String label, bool selected, VoidCallback onTap) => FilterChip(
+    label: Text(label),
+    selected: selected,
+    onSelected: (_) => setState(onTap),
+  );
+
+  @override
+  Widget build(BuildContext context) {
+    final courses = ref.watch(catalogProvider);
+    final data = ref.watch(userDataProvider);
+    final now = ref.watch(clockProvider)();
+    final streak = data.stats.currentStreak(now);
+
     return Scaffold(
-      appBar: AppBar(title: const Text('Learn Chess Today')),
-      body: courses.when(
-        loading: () => const Center(child: CircularProgressIndicator()),
-        error: (e, _) => Center(child: Text('Could not load courses.\n$e')),
-        data: (list) => Center(
-          child: ConstrainedBox(
-            constraints: const BoxConstraints(maxWidth: 760),
-            child: ListView(
-              padding: const EdgeInsets.all(16),
+      appBar: AppBar(
+        title: const Text('Learn Chess Today'),
+        actions: [
+          Tooltip(
+            message: 'Daily streak',
+            child: Row(
               children: [
-                Text(
-                  'Opening courses',
-                  style: Theme.of(context).textTheme.headlineMedium,
-                ),
-                const SizedBox(height: 16),
-                for (final course in list) _CourseCard(course),
+                const Icon(Icons.local_fire_department, size: 20),
+                Text(' $streak'),
               ],
             ),
           ),
-        ),
+          IconButton(
+            tooltip: 'Leaderboard',
+            onPressed: () => context.go('/leaderboard'),
+            icon: const Icon(Icons.emoji_events_outlined),
+          ),
+          IconButton(
+            tooltip: 'Account',
+            onPressed: () => context.go('/account'),
+            icon: const Icon(Icons.person_outline),
+          ),
+        ],
+      ),
+      body: courses.when(
+        skipLoadingOnReload: true,
+        loading: () => const Center(child: CircularProgressIndicator()),
+        error: (e, _) => Center(child: Text('Could not load courses.\n$e')),
+        data: (all) {
+          final shown = filterCourses(
+            all,
+            query: _search.text,
+            white: _white,
+            source: _source,
+            moves: _moves,
+          );
+          final due = dueLines(all, data, now).length;
+          final lineCount = all.fold(0, (n, c) => n + c.lines.length);
+          final header = <Widget>[
+            Text(
+              'Opening courses',
+              style: Theme.of(context).textTheme.headlineMedium,
+            ),
+            Text(
+              '${all.length} courses · $lineCount lines · '
+              '${data.stats.xp} XP',
+            ),
+            const SizedBox(height: 12),
+            if (due > 0)
+              Card(
+                child: ListTile(
+                  leading: const Icon(Icons.replay),
+                  title: Text('$due ${due == 1 ? 'line' : 'lines'} to review'),
+                  trailing: const Icon(Icons.chevron_right),
+                  onTap: () => context.go('/review'),
+                ),
+              ),
+            Wrap(
+              spacing: 8,
+              runSpacing: 8,
+              children: [
+                OutlinedButton.icon(
+                  onPressed: () => context.go('/create'),
+                  icon: const Icon(Icons.edit_outlined),
+                  label: const Text('Create a course'),
+                ),
+                OutlinedButton.icon(
+                  onPressed: () => context.go('/community'),
+                  icon: const Icon(Icons.public),
+                  label: const Text('Community courses'),
+                ),
+              ],
+            ),
+            const SizedBox(height: 12),
+            TextField(
+              controller: _search,
+              onChanged: (_) => setState(() {}),
+              decoration: InputDecoration(
+                prefixIcon: const Icon(Icons.search),
+                hintText: 'Search openings',
+                border: const OutlineInputBorder(),
+                suffixIcon: IconButton(
+                  tooltip: 'Search by moves',
+                  icon: const Icon(Icons.grid_on),
+                  onPressed: () async {
+                    final moves = await pickMoves(
+                      context,
+                      title: 'Search by moves',
+                      action: 'Search',
+                    );
+                    if (moves != null) setState(() => _moves = [...moves]);
+                  },
+                ),
+              ),
+            ),
+            const SizedBox(height: 8),
+            Wrap(
+              spacing: 8,
+              runSpacing: 8,
+              children: [
+                _chip(
+                  'White',
+                  _white == true,
+                  () => _white = _white == true ? null : true,
+                ),
+                _chip(
+                  'Black',
+                  _white == false,
+                  () => _white = _white == false ? null : false,
+                ),
+                for (final (source, label) in const [
+                  (CourseSource.guided, 'With coach notes'),
+                  (CourseSource.mine, 'Mine'),
+                  (CourseSource.library, 'Library'),
+                ])
+                  _chip(
+                    label,
+                    _source == source,
+                    () => _source = _source == source ? null : source,
+                  ),
+                if (_moves.isNotEmpty)
+                  InputChip(
+                    label: Text(_moves.join(' ')),
+                    onDeleted: () => setState(() => _moves = const []),
+                  ),
+              ],
+            ),
+            const SizedBox(height: 12),
+            if (shown.isEmpty) const Text('No courses match.'),
+          ];
+          return Center(
+            child: ConstrainedBox(
+              constraints: const BoxConstraints(maxWidth: 760),
+              // Built lazily: there are well over a hundred courses.
+              child: ListView.builder(
+                padding: const EdgeInsets.all(16),
+                itemCount: header.length + shown.length + 1,
+                itemBuilder: (context, i) {
+                  if (i < header.length) return header[i];
+                  final index = i - header.length;
+                  if (index < shown.length) {
+                    return CourseCard(
+                      shown[index],
+                      key: ValueKey(shown[index].id),
+                    );
+                  }
+                  return TextButton(
+                    onPressed: () => context.go('/privacy'),
+                    child: const Text('Privacy and credits'),
+                  );
+                },
+              ),
+            ),
+          );
+        },
       ),
     );
   }
 }
 
-class _CourseCard extends ConsumerWidget {
-  const _CourseCard(this.course);
+class CourseCard extends ConsumerWidget {
+  const CourseCard(this.course, {super.key});
   final Course course;
 
-  /// The position after the first few moves of the main line.
+  /// The position after the first few moves of the first line.
   Position _preview() {
     final p = Position();
     for (final step in course.lines.first.moves.take(5)) {
@@ -54,8 +218,13 @@ class _CourseCard extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final progress = ref.watch(progressProvider(course.id));
-    final lines = course.linesFor(progress.depth ?? Depth.full);
+    final progress = ref.watch(
+      userDataProvider.select((d) => d.course(course.id)),
+    );
+    final lines = course.linesFor(
+      progress.depth ?? Depth.full,
+      white: progress.white,
+    );
     final learned = progress.learnedCount(lines);
     final text = Theme.of(context).textTheme;
     return Card(
@@ -91,7 +260,9 @@ class _CourseCard extends ConsumerWidget {
                     const SizedBox(height: 6),
                     Text(course.summary, style: text.bodyMedium),
                     const SizedBox(height: 10),
-                    LinearProgressIndicator(value: learned / lines.length),
+                    LinearProgressIndicator(
+                      value: lines.isEmpty ? 0 : learned / lines.length,
+                    ),
                     const SizedBox(height: 4),
                     Text(
                       '$learned of ${lines.length} lines learned',

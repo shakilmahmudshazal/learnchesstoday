@@ -1,0 +1,173 @@
+import 'package:cloud_firestore/cloud_firestore.dart';
+import 'package:firebase_auth/firebase_auth.dart';
+import 'package:flutter/foundation.dart';
+
+import 'cloud.dart';
+import 'models.dart';
+import 'progress.dart';
+
+class FirebaseCloud implements Cloud {
+  final _auth = FirebaseAuth.instance;
+  final _db = FirebaseFirestore.instance;
+
+  static CloudUser? _user(User? u) => u == null
+      ? null
+      : CloudUser(u.uid, u.displayName ?? 'Player', u.email ?? '');
+
+  @override
+  Stream<CloudUser?> get users => _auth.authStateChanges().map(_user);
+
+  @override
+  CloudUser? get currentUser => _user(_auth.currentUser);
+
+  @override
+  Future<void> signIn() async {
+    final google = GoogleAuthProvider();
+    if (kIsWeb) {
+      await _auth.signInWithPopup(google);
+    } else {
+      await _auth.signInWithProvider(google);
+    }
+  }
+
+  @override
+  Future<void> signOut() => _auth.signOut();
+
+  DocumentReference<Map<String, dynamic>> _userDoc(String uid) =>
+      _db.collection('users').doc(uid);
+  CollectionReference<Map<String, dynamic>> get _community =>
+      _db.collection('community');
+  CollectionReference<Map<String, dynamic>> get _board =>
+      _db.collection('leaderboard');
+
+  @override
+  Future<void> deleteAccount() async {
+    final user = _auth.currentUser!;
+    // Sign in again first, so deleting cannot fail half way for a stale login.
+    final google = GoogleAuthProvider();
+    if (kIsWeb) {
+      await user.reauthenticateWithPopup(google);
+    } else {
+      await user.reauthenticateWithProvider(google);
+    }
+    final mine = await _community.where('authorId', isEqualTo: user.uid).get();
+    final progress = await _userDoc(user.uid).collection('courses').get();
+    for (final doc in [...mine.docs, ...progress.docs]) {
+      await doc.reference.delete();
+    }
+    await _board.doc(user.uid).delete();
+    await _userDoc(user.uid).delete();
+    await user.delete();
+  }
+
+  @override
+  Future<CloudData> pull(String uid) async {
+    final stats = await _userDoc(uid).get();
+    final courses = await _userDoc(uid).collection('courses').get();
+    final progress = <String, CourseProgress>{};
+    for (final doc in courses.docs) {
+      try {
+        progress[doc.id] = CourseProgress.decode(doc.data()['data'] as String);
+      } on Object catch (e) {
+        debugPrint('Skipping unreadable progress ${doc.id}: $e');
+      }
+    }
+    final raw = stats.data()?['stats'] as String?;
+    return (
+      courses: progress,
+      stats: raw == null ? const Stats() : Stats.decode(raw),
+    );
+  }
+
+  @override
+  Future<void> pushCourse(
+    String uid,
+    String courseId,
+    CourseProgress progress,
+  ) =>
+      _userDoc(uid)
+          .collection('courses')
+          .doc(courseId)
+          .set({'data': progress.encode()});
+
+  @override
+  Future<void> pushStats(String uid, Stats stats) =>
+      _userDoc(uid).set({'stats': stats.encode()});
+
+  static UserCourse? _course(String id, Map<String, dynamic>? d) {
+    if (d == null) return null;
+    final title = d['title'], pgn = d['pgn'], white = d['white'];
+    if (title is! String || pgn is! String || white is! bool) return null;
+    return UserCourse(
+      id: 'c_$id',
+      title: title,
+      white: white,
+      pgn: pgn,
+      authorId: d['authorId'] as String? ?? '',
+      authorName: d['authorName'] as String? ?? '',
+      publishedId: id,
+    );
+  }
+
+  @override
+  Future<List<UserCourse>> communityCourses() async {
+    final result = await _community
+        .orderBy('createdAt', descending: true)
+        .limit(60)
+        .get();
+    return [for (final d in result.docs) ?_course(d.id, d.data())];
+  }
+
+  @override
+  Future<UserCourse?> communityCourse(String id) async =>
+      _course(id, (await _community.doc(id).get()).data());
+
+  @override
+  Future<String> publish(UserCourse course, String authorName) async {
+    final doc = _community.doc(course.publishedId);
+    await doc.set({
+      'authorId': _auth.currentUser!.uid,
+      'authorName': authorName,
+      'title': course.title,
+      'white': course.white,
+      'pgn': course.pgn,
+      'createdAt': FieldValue.serverTimestamp(),
+    });
+    return doc.id;
+  }
+
+  @override
+  Future<void> unpublish(String id) => _community.doc(id).delete();
+
+  @override
+  Future<void> report(String courseId, String reason) {
+    final uid = _auth.currentUser!.uid;
+    return _db.collection('reports').doc('${courseId}_$uid').set({
+      'courseId': courseId,
+      'reporter': uid,
+      'reason': reason,
+      'createdAt': FieldValue.serverTimestamp(),
+    });
+  }
+
+  @override
+  Future<List<BoardEntry>> leaderboard() async {
+    final result = await _board.orderBy('xp', descending: true).limit(50).get();
+    return [
+      for (final d in result.docs)
+        BoardEntry(
+          uid: d.id,
+          name: d.data()['name'] as String? ?? 'Player',
+          xp: (d.data()['xp'] as num?)?.toInt() ?? 0,
+          streak: (d.data()['streak'] as num?)?.toInt() ?? 0,
+        ),
+    ];
+  }
+
+  @override
+  Future<void> setBoardEntry(BoardEntry e) =>
+      _board.doc(e.uid).set({'name': e.name, 'xp': e.xp, 'streak': e.streak});
+
+  @override
+  Future<void> removeBoardEntry(String uid) => _board.doc(uid).delete();
+}

@@ -1,0 +1,43 @@
+import 'package:flutter/material.dart';
+
+import '../../core/widgets.dart';
+
+class PrivacyScreen extends StatelessWidget {
+  const PrivacyScreen({super.key});
+
+  static const _sections = {
+    'Without an account':
+        'Your progress, streak and courses are stored only in this browser.',
+    'With an account':
+        'Signing in with Google gives us your name and email address, held by '
+        'Firebase Authentication. Your progress, XP and streak are stored '
+        'in Google Cloud Firestore so they follow you between devices.',
+    'What others can see':
+        'Nothing, unless you choose to. Publishing a course shows the course '
+        'and your first name or chosen public name. Joining the '
+        'leaderboard shows your public name, XP and streak. Published '
+        'courses carry an internal account identifier.',
+    'Deleting':
+        'The Account page deletes your account, progress, leaderboard entry '
+        'and published courses.',
+    'Credits':
+        'Opening names and moves come from lichess-org/chess-openings, '
+        'released into the public domain (CC0). Coach notes are drafts '
+        'and have not been reviewed by a titled player.',
+  };
+
+  @override
+  Widget build(BuildContext context) => Scaffold(
+    appBar: AppBar(title: const Text('Privacy and credits')),
+    body: PageList(
+      children: [
+        for (final e in _sections.entries) ...[
+          Text(e.key, style: Theme.of(context).textTheme.titleMedium),
+          const SizedBox(height: 4),
+          Text(e.value),
+          const SizedBox(height: 16),
+        ],
+      ],
+    ),
+  );
+}

@@ -25,5 +25,77 @@
     "summary": "A sturdy answer to 1.e4 that keeps your light-squared bishop active.",
     "intro": "You are Black. Support d5 with c6, so you can challenge the centre without shutting in your light-squared bishop.",
     "essentialCount": 3
+  },
+  {
+    "id": "ruy-lopez",
+    "title": "Ruy Lopez",
+    "side": "white",
+    "level": "Intermediate",
+    "summary": "Long-term pressure on e5 and a rich middlegame.",
+    "intro": "You are White. Develop the bishop to b5 and build up patiently behind c3 and d4.",
+    "essentialCount": 3
+  },
+  {
+    "id": "scotch",
+    "title": "Scotch Game",
+    "side": "white",
+    "level": "Beginner",
+    "summary": "Open the centre early and play with active pieces.",
+    "intro": "You are White. Strike with d4 on move three and use the space it gives you.",
+    "essentialCount": 2
+  },
+  {
+    "id": "vienna",
+    "title": "Vienna Game",
+    "side": "white",
+    "level": "Beginner",
+    "summary": "Keep the f-pawn free and attack.",
+    "intro": "You are White. Develop the queen knight first, then look for f4.",
+    "essentialCount": 2
+  },
+  {
+    "id": "queens-gambit",
+    "title": "Queen's Gambit",
+    "side": "white",
+    "level": "Intermediate",
+    "summary": "Pressure the centre with the c-pawn.",
+    "intro": "You are White. Use c4 to challenge Black's pawn on d5.",
+    "essentialCount": 3
+  },
+  {
+    "id": "sicilian",
+    "title": "Sicilian Defence",
+    "side": "black",
+    "level": "Advanced",
+    "summary": "Unbalanced play for the win against 1.e4.",
+    "intro": "You are Black. Meet e4 with c5 and fight for d4.",
+    "essentialCount": 3
+  },
+  {
+    "id": "french",
+    "title": "French Defence",
+    "side": "black",
+    "level": "Intermediate",
+    "summary": "A solid chain with a clear plan: hit it with ...c5.",
+    "intro": "You are Black. Build on e6 and d5, then attack White's centre.",
+    "essentialCount": 3
+  },
+  {
+    "id": "scandinavian",
+    "title": "Scandinavian Defence",
+    "side": "black",
+    "level": "Beginner",
+    "summary": "A direct answer to 1.e4 with little theory.",
+    "intro": "You are Black. Trade the d-pawn early and develop around your queen.",
+    "essentialCount": 1
+  },
+  {
+    "id": "kings-indian",
+    "title": "King's Indian Defence",
+    "side": "black",
+    "level": "Advanced",
+    "summary": "Let White build a centre, then strike it.",
+    "intro": "You are Black. Fianchetto, castle and break with e5 or c5.",
+    "essentialCount": 2
   }
 ]

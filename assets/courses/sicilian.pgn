@@ -1,0 +1,14 @@
+1. e4 c5 {Fight for d4 from the side.}
+2. Nf3 (
+   2. Nc3 {[name: Closed Sicilian]} Nc6 {Develop and watch d4.} 3. g3 g6 {Fianchetto to control the centre.} 4. Bg2 Bg7 5. d3 d6 {A firm setup.} )
+ ( 2. c3 {[name: Alapin Variation]} Nf6 {Attack e4 before d4 arrives.} 3. e5 Nd5 4. d4 cxd4 {Trade into a position with a target.} 5. Nf3 Nc6 )
+d6 {[name: Najdorf Variation] Control e5.}
+3. d4 cxd4 {Swap a wing pawn for a central one.}
+4. Nxd4 Nf6 {Attack e4.}
+5. Nc3 a6 {Keep pieces out of b5 and prepare ...b5.}
+6. Be3 (
+   6. Bg5 {[name: Najdorf, Bg5]} e6 {Break the pin's sting.} 7. f4 Be7 {Unpin.} 8. Qf3 Qc7 9. O-O-O Nbd7 )
+ ( 6. Be2 {[name: Najdorf, Be2]} e5 {Gain central space.} 7. Nb3 Be7 8. O-O O-O )
+e5 {Hit the knight and take space.}
+7. Nb3 Be6 {Control d5.}
+8. f3 Be7 {Develop and get ready to castle.}

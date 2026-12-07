@@ -1,7 +1,13 @@
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 
+import '../features/account/account_screen.dart';
+import '../features/account/privacy_screen.dart';
 import '../features/catalog/catalog_screen.dart';
+import '../features/community/community_screen.dart';
+import '../features/creator/creator_screen.dart';
+import '../features/leaderboard/leaderboard_screen.dart';
+import '../features/review/review_screen.dart';
 import '../features/trainer/trainer_screen.dart';
 
 const accent = Color(0xFF2FA572);
@@ -22,9 +28,23 @@ class _ChessProAppState extends State<ChessProApp> {
         routes: [
           GoRoute(
             path: 'course/:id',
-            builder: (_, state) =>
-                TrainerScreen(courseId: state.pathParameters['id']!),
+            builder: (_, state) => TrainerScreen(
+              key: ValueKey(state.pathParameters['id']),
+              courseId: state.pathParameters['id']!,
+            ),
           ),
+          GoRoute(path: 'review', builder: (_, _) => const ReviewScreen()),
+          GoRoute(path: 'create', builder: (_, _) => const CreatorScreen()),
+          GoRoute(
+            path: 'community',
+            builder: (_, _) => const CommunityScreen(),
+          ),
+          GoRoute(
+            path: 'leaderboard',
+            builder: (_, _) => const LeaderboardScreen(),
+          ),
+          GoRoute(path: 'account', builder: (_, _) => const AccountScreen()),
+          GoRoute(path: 'privacy', builder: (_, _) => const PrivacyScreen()),
         ],
       ),
     ],

@@ -1,7 +1,7 @@
 import '../chess/course.dart';
 import '../chess/position.dart';
 
-enum TrainingMode { learn, practice }
+enum TrainingMode { learn, practice, drill, time, puzzle }
 
 enum Attempt { correct, wrong, ignored }
 
@@ -12,23 +12,36 @@ class TrainingSession {
     required this.line,
     required this.userIsWhite,
     required this.mode,
-  });
+    int startPly = 0,
+    int? endPly,
+  }) : endPly = endPly ?? line.moves.length {
+    while (ply < startPly) {
+      _advance();
+    }
+  }
 
   final CourseLine line;
   final bool userIsWhite;
   final TrainingMode mode;
+  final int endPly;
 
   final Position _position = Position();
   final List<MoveSquares> _played = [];
   int mistakes = 0;
+  int hints = 0;
   int hintLevel = 0;
+  bool failed = false;
 
   int get ply => _played.length;
   Position get position => _position;
   MoveSquares? get lastMove => _played.lastOrNull;
-  bool get isComplete => ply >= line.moves.length;
+  bool get isComplete => failed || ply >= endPly;
   bool get isUserTurn => !isComplete && _position.whiteToMove == userIsWhite;
-  MoveStep? get expected => isComplete ? null : line.moves[ply];
+  MoveStep? get expected => ply >= line.moves.length ? null : line.moves[ply];
+  bool get hintsAllowed => mode == TrainingMode.practice;
+
+  /// Drill and puzzles allow a single attempt.
+  bool get strict => mode == TrainingMode.drill || mode == TrainingMode.puzzle;
 
   /// Position after the first [count] moves, for stepping back through a line.
   (Position, MoveSquares?) replay(int count) {
@@ -40,11 +53,16 @@ class TrainingSession {
     return (p, last);
   }
 
-  /// The move to point at: always in learn mode, after two hints in practice.
+  /// The move to point at: while learning, after two hints in practice, or to
+  /// show the answer after a failed attempt.
   MoveSquares? get arrow {
-    if (!isUserTurn) return null;
-    if (mode == TrainingMode.practice && hintLevel < 2) return null;
-    return _position.squaresFor(expected!.san);
+    final show =
+        failed ||
+        (isUserTurn &&
+            (mode == TrainingMode.learn || (hintsAllowed && hintLevel >= 2)));
+    return show && expected != null
+        ? _position.squaresFor(expected!.san)
+        : null;
   }
 
   String? get hintSquare => isUserTurn && hintLevel > 0
@@ -52,7 +70,15 @@ class TrainingSession {
       : null;
 
   void hint() {
-    if (isUserTurn && hintLevel < 2) hintLevel++;
+    if (hintsAllowed && isUserTurn && hintLevel < 2) {
+      hintLevel++;
+      hints++;
+    }
+  }
+
+  /// Ends the run unsuccessfully, for example when the clock runs out.
+  void fail() {
+    if (!isComplete) failed = true;
   }
 
   Attempt tryMove(String from, String to) {
@@ -66,6 +92,7 @@ class TrainingSession {
     final target = _position.squaresFor(wanted);
     if (target == null || target.from != from || target.to != to) {
       mistakes++;
+      if (strict) failed = true;
       return Attempt.wrong;
     }
     _advance();

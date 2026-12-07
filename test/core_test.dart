@@ -112,13 +112,14 @@ void main() {
   });
 
   test('progress survives encoding', () {
-    final p = const CourseProgress()
-        .withDepth(Depth.essentials)
-        .completed('e4', learning: true, mistakes: 1)
-        .completed('e4', learning: false, mistakes: 2);
+    final now = DateTime.utc(2026, 1, 1);
+    final p = const CourseProgress(depth: Depth.essentials)
+        .completed('e4', learning: true, success: true, mistakes: 1, now: now)
+        .completed('e4', learning: false, success: true, mistakes: 2, now: now);
     final back = CourseProgress.decode(p.encode());
     expect(back.depth, Depth.essentials);
     expect(back.line('e4').learned, isTrue);
     expect((back.line('e4').practiced, back.line('e4').mistakes), (1, 3));
+    expect(back.line('e4').due!.isAfter(now), isTrue);
   });
 }

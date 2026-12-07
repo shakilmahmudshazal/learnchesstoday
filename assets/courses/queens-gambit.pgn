@@ -1,0 +1,9 @@
+1. d4 {Claim the centre.} d5
+2. c4 {Offer a wing pawn to attack d5.} e6
+ ( 2... c6 {[name: Slav Defence]} 3. Nf3 {Develop.} Nf6 4. Nc3 {Add pressure.} dxc4 5. a4 {Stop ...b5 holding the pawn.} Bf5 6. e3 {Win the pawn back.} e6 7. Bxc4 )
+ ( 2... dxc4 {[name: Queen's Gambit Accepted]} 3. Nf3 {Stop ...e5.} Nf6 4. e3 {Prepare to recapture.} e6 5. Bxc4 {Pawn regained.} c5 6. O-O )
+3. Nc3 {[name: Queen's Gambit Declined] Pile up on d5.} Nf6
+4. Bg5 {Pin the defender of d5.} Be7
+5. e3 {Open the f1 bishop.} O-O
+6. Nf3 {Develop.} h6
+7. Bh4 {Keep the pin.}

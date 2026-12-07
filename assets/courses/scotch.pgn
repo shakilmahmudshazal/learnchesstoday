@@ -1,0 +1,7 @@
+1. e4 {Take the centre.} e5 2. Nf3 {Attack e5.} Nc6
+3. d4 {Open the centre immediately.} exd4
+4. Nxd4 {Recapture with a centralised knight.} Nf6
+ ( 4... Bc5 {[name: Classical, Bc5]} 5. Be3 {Defend the knight and develop.} Qf6 6. c3 {Support d4.} Nge7 7. Bc4 {Develop towards f7.} )
+ ( 4... Qh4 {[name: Steinitz Qh4]} 5. Nc3 {Give up nothing important and develop.} Bb4 6. Be2 {Block and prepare to castle.} )
+5. Nxc6 {[name: Mieses Variation] Damage Black's pawns.} bxc6
+6. e5 {Gain space and chase the knight.} Qe7 7. Qe2 {Defend e5.} Nd5 8. c4 {Kick the knight again.}

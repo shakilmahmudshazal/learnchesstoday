@@ -1,0 +1,12 @@
+1. e4 {Take the centre.} e5 2. Nf3 {Attack e5.} Nc6
+3. Bb5 {Pressure the knight that defends e5.} a6
+ ( 3... Nf6 {[name: Berlin Defence]} 4. O-O {Offer the e4 pawn for open lines.} Nxe4 5. d4 {Open the centre while Black's king waits.} Nd6 6. Bxc6 dxc6 7. dxe5 Nf5 8. Qxd8+ Kxd8 {An endgame where Black cannot castle.} )
+ ( 3... d6 {[name: Steinitz Defence]} 4. d4 {Challenge e5 at once.} Bd7 5. Nc3 {Develop and keep the tension.} )
+4. Ba4 {[name: Closed Spanish] Keep the pin idea alive.}
+ ( 4. Bxc6 {[name: Exchange Variation]} dxc6 5. O-O {Black cannot simply grab e4 back after Nxe5.} f6 6. d4 {Aim for a better pawn structure in the endgame.} )
+Nf6 5. O-O {Castle and let e4 wait.} Be7
+ ( 5... Nxe4 {[name: Open Spanish]} 6. d4 {Open lines against the centre.} b5 7. Bb3 d5 8. dxe5 {Regain the pawn.} Be6 )
+6. Re1 {Now e4 is defended, so Bxc6 is a real threat.} b5
+7. Bb3 {Retreat to the long diagonal.} d6
+8. c3 {Prepare d4 and give the bishop a home on c2.} O-O
+9. h3 {Stop ...Bg4 before playing d4.}

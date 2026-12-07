@@ -1,38 +1,237 @@
+import 'dart:async';
+
+import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import '../chess/course.dart';
+import '../chess/pgn.dart';
+import '../data/cloud.dart';
 import '../data/courses.dart';
+import '../data/library.dart';
+import '../data/models.dart';
 import '../data/progress.dart';
+import '../data/repository.dart';
 
 final prefsProvider = Provider<SharedPreferences>(
   (ref) => throw UnimplementedError('Overridden in main'),
 );
 
-final progressRepositoryProvider = Provider(
-  (ref) => ProgressRepository(ref.watch(prefsProvider)),
+/// Null when there is no server (tests, or platforms not yet configured).
+final cloudProvider = Provider<Cloud?>((ref) => null);
+
+final clockProvider = Provider<DateTime Function()>((ref) => DateTime.now);
+
+final repositoryProvider = Provider(
+  (ref) => LocalRepository(ref.watch(prefsProvider)),
 );
 
-final coursesProvider = FutureProvider<List<Course>>(
+final authProvider = StreamProvider<CloudUser?>(
+  (ref) => ref.watch(cloudProvider)?.users ?? Stream.value(null),
+);
+
+final guidedProvider = FutureProvider<List<Course>>(
   (ref) => loadCourses(rootBundle),
 );
 
-final progressProvider =
-    NotifierProvider.family<ProgressNotifier, CourseProgress, String>(
-      ProgressNotifier.new,
-    );
+final libraryProvider = FutureProvider<OpeningLibrary>(
+  (ref) => OpeningLibrary.load(rootBundle),
+);
 
-class ProgressNotifier extends Notifier<CourseProgress> {
-  ProgressNotifier(this.courseId);
-  final String courseId;
+Course courseFromUser(UserCourse c, CourseSource source) {
+  final lines = parseUserPgn(c.pgn);
+  final by = c.authorName.isEmpty ? '' : ' by ${c.authorName}';
+  return Course(
+    id: c.id,
+    title: c.title,
+    playsWhite: c.white,
+    level: source == CourseSource.mine ? 'My course' : 'Community',
+    summary: '${lines.length} ${lines.length == 1 ? 'line' : 'lines'}$by',
+    intro: '${c.title}$by.',
+    essentialCount: 12,
+    lines: lines,
+    source: source,
+  );
+}
+
+final myCoursesProvider = NotifierProvider<MyCourses, List<UserCourse>>(
+  MyCourses.new,
+);
+
+class MyCourses extends Notifier<List<UserCourse>> {
+  @override
+  List<UserCourse> build() => ref.watch(repositoryProvider).loadCourses();
+
+  void _set(List<UserCourse> next) {
+    state = next;
+    unawaited(ref.read(repositoryProvider).saveCourses(next));
+  }
+
+  void save(UserCourse course) => _set([
+    for (final c in state)
+      if (c.id != course.id) c,
+    course,
+  ]);
+
+  void remove(String id) => _set([
+    for (final c in state)
+      if (c.id != id) c,
+  ]);
+}
+
+/// Everything listed in the catalog: guided first, then yours, then library.
+final catalogProvider = FutureProvider<List<Course>>((ref) async {
+  final mine = <Course>[];
+  for (final c in ref.watch(myCoursesProvider)) {
+    try {
+      mine.add(courseFromUser(c, CourseSource.mine));
+    } on FormatException catch (e) {
+      debugPrint('Skipping ${c.title}: ${e.message}');
+    }
+  }
+  final guided = await ref.watch(guidedProvider.future);
+  final library = await ref.watch(libraryProvider.future);
+  return [...guided, ...mine, ...library.courses];
+});
+
+final courseProvider = FutureProvider.family<Course?, String>((ref, id) async {
+  if (id.startsWith('c_')) {
+    final shared = await ref
+        .watch(cloudProvider)
+        ?.communityCourse(id.substring(2));
+    return shared == null
+        ? null
+        : courseFromUser(shared, CourseSource.community);
+  }
+  final all = await ref.watch(catalogProvider.future);
+  return all.where((c) => c.id == id).firstOrNull;
+});
+
+class UserData {
+  const UserData(this.courses, this.stats);
+  final Map<String, CourseProgress> courses;
+  final Stats stats;
+
+  CourseProgress course(String id) => courses[id] ?? const CourseProgress();
+}
+
+enum SyncState { off, syncing, synced, failed }
+
+final syncStateProvider = NotifierProvider<SyncStateNotifier, SyncState>(
+  SyncStateNotifier.new,
+);
+
+class SyncStateNotifier extends Notifier<SyncState> {
+  @override
+  SyncState build() => SyncState.off;
+  void set(SyncState s) => state = s;
+}
+
+final userDataProvider = NotifierProvider<UserDataNotifier, UserData>(
+  UserDataNotifier.new,
+);
+
+/// Progress and points: saved on the device first, then copied to the server.
+class UserDataNotifier extends Notifier<UserData> {
+  /// Set once this device and the server agree; nothing is pushed before then,
+  /// so a fresh device can never overwrite saved progress.
+  String? _syncedUid;
+
+  LocalRepository get _local => ref.read(repositoryProvider);
+  Cloud? get _cloud => ref.read(cloudProvider);
 
   @override
-  CourseProgress build() =>
-      ref.watch(progressRepositoryProvider).load(courseId);
+  UserData build() {
+    final repo = ref.watch(repositoryProvider);
+    ref.listen(
+      authProvider,
+      (_, next) => _onUser(next.value),
+      fireImmediately: true,
+    );
+    return UserData(repo.loadProgress(), repo.loadStats());
+  }
 
-  void update(CourseProgress next) {
-    state = next;
-    ref.read(progressRepositoryProvider).save(courseId, next);
+  Future<void> _onUser(CloudUser? user) async {
+    // Let build() finish before touching state.
+    await Future<void>.value();
+    if (user == null) {
+      _syncedUid = null;
+      ref.read(syncStateProvider.notifier).set(SyncState.off);
+    } else if (user.uid != _syncedUid) {
+      await sync(user.uid);
+    }
+  }
+
+  Future<void> sync(String uid) async {
+    final status = ref.read(syncStateProvider.notifier);
+    status.set(SyncState.syncing);
+    try {
+      // Another account's data must not leak into this one.
+      if (_local.owner != null && _local.owner != uid) await reset();
+      final remote = await _cloud!.pull(uid);
+      await _local.setOwner(uid);
+      final courses = {
+        for (final id in {...state.courses.keys, ...remote.courses.keys})
+          id: state
+              .course(id)
+              .merge(remote.courses[id] ?? const CourseProgress()),
+      };
+      state = UserData(courses, state.stats.merge(remote.stats));
+      for (final e in courses.entries) {
+        await _local.saveProgress(e.key, e.value);
+      }
+      await _local.saveStats(state.stats);
+      _syncedUid = uid;
+      // Read the latest state: a line may finish while this runs.
+      for (final id in courses.keys) {
+        await _cloud!.pushCourse(uid, id, state.course(id));
+      }
+      await _cloud!.pushStats(uid, state.stats);
+      status.set(SyncState.synced);
+    } on Object catch (e) {
+      debugPrint('Sync failed: $e');
+      status.set(SyncState.failed);
+    }
+  }
+
+  Future<void> reset() async {
+    await _local.clearUserData();
+    state = const UserData({}, Stats());
+    ref.invalidate(myCoursesProvider);
+  }
+
+  void save(String courseId, CourseProgress progress, {int points = 0}) {
+    final stats = points > 0
+        ? state.stats.earn(points, ref.read(clockProvider)())
+        : state.stats;
+    state = UserData({...state.courses, courseId: progress}, stats);
+    unawaited(_local.saveProgress(courseId, progress));
+    unawaited(_local.saveStats(stats));
+    unawaited(_push(courseId, progress, stats, points));
+  }
+
+  Future<void> _push(
+    String courseId,
+    CourseProgress progress,
+    Stats stats,
+    int points,
+  ) async {
+    final uid = _syncedUid;
+    if (uid == null) return;
+    try {
+      await _cloud!.pushCourse(uid, courseId, progress);
+      if (points == 0) return;
+      await _cloud!.pushStats(uid, stats);
+      final name = _local.boardName;
+      if (name != null) {
+        await _cloud!.setBoardEntry(
+          BoardEntry(uid: uid, name: name, xp: stats.xp, streak: stats.streak),
+        );
+      }
+    } on Object catch (e) {
+      debugPrint('Could not save to the server: $e');
+      ref.read(syncStateProvider.notifier).set(SyncState.failed);
+    }
   }
 }
