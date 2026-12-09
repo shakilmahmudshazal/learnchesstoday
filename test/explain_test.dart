@@ -5,6 +5,7 @@ import 'package:chesspro/chess/course.dart';
 import 'package:chesspro/chess/explain.dart';
 import 'package:chesspro/chess/pgn.dart';
 import 'package:chesspro/chess/position.dart';
+import 'package:chesspro/data/courses.dart';
 import 'package:chesspro/data/former_lines.dart';
 import 'package:chesspro/data/progress.dart';
 import 'package:chesspro/training/session.dart';
@@ -21,11 +22,20 @@ List<(Map<String, dynamic>, List<CourseLine>)> courses() => [
   ) as List).cast<Map<String, dynamic>>())
     (
       meta,
-      parseLines(File('assets/courses/${meta['id']}.pgn').readAsStringSync()),
+      [
+        ...parseLines(
+          File('assets/courses/${meta['id']}.pgn').readAsStringSync(),
+        ),
+        if (meta['more'] == true)
+          ...parseLines(
+            File('assets/courses/${meta['id']}.more.pgn').readAsStringSync(),
+          ),
+      ],
     ),
 ];
 
 void main() {
+  moreLinesTests();
   group('automatic reasons', () {
     test('name what a move does', () {
       expect(why('e4'), 'Takes space in the centre.');
@@ -80,7 +90,7 @@ void main() {
       final ids = {
         for (final (_, lines) in courses()) ...lines.map((l) => l.id),
       };
-      expect(formerLineIds, hasLength(28));
+      expect(formerLineIds, hasLength(30));
       for (final MapEntry(:key, :value) in formerLineIds.entries) {
         expect(ids, contains(key));
         expect(key, startsWith('$value '));
@@ -135,4 +145,35 @@ void main() {
       expect(at(seen).arrow, isNotNull);
     });
   });
+}
+
+void moreLinesTests() {
+  test(
+    'extra lines come after the essentials and are fully explained',
+    () async {
+      final index = (jsonDecode(
+        File('assets/courses/index.json').readAsStringSync(),
+      ) as List).cast<Map<String, dynamic>>();
+      for (final meta in index.where((m) => m['more'] == true)) {
+        final base = parseLines(
+          File('assets/courses/${meta['id']}.pgn').readAsStringSync(),
+        );
+        final course = buildCourse(
+          meta,
+          File('assets/courses/${meta['id']}.pgn').readAsStringSync(),
+          File('assets/courses/${meta['id']}.more.pgn').readAsStringSync(),
+        );
+        expect(course.lines.length, greaterThan(base.length));
+        for (var i = 0; i < base.length; i++) {
+          expect(course.lines[i].id, base[i].id, reason: 'essentials first');
+        }
+        for (final line in course.lines) {
+          expect(line.moves.length, greaterThanOrEqualTo(18), reason: line.id);
+          for (final move in line.moves) {
+            expect(move.note, isNotNull, reason: '${line.id}: ${move.san}');
+          }
+        }
+      }
+    },
+  );
 }

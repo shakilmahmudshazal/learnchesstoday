@@ -57,4 +57,8 @@ const formerLineIds = <String, String>{
       'd4 Nf6 c4 g6 Nc3 Bg7 e4 d6 Nf3 O-O Be2 e5 O-O Nc6 d5 Ne7',
   'd4 Nf6 c4 g6 Nc3 Bg7 e4 d6 f3 O-O Be3 c5 dxc5 dxc5 Qxd8 Rxd8 Bxc5 Nc6 Ba3 a5 Rd1 Be6 Nd5 Bxd5 cxd5 Nb4':
       'd4 Nf6 c4 g6 Nc3 Bg7 e4 d6 f3 O-O Be3 c5',
+  'd4 d5 Bf4 Bf5 e3 e6 c4 Nf6 Nc3 c6 Qb3 Qb6 c5 Qxb3 axb3 Nbd7 b4 a6 Nf3 Be7':
+      'd4 d5 Bf4 Bf5 e3 e6 c4 Nf6 Nc3',
+  'd4 Nf6 Bf4 g6 e3 Bg7 Nf3 O-O Be2 d6 h3 Nbd7 O-O c5 c3 Qb6 Qb3 Qxb3 axb3 b6 Nbd2 Bb7':
+      'd4 Nf6 Bf4 g6 e3 Bg7 Nf3 O-O Be2 d6 h3',
 };

@@ -1,0 +1,94 @@
+1. d4 d5 2. c4 e6 3. Nc3 Nf6 4. cxd5 {[name: Exchange Variation] White trades to fix the pawn structure: a queenside majority against Black's e-pawn.} exd5 {Black recaptures and keeps a pawn in the centre.}
+5. Bg5 {Pins the knight that guards d5 and develops with purpose.} Be7 {Breaks the pin.}
+6. e3 {Opens the f1 bishop.} c6 {Firms up d5.}
+7. Qc2 {Prepares Bd3 and Nf3, and eyes the c-file.} Nbd7 {Develops.}
+8. Bd3 {Develops, aiming at the kingside.} O-O {Black's king goes to safety.}
+9. Nf3 {Develops.} Re8 {Prepares ...Nf8 and ...Ne4.}
+10. O-O {The king goes to safety.} Nf8 {The knight heads for g6 or e6.}
+11. Rab1 {Starts the minority attack: b4 and b5 against c6.} a5 {Black tries to stop b4.}
+12. a3 {Prepares b4 all the same.} Ng6 {The knight covers e5 and f4.}
+13. b4 {Pushes the minority attack.} axb4 {Black takes.}
+14. axb4 {White's plan: play b5 to damage the c6 pawn and create a weakness on c6 or d5, and use the a-file for your rooks.} *
+
+1. d4 d5 2. c4 e6 3. Nc3 Nf6 4. Bg5 Be7 5. e3 O-O 6. Nf3 Nbd7 {[name: Orthodox Defence] Black develops the knight and prepares ...c6 and ...dxc4, keeping a solid but cramped position.} 7. Rc1 {Puts the rook on the c-file before Black frees the position.} c6 {Supports d5.}
+8. Bd3 {Develops and aims at h7.} dxc4 {Black takes, so the bishop has to spend a move.}
+9. Bxc4 {The bishop recaptures on an active square.} Nd5 {Black trades pieces to relieve the cramp, as Capablanca taught.}
+10. Bxe7 {Trades Black's good bishop.} Qxe7 {Black recaptures.}
+11. O-O {The king goes to safety.} Nxc3 {Black trades another knight.}
+12. Rxc3 {The rook recaptures and controls the c-file.} e5 {The freeing pawn break.}
+13. Qc2 {Protects the rook and eyes the kingside.} exd4 {Black takes.}
+14. Nxd4 {The knight recaptures in the centre.} Nf6 {White's plan: Black has freed the position, so aim for small edges. Pressure c6 along the c-file, put rooks on d1 and c1, and look for kingside chances with Bd3 and Rh3.} *
+
+1. d4 d5 2. c4 e6 3. Nc3 Nf6 4. Bg5 Be7 5. e3 O-O 6. Nf3 h6 7. Bh4 Ne4 {[name: Lasker Defence] Black trades pieces to free a cramped position.} 8. Bxe7 {Removes the e7 bishop.} Qxe7 {Black recaptures.}
+9. cxd5 {Opens the c-file and forces the issue.} Nxc3 {The knight takes the knight.}
+10. bxc3 {White recaptures and gets a strong centre.} exd5 {Black recaptures and has a symmetrical centre.}
+11. Qb3 {Hits d5 and b7.} Rd8 {Defends d5.}
+12. a4 {Prepares a5 and stops ...b5.} b6 {Black firms up c6 and the queenside.}
+13. a5 {Pushes to open lines.} Bf5 {Black develops actively.}
+14. axb6 {Opens the a-file.} cxb6 {Black recaptures.}
+15. Bb5 {White's plan: put a rook on the a-file, use the bishop on b5, and look for Nh4 to chase Black's f5 bishop.} *
+
+1. d4 d5 2. c4 c6 3. Nf3 Nf6 4. Nc3 e6 {[name: Semi-Slav] Black supports d5 with a pawn and keeps ...dxc4 for later.} 5. e3 {Opens the f1 bishop and keeps things solid.} Nbd7 {Develops and supports a later ...e5 or ...c5.}
+6. Bd3 {Develops and prepares to castle.} dxc4 {Black takes and hits the bishop.}
+7. Bxc4 {Recaptures.} b5 {Black grabs space and chases the bishop.}
+8. Bd3 {The bishop keeps an eye on the kingside.} a6 {Supports b5 and prepares ...c5.}
+9. e4 {White claims the centre and prepares e5.} c5 {Black strikes in the centre.}
+10. d5 {White takes space and keeps the centre closed.} c4 {Black chases the bishop.}
+11. Bc2 {The bishop keeps the diagonal to h7.} Qc7 {Develops and eyes e5.}
+12. dxe6 {Opens the d-file.} fxe6 {Black recaptures.}
+13. Ng5 {The knight hits e6 and f7.} Nc5 {White's plan: aim the knight, queen and rooks at the e6 pawn and the open d-file. This line is sharp and theoretical, so check it in a book or with an engine before relying on it.} *
+
+1. d4 d5 2. c4 c6 3. cxd5 {[name: Exchange Slav] White trades pawns to open the c-file and get easy development.} cxd5 {Black recaptures.} 4. Nc3 {Develops and adds pressure on d5.} Nf6 {Develops and guards d5.}
+5. Bf4 {Develops the bishop before e3 closes it in, as in the London.} Nc6 {Develops and presses d4.}
+6. e3 {Supports d4.} Bf5 {Develops the bishop outside the pawn chain.}
+7. Nf3 {Develops.} e6 {Supports d5.}
+8. Bd3 {Challenges the f5 bishop.} Bxd3 {Black trades.}
+9. Qxd3 {The queen recaptures and stays active.} Be7 {Develops.}
+10. O-O {The king goes to safety.} O-O {Black does the same.}
+11. Rfc1 {Takes the c-file.} Rc8 {Contests it.}
+12. h3 {Makes room for the king.} Nd7 {The knight heads for b6 or b4.}
+13. Na4 {The knight eyes c5 and b6.} Qa5 {White's plan: trade rooks on the c-file, use c5 and b6 for the knight, and play for a small edge on the queenside.} *
+
+1. d4 d5 2. c4 e5 {[name: Albin Counter-Gambit] Black offers a pawn for quick activity.} 3. dxe5 {White takes the pawn.} d4 {Black pushes forward, cramping White.}
+4. Nf3 {Develops and attacks e5 again.} Nc6 {Black develops and attacks e5.}
+5. g3 {Prepares to fianchetto and attack d4 from behind.} Be6 {Develops and defends d4.}
+6. Nbd2 {Develops and eyes the d4 pawn.} Qd7 {Connects the pieces and prepares castling long.}
+7. Bg2 {The bishop aims at the long diagonal.} O-O-O {Black castles long.}
+8. O-O {The king goes to safety.} f6 {Black attacks e5.}
+9. exf6 {White takes and opens the position.} Nxf6 {Black recaptures.}
+10. a3 {Prepares b4 and keeps ...Bb4 out.} Bd6 {Develops.}
+11. b4 {Gains space and pushes towards c5.} Bh3 {White's plan: you are a pawn up. Black's d4 pawn and loose pieces are targets, so trade pieces, win d4 with Nb3 or e3, and keep your own king safe.} *
+
+1. d4 d5 2. c4 e6 3. Nc3 c5 {[name: Tarrasch Defence] Black strikes at d4 straight away and accepts an isolated pawn.} 4. cxd5 {Takes and forces the issue.} exd5 {Black has an isolated pawn but active pieces.}
+5. Nf3 {Develops.} Nc6 {Adds pressure on d4.}
+6. g3 {Prepares the fianchetto to hit d5.} Nf6 {Develops and guards d5.}
+7. Bg2 {The bishop aims at d5.} Be7 {Develops.}
+8. O-O {The king goes to safety.} O-O {Black does the same.}
+9. Bg5 {Pins f6 and adds pressure on d4.} cxd4 {Black opens the c-file and removes the pressure.}
+10. Nxd4 {The knight recaptures in the centre.} h6 {Asks the bishop.}
+11. Be3 {Keeps the bishop.} Re8 {Takes the open file and supports ...Bf8.}
+12. Qb3 {Hits d5 and b7.} Na5 {Attacks the queen.}
+13. Qa4 {The queen steps away.} Bd7 {White's plan: keep d5 under pressure, trade pieces to leave the isolated pawn weak, and bring the rooks to d1 and c1.} *
+
+1. d4 d5 2. c4 Nc6 {[name: Chigorin Defence] Black develops a knight and ignores the c-pawn.} 3. Nf3 {Develops.} Bg4 {Pins the knight.}
+4. cxd5 {Wins a pawn.} Bxf3 {Black trades.}
+5. gxf3 {Recaptures with the pawn, which opens the g-file.} Qxd5 {Black regains the pawn and hits f3.}
+6. e3 {Defends f3 and opens the f1 bishop.} e5 {Black counters in the centre.}
+7. Nc3 {Attacks the queen.} Bb4 {Pins the knight, so it cannot take the queen.}
+8. Bd2 {Breaks the pin, so Nxd5 is a threat again.} Bxc3 {Black takes the knight before it can capture.}
+9. bxc3 {Recaptures.} exd4 {Black takes.}
+10. cxd4 {Regains the pawn.} Nf6 {Develops.}
+11. Bg2 {Hits the queen.} Qc4 {The queen steps away.}
+12. Rb1 {White's plan: Black's king is exposed. Hit b7 with Rb1, castle by hand when safe, and use the bishop pair and the centre pawns.} O-O-O {Black's king goes to the queenside.} *
+
+1. d4 d5 2. c4 dxc4 {[name: Queen's Gambit Accepted] Black takes the pawn, which cannot be held for long.} 3. e3 {[name: QGA, 3.e3] Opens the f1 bishop to win the pawn straight back.} Nf6 {Develops.}
+4. Bxc4 {Wins the pawn back with a developing move.} e6 {Opens the f8 bishop.}
+5. Nf3 {Develops.} c5 {Black strikes at the centre.}
+6. O-O {The king goes to safety.} a6 {Prepares ...b5.}
+7. Qe2 {Prepares Bb3 and Rd1 against ...b5.} b5 {Black gains queenside space.}
+8. Bb3 {Retreats on the a2-g8 diagonal.} Bb7 {Develops.}
+9. Rd1 {The rook takes the file where the pawns clash.} Nbd7 {Develops.}
+10. Nc3 {Develops.} Qb6 {Black eyes b2 and d4.}
+11. dxc5 {Opens the d-file.} Bxc5 {Black recaptures.}
+12. h3 {Makes room for the king.} O-O {Black's king goes to safety.}
+13. a3 {Stops ...Bb4 and ...b4. White's plan: a balanced position. Put rooks on the d-file, aim for Nd4 and e4, and use the bishop on b3 against f7.} Rfd8 {Black takes the d-file.} *

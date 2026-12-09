@@ -15,7 +15,8 @@
     "level": "Beginner",
     "summary": "A solid setup you can play against most Black replies.",
     "intro": "You are White. Play d4 and develop the bishop to f4 before e3 closes it in. The pawns on c3, d4 and e3 give you a sturdy centre.",
-    "essentialCount": 3
+    "essentialCount": 3,
+    "more": true
   },
   {
     "id": "caro-kann",
@@ -60,7 +61,8 @@
     "level": "Intermediate",
     "summary": "Pressure the centre with the c-pawn.",
     "intro": "You are White. Use c4 to challenge Black's pawn on d5.",
-    "essentialCount": 3
+    "essentialCount": 3,
+    "more": true
   },
   {
     "id": "sicilian",

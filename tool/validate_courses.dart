@@ -30,6 +30,8 @@ void main() {
     final lines = parseLines(
       File('assets/courses/${meta['id']}.pgn').readAsStringSync(),
     );
+    final more = File('assets/courses/${meta['id']}.more.pgn');
+    if (meta['more'] == true) lines.addAll(parseLines(more.readAsStringSync()));
     stdout.writeln('${meta['id']}: ${_check('${meta['id']}', lines)} lines');
   }
 
