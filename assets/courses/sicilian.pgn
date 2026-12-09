@@ -1,14 +1,20 @@
-1. e4 c5 {Fight for d4 from the side.}
+1. e4 {White takes the centre.} c5 {Black fights for d4 from the side.}
 2. Nf3 (
-   2. Nc3 {[name: Closed Sicilian]} Nc6 {Develop and watch d4.} 3. g3 g6 {Fianchetto to control the centre.} 4. Bg2 Bg7 5. d3 d6 {A firm setup.} )
- ( 2. c3 {[name: Alapin Variation]} Nf6 {Attack e4 before d4 arrives.} 3. e5 Nd5 4. d4 cxd4 {Trade into a position with a target.} 5. Nf3 Nc6 )
-d6 {[name: Najdorf Variation] Control e5.}
-3. d4 cxd4 {Swap a wing pawn for a central one.}
-4. Nxd4 Nf6 {Attack e4.}
-5. Nc3 a6 {Keep pieces out of b5 and prepare ...b5.}
+   2. Nc3 {[name: Closed Sicilian] White keeps the centre closed.} Nc6 {Develops and watches d4.} 3. g3 {White prepares Bg2.} g6 {Black fianchettoes to control the centre.} 4. Bg2 {White's bishop takes the long diagonal.} Bg7 {So does Black's.} 5. d3 {White supports e4.} d6 {A firm setup.} )
+ ( 2. c3 {[name: Alapin Variation] White prepares d4.} Nf6 {Attacks e4 before d4 arrives.} 3. e5 {White pushes past.} Nd5 {The knight takes a central square.} 4. d4 {White opens the centre.} cxd4 {Trades into a position where White's pawns are targets.} 5. Nf3 {White develops before recapturing.} Nc6 {Black adds pressure.} )
+{Prepares d4.} d6 {[name: Najdorf Variation] Controls e5.}
+3. d4 {White opens the centre.} cxd4 {Swaps a wing pawn for a central one.}
+4. Nxd4 {White recaptures with the knight.} Nf6 {Attacks e4.}
+5. Nc3 {White defends e4.} a6 {Keeps pieces out of b5 and prepares ...b5.}
 6. Be3 (
-   6. Bg5 {[name: Najdorf, Bg5]} e6 {Break the pin's sting.} 7. f4 Be7 {Unpin.} 8. Qf3 Qc7 9. O-O-O Nbd7 )
- ( 6. Be2 {[name: Najdorf, Be2]} e5 {Gain central space.} 7. Nb3 Be7 8. O-O O-O )
-e5 {Hit the knight and take space.}
-7. Nb3 Be6 {Control d5.}
-8. f3 Be7 {Develop and get ready to castle.}
+   6. Bg5 {[name: Najdorf, Bg5] White pins the f6 knight.} e6 {Opens the way for the bishop to break the pin.} 7. f4 {White takes more space.} Be7 {Breaks the pin.} 8. Qf3 {White prepares to castle long.} Qc7 {The queen takes the c-file side.} 9. O-O-O {White castles long.} Nbd7 {Develops and supports f6.} 10. g4 {White starts a pawn attack.} b5 {Black counters on the queenside.} 11. Bxf6 {White removes a defender.} Nxf6 {The other knight recaptures.} 12. g5 {Chases the knight.} Nd7 {The knight steps back.} 13. f5 {Attacks e6.} Bxg5+ {Black takes the pawn with check.} 14. Kb1 {White's king moves out of check.} Ne5 {Attacks the queen from a strong square.} 15. Qh5 {The queen eyes the g5 bishop.} h6 {Backs up the bishop with a pawn. Black's plan: this is one of the sharpest lines in chess. Keep the knight on e5, develop with ...Bb7 and ...Rc8 against White's king, and study this position well before relying on it.} )
+ ( 6. Be2 {[name: Najdorf, Be2] A quiet, positional choice.} e5 {Gains central space and chases the knight.} 7. Nb3 {The knight steps back.} Be7 {Develops.} 8. O-O {White castles.} O-O {Black castles.} 9. Be3 {White develops.} Be6 {Controls d5.} 10. Qd2 {White connects the rooks.} Nbd7 {Develops and supports f6.} 11. a4 {Stops ...b5.} Rc8 {The rook takes the half-open file.} 12. a5 {White clamps down on b6.} Qc7 {Doubles up on the c-file.} 13. Rfd1 {White puts a rook on the d-file.} Qc6 {Black's plan: from c6 the queen watches e4. Aim for the ...d5 break, or use c4 for a bishop or knight.} )
+{White develops and supports d4.} e5 {Hits the knight and takes space.}
+7. Nb3 {The knight steps back.} Be6 {Controls d5.}
+8. f3 {White secures e4 and prepares g4.} Be7 {Develops and gets ready to castle.}
+9. Qd2 {White prepares to castle long.} O-O {Your king goes to safety.}
+10. O-O-O {The kings are on opposite sides, so both players attack.} Nbd7 {Develops and supports f6.}
+11. g4 {White's attack begins.} b5 {Yours begins too.}
+12. g5 {Chases the f6 knight.} b4 {Hits the c3 knight, a guard of d5 and e4.}
+13. Ne2 {The knight gives way.} Ne8 {A safe square; the knight can return through c7.}
+14. f4 {White pushes on.} a5 {Black's plan: this is a race. Play ...a4 to chase the b3 knight, put a rook on c8 and aim at c2, and do not stop to defend unless you must.}

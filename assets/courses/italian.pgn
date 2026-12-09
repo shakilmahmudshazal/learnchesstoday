@@ -1,12 +1,18 @@
-1. e4 {Take the centre and open lines for the queen and bishop.} e5
-2. Nf3 {Develop and attack e5.} Nc6
-3. Bc4 {The Italian bishop eyes f7, Black's weakest square.} Bc5
-  ( 3... Nf6 {[name: Two Knights, quiet]} 4. d3 {Defend e4 and keep the game calm.} Be7 5. O-O {King to safety.} O-O 6. Re1 {Support e4.} d6 7. c3 {Make room for the bishop and prepare d4.} )
-  ( 3... Be7 {[name: Hungarian Defence]} 4. d4 {Black is passive, so open the centre now.} d6 5. Nc3 {Develop and add support.} )
-  ( 3... Nd4 {[name: Blackburne Shilling] Black hopes you grab the e5 pawn.} 4. Nxd4 {Simply trade. Taking on e5 invites Qg5.} exd4 5. O-O {You are ahead in development.} )
-4. c3 {[name: Giuoco Piano] Prepare d4.} Nf6
-  ( 4... d6 {[name: Early d6]} 5. d4 {Strike while you are ready.} exd4 6. cxd4 {Two pawns side by side in the centre.} Bb6 7. Nc3 {Develop behind the centre.} )
-5. d3 {Hold the centre and build up slowly.} d6
-6. O-O {Castle before starting operations.} O-O
-7. Re1 {Over-protect e4.} a6
-8. Bb3 {Keep the bishop safe from ...b5 or ...Na5 ideas.}
+1. e4 {White takes the centre and opens lines for the queen and the f1 bishop.} e5 {Black claims an equal share of the centre and opens the same lines.}
+2. Nf3 {The knight develops and attacks the e5 pawn.} Nc6 {Defends e5 while developing a piece.}
+3. Bc4 {The Italian bishop aims at f7, which only Black's king defends.} Bc5 {Black does the same and aims at f2.}
+  ( 3... Nf6 {[name: Two Knights, quiet] Black attacks e4 instead of copying White.} 4. d3 {Defends e4 and keeps the game calm.} Be7 {Quiet development, getting ready to castle.} 5. O-O {The king goes to safety.} O-O {Black does the same.} 6. Re1 {Adds support to e4.} d6 {Holds e5 and opens the c8 bishop.} 7. c3 {Makes a retreat square on c2 for the bishop and prepares d4.} Na5 {The knight goes after the c4 bishop.} 8. Bb5 {The bishop slips away through b5.} a6 {Asks the bishop to decide.} 9. Ba4 {Stays on the same diagonal.} b5 {Black gains queenside space and drives the bishop on.} 10. Bc2 {The bishop reaches its safe home, which c3 prepared.} c5 {Black takes space and controls d4.} 11. Nbd2 {This knight starts the route d2, f1, g3.} Nc6 {The a5 knight comes back into the game.} 12. Nf1 {Continuing the route. The rook left f1 free.} Re8 {Supports e5.} 13. h3 {Stops ...Bg4 from pinning the f3 knight.} h6 {Stops Bg5 and Ng5.} 14. Ng3 {The knight arrives, guarding e4 and eyeing f5.} Bf8 {Black tucks the bishop back to protect the king. White's plan: push d4 when ready, develop the c1 bishop to e3, and use f5 and h4 for pressure on the kingside.} )
+  ( 3... Be7 {[name: Hungarian Defence] A careful, passive square for the bishop.} 4. d4 {Black is passive, so open the centre now.} d6 {Supports e5.} 5. Nc3 {Develops and adds support to the centre.} )
+  ( 3... Nd4 {[name: Blackburne Shilling] Black hopes you will grab the e5 pawn.} 4. Nxd4 {Simply trade. Taking on e5 invites ...Qg5.} exd4 {The recapture leaves Black with an advanced but loose pawn.} 5. O-O {White is ahead in development.} )
+4. c3 {[name: Giuoco Piano] Prepares d4, so that a pawn can recapture there.} Nf6 {Black develops and attacks e4.}
+  ( 4... d6 {[name: Early d6] Black guards e5 first and delays the g8 knight.} 5. d4 {Strike now, while c3 is ready to recapture.} exd4 {Black gives ground in the centre.} 6. cxd4 {White now has two pawns side by side in the centre.} Bb6 {The bishop stays on the diagonal that looks at d4.} 7. Nc3 {Develops behind the centre, guarding e4 and watching d5.} Nf6 {Black attacks e4.} 8. O-O {Castles. The knight on c3 looks after e4.} Bg4 {Pins the f3 knight, a defender of d4.} 9. Be3 {Adds a defender to d4.} O-O {Black's king goes to safety.} 10. Bb3 {Moves out of range of ...d5 and ...Na5 while still looking at f7.} Qc8 {Supports the g4 bishop and frees d8 for a rook.} 11. Re1 {Backs up e4.} Re8 {Black aims at e4 as well.} 12. Bc2 {Defends e4 from behind.} h6 {Keeps White's pieces off g5.} 13. Rc1 {The rook takes the c-file. White's plan: you have the bigger centre. Meet the pin with h3 when it suits you, keep d4 and e4 defended, and look for d5 or e5 to gain more space.} )
+5. d3 {Holds e4 firmly and builds up slowly; d4 can come later.} d6 {Supports e5 and opens the c8 bishop.}
+6. O-O {Castle before starting operations.} O-O {Black does the same.}
+7. Re1 {A second defender for e4, which also supports a later d4.} a6 {Makes a home on a7 for the c5 bishop.}
+8. Bb3 {Retreats early, away from ...Na5 and ...b5, still looking at f7.} Ba7 {Out of reach of d4, still watching f2.}
+9. h3 {Stops ...Bg4 from pinning the f3 knight.} h6 {Black stops Bg5 and Ng5.}
+10. Nbd2 {c3 is taken by a pawn, so this knight heads for f1 and g3.} Re8 {Supports e5.}
+11. Nf1 {The rook left f1 free. The knight is going to g3 or e3.} Be6 {Offers to trade White's strong bishop.}
+12. Bxe6 {Accepts the trade.} Rxe6 {Black recaptures with the rook and keeps the pawns tidy.}
+13. Ng3 {The knight arrives, guarding e4 and eyeing f5.} d5 {Black strikes back in the centre.}
+14. Qc2 {Defends e4 again. White's plan: keep e4 solid, aim a knight at f5, develop the c1 bishop, bring a rook to d1, and push d4 once your pieces are ready.}

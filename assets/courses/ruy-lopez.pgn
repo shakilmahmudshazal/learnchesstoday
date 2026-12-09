@@ -1,12 +1,19 @@
-1. e4 {Take the centre.} e5 2. Nf3 {Attack e5.} Nc6
-3. Bb5 {Pressure the knight that defends e5.} a6
- ( 3... Nf6 {[name: Berlin Defence]} 4. O-O {Offer the e4 pawn for open lines.} Nxe4 5. d4 {Open the centre while Black's king waits.} Nd6 6. Bxc6 dxc6 7. dxe5 Nf5 8. Qxd8+ Kxd8 {An endgame where Black cannot castle.} )
- ( 3... d6 {[name: Steinitz Defence]} 4. d4 {Challenge e5 at once.} Bd7 5. Nc3 {Develop and keep the tension.} )
-4. Ba4 {[name: Closed Spanish] Keep the pin idea alive.}
- ( 4. Bxc6 {[name: Exchange Variation]} dxc6 5. O-O {Black cannot simply grab e4 back after Nxe5.} f6 6. d4 {Aim for a better pawn structure in the endgame.} )
-Nf6 5. O-O {Castle and let e4 wait.} Be7
- ( 5... Nxe4 {[name: Open Spanish]} 6. d4 {Open lines against the centre.} b5 7. Bb3 d5 8. dxe5 {Regain the pawn.} Be6 )
-6. Re1 {Now e4 is defended, so Bxc6 is a real threat.} b5
-7. Bb3 {Retreat to the long diagonal.} d6
-8. c3 {Prepare d4 and give the bishop a home on c2.} O-O
-9. h3 {Stop ...Bg4 before playing d4.}
+1. e4 {White takes the centre.} e5 {Black takes an equal share.} 2. Nf3 {Develops and attacks e5.} Nc6 {Defends e5.}
+3. Bb5 {Pressures the knight that defends e5.} a6 {Asks the bishop what it intends.}
+ ( 3... Nf6 {[name: Berlin Defence] Black counterattacks e4.} 4. O-O {Offers the e4 pawn for open lines.} Nxe4 {Black takes it.} 5. d4 {Opens the centre while Black's king waits.} Nd6 {Attacks the bishop.} 6. Bxc6 {White gives up the bishop.} dxc6 {Black recaptures.} 7. dxe5 {Attacks the d6 knight.} Nf5 {The knight finds a good square.} 8. Qxd8+ {White trades queens.} Kxd8 {An endgame in which Black can no longer castle.} )
+ ( 3... d6 {[name: Steinitz Defence] A solid but passive defence of e5.} 4. d4 {Challenges e5 at once.} Bd7 {Black breaks the pin.} 5. Nc3 {Develops and keeps the tension.} )
+4. Ba4 {[name: Closed Spanish] Keeps the pressure on the knight.}
+ ( 4. Bxc6 {[name: Exchange Variation] White gives up the bishop to double Black's pawns.} dxc6 {Recapturing this way opens lines for the queen and bishop.} 5. O-O {Castles first. Now Nxe5 is a real threat.} f6 {Black defends e5.} 6. d4 {Opens the centre; trades will favour White's pawns.} exd4 {Black takes.} 7. Nxd4 {White recaptures.} c5 {Chases the knight.} 8. Nb3 {The knight steps back.} Qxd1 {Black trades queens.} 9. Rxd1 {The rook recaptures and takes the open file.} Bg4 {Attacks the rook.} 10. f3 {Blocks the attack.} Be6 {The bishop settles on a good square.} 11. Nc3 {White develops.} Bd6 {Black develops.} 12. Be3 {Develops and attacks c5.} b6 {Black defends c5.} 13. a4 {White's plan: your four kingside pawns against three can make a passed pawn, while Black's doubled pawns struggle to. Push a5, bring the king forward and trade pieces.} )
+Nf6 {Black attacks e4.} 5. O-O {Castles and lets e4 wait; the pawn can be won back.} Be7 {Gets ready to castle.}
+ ( 5... Nxe4 {[name: Open Spanish] Black takes the pawn and plays for open lines.} 6. d4 {Opens the centre while Black's king is still on e8.} b5 {Removes the pressure on the c6 knight.} 7. Bb3 {The bishop steps back.} d5 {Supports the e4 knight.} 8. dxe5 {Regains the pawn.} Be6 {Defends d5.} 9. Nbd2 {Challenges the e4 knight.} Nc5 {The knight steps back and attacks the bishop.} 10. c3 {Gives the bishop a retreat on c2 and controls d4.} d4 {Black pushes forward.} 11. Bxe6 {White trades bishops.} Nxe6 {The knight recaptures.} 12. cxd4 {Takes the pawn.} Ncxd4 {Black wins it back.} 13. a4 {Attacks Black's queenside pawns.} Be7 {Black develops. White's plan: the e5 pawn gives you space. Trade or chase the d4 knight, press b5 with the a-pawn and bring pieces towards the kingside.} )
+6. Re1 {Defends e4, so Bxc6 followed by Nxe5 is now a real threat.} b5 {Black ends that threat by driving the bishop back.}
+7. Bb3 {Retreats to the diagonal towards f7.} d6 {Defends e5.}
+8. c3 {Prepares d4 and gives the bishop a home on c2.} O-O {Black's king goes to safety.}
+9. h3 {Stops ...Bg4 before playing d4.} Na5 {Chases the bishop.}
+10. Bc2 {The bishop uses the square c3 made.} c5 {Black takes space and controls d4.}
+11. d4 {White builds the full centre.} Qc7 {Defends e5.}
+12. Nbd2 {The knight starts towards f1 or b3.} cxd4 {Black opens the c-file.}
+13. cxd4 {White keeps pawns on d4 and e4.} Nc6 {Returns to attack d4.}
+14. Nb3 {Adds a defender to d4.} a5 {Threatens ...a4 to push the knight away.}
+15. Be3 {Develops and defends d4 again.} a4 {Hits the knight.}
+16. Nbd2 {White's plan: the centre is your strength. Put a rook on c1, either hold d4 or push d5, then reroute the knight through f1 to g3 for the kingside.}

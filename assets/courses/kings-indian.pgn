@@ -1,11 +1,17 @@
-1. d4 Nf6 {Stop e4 for now.}
-2. c4 g6 {Prepare to fianchetto.}
-3. Nc3 Bg7 {The bishop aims at the centre.}
-4. e4 d6 {Hold back e5 and prepare your own break.}
+1. d4 {White takes the centre.} Nf6 {Stops e4 for now.}
+2. c4 {White takes queenside space.} g6 {Prepares to fianchetto.}
+3. Nc3 {White prepares e4.} Bg7 {The bishop aims at the centre.}
+4. e4 {White builds a big centre.} d6 {Holds back e5 and prepares your own break.}
 5. Nf3 (
-   5. f3 {[name: Saemisch Variation]} O-O 6. Be3 c5 {Strike at d4.} )
- ( 5. f4 {[name: Four Pawns Attack]} O-O 6. Nf3 c5 {Hit the big centre.} )
-O-O {[name: Classical Variation] King to safety.}
-6. Be2 e5 {Your main central break.}
-7. O-O Nc6 {Pressure d4.}
-8. d5 Ne7 {The centre closes, so attack on the kingside.}
+   5. f3 {[name: Saemisch Variation] White builds a wall around e4.} O-O {Your king goes to safety.} 6. Be3 {White supports d4.} c5 {Strikes at d4.} 7. dxc5 {White takes the pawn.} dxc5 {Recapture.} 8. Qxd8 {White trades queens.} Rxd8 {Your rook takes the open file.} 9. Bxc5 {White wins a pawn.} Nc6 {You get fast development in return for it.} 10. Ba3 {White's bishop steps back.} a5 {Stops b4.} 11. Rd1 {White contests the file.} Be6 {Attacks c4.} 12. Nd5 {White blocks the attack with a knight.} Bxd5 {Remove it.} 13. cxd5 {White recaptures.} Nb4 {Black's plan: the knight attacks d5 and a2. Use your lead in development to win the pawn back, with rooks on the open files.} )
+ ( 5. f4 {[name: Four Pawns Attack] White grabs as much centre as possible.} O-O {Your king goes to safety.} 6. Nf3 {White develops.} c5 {Hits the big centre.} )
+{White develops and controls e5.} O-O {[name: Classical Variation] Your king goes to safety.}
+6. Be2 {White prepares to castle.} e5 {Your main central break.}
+7. O-O {White castles.} Nc6 {Pressures d4.}
+8. d5 {White closes the centre.} Ne7 {With the centre closed, you will attack on the kingside.}
+9. Ne1 {The knight heads for d3 to support c5.} Nd7 {Makes way for the f-pawn.}
+10. Be3 {White prepares c5.} f5 {Your attack begins.}
+11. f3 {White supports e4.} f4 {Gains space and locks the kingside.}
+12. Bf2 {The bishop steps back.} g5 {The pawns roll forward.}
+13. Nd3 {White gets ready for c5.} Nf6 {The knight returns to support ...g4.}
+14. c5 {White attacks on the queenside.} Ng6 {Black's plan: bring the h-pawn up, break with ...g4, and move the f8 rook and g7 bishop to cover c7. White is faster on the queenside, but your attack aims at the king.}

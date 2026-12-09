@@ -148,7 +148,10 @@ void main() {
 
     await move('e2', 'e4');
     await move('g1', 'f3');
-    expect(find.text('Line complete with no mistakes.'), findsOneWidget);
+    expect(
+      find.textContaining('Line complete with no mistakes.'),
+      findsOneWidget,
+    );
     expect(prefs.getString('stats'), contains('"xp":10'));
     await tester.tap(find.text('Time'));
     await tester.pump();

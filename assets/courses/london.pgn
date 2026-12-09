@@ -1,12 +1,20 @@
-1. d4 {Claim the centre.} d5
-  ( 1... Nf6 {[name: King's Indian setup]} 2. Bf4 {Same bishop, same idea.} g6 3. e3 {Open the f1 bishop.} Bg7 4. Nf3 {Develop.} O-O 5. Be2 {Prepare to castle.} d6 6. h3 {Give your f4 bishop a retreat on h2.} )
-2. Bf4 {Get the bishop out before e3.} Nf6
-  ( 2... c5 {[name: Early c5]} 3. e3 {Support d4.} Nc6 4. c3 {Complete the pawn triangle.} Qb6 5. Qb3 {Defend b2 and offer a queen trade.} c4 6. Qc2 {Keep the queens on and watch the b1-h7 diagonal.} g6 7. Nd2 {Develop and prepare Ngf3.} )
-  ( 2... Bf5 {[name: Mirrored bishop]} 3. e3 {Open lines.} e6 4. c4 {With Black's bishop gone from the queenside, hit d5 and b7.} Nf6 5. Nc3 {Add pressure on d5.} )
-3. e3 {Support d4 and free the f1 bishop.} c5
-  ( 3... e6 {[name: Classical e6]} 4. Nf3 {Develop.} Bd6 5. Bg3 {Keep the bishop. If Black takes, hxg3 opens your h-file.} O-O 6. Bd3 {Aim at h7.} c5 7. c3 {Keep d4 firm.} )
-4. c3 {[name: Main setup] Complete the pawn triangle.} Nc6
-5. Nd2 {This knight keeps the c-pawn free.} e6
-6. Ngf3 {Control e5.} Bd6
-7. Bg3 {Avoid giving up your good bishop on your own terms.} O-O
-8. Bd3 {Your pieces point at the kingside.}
+1. d4 {White claims the centre. The queen already protects this pawn.} d5 {Black takes an equal share and stops e4.}
+  ( 1... Nf6 {[name: King's Indian setup] Black develops first and keeps the centre pawns back.} 2. Bf4 {Same bishop, same idea.} g6 {Black prepares to put the bishop on g7.} 3. e3 {Opens the f1 bishop.} Bg7 {The bishop takes the long diagonal.} 4. Nf3 {Develops.} O-O {Black's king goes to safety.} 5. Be2 {Prepares to castle.} d6 {Black prepares ...e5.} 6. h3 {Gives the f4 bishop a retreat on h2.} )
+2. Bf4 {The London bishop gets out before e3 shuts the door.} Nf6 {Develops and watches e4.}
+  ( 2... c5 {[name: Early c5] Black strikes at d4 at once.} 3. e3 {Supports d4.} Nc6 {Adds pressure on d4.} 4. c3 {Completes the pawn triangle.} Qb6 {Attacks b2, which the bishop has left.} 5. Qb3 {Defends b2 and offers a queen trade.} c4 {Chases the queen and takes queenside space.} 6. Qc2 {Keeps the queens on and eyes the b1-h7 diagonal.} g6 {Blocks that diagonal, but spends time.} 7. Nd2 {Develops and prepares e4.} Bg7 {Black develops.} 8. e4 {The break: it hits d5 and opens lines before Black has castled.} dxe4 {Black takes.} 9. Nxc4 {Instead of recapturing at once, the knight takes c4 and attacks the queen.} Qd8 {The queen has to go back.} 10. Qxe4 {Now White is a pawn ahead.} Nf6 {Develops while attacking the queen.} 11. Qd3 {Steps back to a safe square.} O-O {Black's king goes to safety.} 12. Nf3 {Develops and covers e5.} Nh5 {Attacks the f4 bishop.} 13. Bd2 {Saves the bishop.} Qc7 {White's plan: you are a pawn up. Finish with Be2 and castle, keep d4 well defended, put a rook on the e-file and trade pieces towards an endgame.} )
+  ( 2... Bf5 {[name: Mirrored bishop] Black copies the idea.} 3. e3 {Opens lines.} e6 {Black supports d5.} 4. c4 {Black's bishop has left the queenside, so hit d5 and b7.} Nf6 {Develops and guards d5.} 5. Nc3 {Adds pressure on d5.} )
+3. e3 {Supports d4 and frees the f1 bishop.} c5 {Black attacks d4 from the side.}
+  ( 3... e6 {[name: Classical e6] Black keeps a solid structure and opens the f8 bishop.} 4. Nf3 {Develops and covers e5.} Bd6 {Offers to trade bishops.} 5. Bg3 {Keeps the bishop. If Black takes, hxg3 opens your h-file.} O-O {Black's king goes to safety.} 6. Bd3 {Aims at h7.} c5 {Hits d4.} 7. c3 {Keeps d4 firm.} Nc6 {Develops with more pressure on d4.} 8. Nbd2 {Develops and keeps both Ne5 and e4 in mind.} Qe7 {The queen leaves the back rank and supports a later ...e5.} 9. Ne5 {The knight takes the central outpost.} Nd7 {Black challenges it.} 10. Nxd7 {White trades.} Bxd7 {The c8 bishop gets developed by recapturing.} 11. Bxd6 {Trades the dark-squared bishops.} Qxd6 {Black recaptures.} 12. dxc5 {Takes the c-pawn, so the queen must spend a move recapturing.} Qxc5 {Material is level again.} 13. O-O {White's plan: the position is balanced. Prepare e4 to open lines for your bishop and knight, and keep an eye on h7.} )
+4. c3 {[name: Main setup] Completes the pawn triangle, so ...cxd4 can be met by exd4.} Nc6 {More pressure on d4.}
+5. Nd2 {The pawn is on c3, so this knight uses d2; from here it covers e4.} e6 {Supports d5 and opens the f8 bishop.}
+6. Ngf3 {Adds control of e5 and d4.} Bd6 {Black challenges the London bishop.}
+7. Bg3 {Keeps the bishop. If Black takes it, hxg3 opens your h-file.} O-O {Black's king goes to safety.}
+8. Bd3 {The bishops and knights point towards the kingside.} b6 {Prepares to put the c8 bishop on b7.}
+9. Ne5 {The knight takes the central outpost.} Bb7 {Develops and supports d5.}
+10. Qf3 {The queen leans towards the kingside and frees d1 for a rook.} Rc8 {The rook takes the file that may open.}
+11. O-O {The king goes to safety.} Ne7 {Black moves the knight towards the kingside.}
+12. Rfd1 {Strengthens the d-file behind the centre.} Qc7 {Queen and bishop now both attack e5.}
+13. Bf4 {A second defender for the e5 knight.} Ng6 {Attacks both e5 and f4.}
+14. Nxg6 {Trades before the knight is driven back.} hxg6 {Recapturing opens the h-file.}
+15. Bxd6 {White trades the bishop on good terms.} Qxd6 {Black recaptures.}
+16. Qh3 {The queen takes the open h-file. White's plan: the centre is solid, so keep d4 supported, bring the d2 knight to f3 and watch for Black's ...e5 break.}

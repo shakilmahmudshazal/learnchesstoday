@@ -1,12 +1,21 @@
-1. e4 c6 {Prepare ...d5.}
-2. d4 d5 {Challenge the centre at once.}
-3. e5 {[name: Advance Variation]} (
-    3. Nc3 {[name: Classical Variation]} dxe4 {Trade and free your game.} 4. Nxe4 Bf5 {Develop with tempo on the knight.} 5. Ng3 Bg6 {Stay on the good diagonal.} 6. h4 h6 {Give the bishop a square on h7.} 7. Nf3 Nd7 {Stop Ne5 and develop.} )
-  ( 3. exd5 {[name: Exchange Variation]} cxd5 {Recapture towards the centre.} 4. Bd3 (
-        4. c4 {[name: Panov Attack]} Nf6 {Develop and defend d5.} 5. Nc3 e6 {Make the centre solid.} 6. Nf3 Be7 {Get ready to castle.} )
-      Nc6 {Pressure d4.} 5. c3 Nf6 {Develop.} 6. Bf4 Bg4 {Get the bishop out before playing ...e6.} )
-  ( 3. Nd2 {[name: Nd2 line]} dxe4 {Same plan as against Nc3.} 4. Nxe4 Bf5 {Develop with tempo.} 5. Ng3 Bg6 {Keep the bishop.} 6. Nf3 Nd7 {Control e5.} )
-  ( 3. f3 {[name: Fantasy Variation]} e6 {Stay solid and do not open the game for White.} 4. Nc3 Bb4 {Pin the knight that guards e4.} )
-Bf5 {The bishop gets out before ...e6.}
-4. Nf3 e6 {Support d5.}
-5. Be2 c5 {Attack the base of White's pawn chain.}
+1. e4 {White takes the centre.} c6 {Black prepares ...d5, with a pawn ready to recapture there.}
+2. d4 {White builds a two-pawn centre.} d5 {Black challenges it at once.}
+3. e5 {[name: Advance Variation] White pushes on and gains space.} (
+    3. Nc3 {[name: Classical Variation] White defends e4.} dxe4 {Black trades and frees the game.} 4. Nxe4 {White recaptures.} Bf5 {Develops while attacking the knight.} 5. Ng3 {Retreats and attacks the bishop.} Bg6 {Stays on the good diagonal.} 6. h4 {Threatens h5 to trap the bishop.} h6 {Gives the bishop a retreat on h7.} 7. Nf3 {White develops.} Nd7 {Stops Ne5 and develops.} 8. h5 {Gains space and pushes the bishop back.} Bh7 {The bishop uses the square you made.} 9. Bd3 {White offers to trade light-squared bishops.} Bxd3 {Accept: White's bishop was the more active one.} 10. Qxd3 {White recaptures.} e6 {Solid, and opens the f8 bishop.} 11. Bd2 {White prepares to castle long.} Ngf6 {Develops the last knight.} 12. O-O-O {White castles long.} Be7 {Gets ready to castle.} 13. Kb1 {White tucks the king away.} O-O {Black's plan: your pawns have no weaknesses. Break with ...c5, put a rook on the c-file and play against White's king on the queenside.} )
+  ( 3. exd5 {[name: Exchange Variation] White releases the tension.} cxd5 {Recaptures towards the centre and opens the c-file.} 4. Bd3 (
+        4. c4 {[name: Panov Attack] White attacks d5.} Nf6 {Develops and defends d5.} 5. Nc3 {More pressure on d5.} e6 {Makes the centre solid.} 6. Nf3 {White develops.} Be7 {Gets ready to castle.} )
+      {Stops ...Bf5 and eyes h7.} Nc6 {Pressures d4.} 5. c3 {White supports d4.} Nf6 {Develops.} 6. Bf4 {White brings out the bishop.} Bg4 {Gets the bishop out before ...e6, attacking the queen.} 7. Qb3 {The queen steps out and attacks b7 and d5.} Qd7 {Defends both.} 8. Nd2 {White develops.} e6 {Secures d5 and opens the f8 bishop.} 9. Ngf3 {White develops the other knight.} Bxf3 {Trades before the bishop can be driven away.} 10. Nxf3 {White recaptures.} Bd6 {Challenges the active f4 bishop.} 11. Bxd6 {White trades.} Qxd6 {The queen recaptures on a good square.} 12. O-O {White castles.} O-O {Black's plan: advance ...b5 and ...b4 with rooks behind to weaken c3, and keep an eye on the e4 square for a knight.} )
+  ( 3. Nd2 {[name: Nd2 line] White defends e4 with the other knight.} dxe4 {Same plan as against Nc3.} 4. Nxe4 {White recaptures.} Bf5 {Develops while attacking the knight.} 5. Ng3 {Retreats and attacks the bishop.} Bg6 {Keeps the bishop.} 6. Nf3 {White develops.} Nd7 {Controls e5.} )
+  ( 3. f3 {[name: Fantasy Variation] White props up e4.} e6 {Stay solid and do not open the game for White.} 4. Nc3 {White adds a defender to e4.} Bb4 {Pins the knight that guards e4.} )
+Bf5 {The bishop gets out before ...e6 shuts it in.}
+4. Nf3 {White develops and covers d4.} e6 {Supports d5 and opens the f8 bishop.}
+5. Be2 {Quiet development before castling.} c5 {Attacks d4, the base of White's pawn chain.}
+6. Be3 {White defends d4.} cxd4 {Trades to open squares for your knights.}
+7. Nxd4 {White recaptures with a knight.} Ne7 {The knight comes through e7, keeping the way clear for the other knight.}
+8. O-O {White castles.} Nbc6 {Develops with pressure on d4 and e5.}
+9. Bb5 {White pins the c6 knight to the king.} a6 {Asks the bishop to decide.}
+10. Bxc6+ {White trades with check.} Nxc6 {Recapture with the other knight.}
+11. Nxf5 {White removes your good bishop.} exf5 {The new f5 pawn controls e4.}
+12. c3 {White keeps your d-pawn from advancing to d4.} Be7 {Develops, ready to castle.}
+13. f4 {White props up e5.} O-O {The king goes to safety.}
+14. Nd2 {Black's plan: d5 is solid and your knight is well placed. Break with ...f6 against e5, put rooks on the open files and advance on the queenside with ...b5.}

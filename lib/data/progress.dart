@@ -3,6 +3,7 @@ import 'dart:math' as math;
 
 import '../chess/course.dart';
 import '../training/scheduler.dart' as scheduler;
+import 'former_lines.dart';
 
 class LineProgress {
   const LineProgress({
@@ -69,7 +70,19 @@ class CourseProgress {
   final int bestDrill;
   final int bestArena;
 
-  LineProgress line(String id) => lines[id] ?? const LineProgress();
+  LineProgress line(String id) =>
+      lines[id] ?? lines[formerLineIds[id]] ?? const LineProgress();
+
+  /// For a line learned before it was made longer: the first move the learner
+  /// has not seen yet. Null once the line has been trained at its new length.
+  int? newFrom(String id) {
+    final former = formerLineIds[id];
+    if (lines.containsKey(id) || !(lines[former]?.learned ?? false)) {
+      return null;
+    }
+    return former!.split(' ').length;
+  }
+
   int learnedCount(Iterable<CourseLine> of) =>
       of.where((l) => line(l.id).learned).length;
 

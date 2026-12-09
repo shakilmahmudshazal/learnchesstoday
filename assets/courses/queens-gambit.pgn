@@ -1,9 +1,16 @@
-1. d4 {Claim the centre.} d5
-2. c4 {Offer a wing pawn to attack d5.} e6
- ( 2... c6 {[name: Slav Defence]} 3. Nf3 {Develop.} Nf6 4. Nc3 {Add pressure.} dxc4 5. a4 {Stop ...b5 holding the pawn.} Bf5 6. e3 {Win the pawn back.} e6 7. Bxc4 )
- ( 2... dxc4 {[name: Queen's Gambit Accepted]} 3. Nf3 {Stop ...e5.} Nf6 4. e3 {Prepare to recapture.} e6 5. Bxc4 {Pawn regained.} c5 6. O-O )
-3. Nc3 {[name: Queen's Gambit Declined] Pile up on d5.} Nf6
-4. Bg5 {Pin the defender of d5.} Be7
-5. e3 {Open the f1 bishop.} O-O
-6. Nf3 {Develop.} h6
-7. Bh4 {Keep the pin.}
+1. d4 {White claims the centre.} d5 {Black takes an equal share.}
+2. c4 {Offers a wing pawn to attack d5.} e6 {Defends d5 with a pawn.}
+ ( 2... c6 {[name: Slav Defence] Defends d5 and leaves the c8 bishop free.} 3. Nf3 {Develops.} Nf6 {Black develops.} 4. Nc3 {Adds pressure on d5.} dxc4 {Black takes, hoping to hold the pawn with ...b5.} 5. a4 {Stops ...b5.} Bf5 {The bishop develops outside the pawn chain.} 6. e3 {Prepares to win the pawn back.} e6 {Supports the centre and opens the f8 bishop.} 7. Bxc4 {Pawn regained.} Bb4 {Pins the c3 knight to fight for e4.} 8. O-O {Castling breaks the pin.} Nbd7 {Develops.} 9. Qe2 {Prepares e4.} Bg6 {The bishop steps back, still watching e4.} 10. e4 {White gets the big centre.} O-O {Black's king goes to safety.} 11. Bd3 {Defends e4.} Bh5 {Pins the f3 knight.} 12. e5 {Pushes the f6 knight away and takes space.} Nd5 {The knight takes a central square.} 13. Nxd5 {White trades.} cxd5 {Black recaptures.} 14. Qe3 {White's plan: the queen has left the pin. Use your kingside space, move the f3 knight to a more aggressive square and keep d4 solid.} )
+ ( 2... dxc4 {[name: Queen's Gambit Accepted] Black takes the pawn; keeping it is hard.} 3. Nf3 {Stops ...e5.} Nf6 {Develops.} 4. e3 {Prepares to recapture.} e6 {Black opens the f8 bishop.} 5. Bxc4 {Pawn regained.} c5 {Black hits d4.} 6. O-O {The king goes to safety.} a6 {Prepares ...b5.} 7. a4 {Stops ...b5.} Nc6 {Develops with pressure on d4.} 8. Qe2 {Makes room for a rook on d1.} cxd4 {Black opens the game.} 9. Rd1 {The rook lines up behind d4, facing Black's queen.} Be7 {Black develops.} 10. exd4 {White recaptures and has a lone pawn on d4.} O-O {Black's king goes to safety.} 11. Nc3 {Develops and watches d5.} Nd5 {The knight blocks the d4 pawn.} 12. Bd3 {Aims at h7.} Ncb4 {Attacks the bishop.} 13. Bb1 {White's plan: the bishop stays on the h7 diagonal. Put the queen in front of it, bring a knight to e5 and use the space your d4 pawn gives to attack.} )
+3. Nc3 {[name: Queen's Gambit Declined] Piles up on d5.} Nf6 {Black defends d5.}
+4. Bg5 {Pins a defender of d5.} Be7 {Breaks the pin.}
+5. e3 {Opens the f1 bishop.} O-O {Black's king goes to safety.}
+6. Nf3 {Develops.} h6 {Asks the bishop to decide.}
+7. Bh4 {Keeps the pin.} b6 {Prepares to develop the c8 bishop.}
+8. cxd5 {Trades while Black's queenside is still unfinished.} Nxd5 {Black recaptures with the knight.}
+9. Bxe7 {White trades bishops.} Qxe7 {The queen recaptures.}
+10. Nxd5 {White trades knights.} exd5 {Black now has a pawn on d5 and a half-open e-file.}
+11. Rc1 {Takes the c-file.} Be6 {Supports d5.}
+12. Qa4 {The queen puts pressure on the queenside.} c5 {Black strikes back.}
+13. Qa3 {Pins the c5 pawn against the queen on e7.} Rc8 {Supports c5.}
+14. Be2 {White's plan: castle, bring a rook to d1 and keep pressing c5 and d5. Take on c5 only when it leaves Black's pawns weak.}

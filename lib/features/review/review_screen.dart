@@ -66,6 +66,10 @@ class _QueueState extends ConsumerState<_Queue> {
     line: _queue[_index].line,
     userIsWhite: _queue[_index].white,
     mode: TrainingMode.practice,
+    newFrom: ref
+        .read(userDataProvider)
+        .course(_queue[_index].course.id)
+        .newFrom(_queue[_index].line.id),
   );
 
   @override

@@ -14,6 +14,7 @@ class TrainingSession {
     required this.mode,
     int startPly = 0,
     int? endPly,
+    this.newFrom,
   }) : endPly = endPly ?? line.moves.length {
     while (ply < startPly) {
       _advance();
@@ -24,6 +25,9 @@ class TrainingSession {
   final bool userIsWhite;
   final TrainingMode mode;
   final int endPly;
+
+  /// Moves from this ply on are new to the learner, so they are shown.
+  final int? newFrom;
 
   final Position _position = Position();
   final List<MoveSquares> _played = [];
@@ -40,6 +44,10 @@ class TrainingSession {
   MoveStep? get expected => ply >= line.moves.length ? null : line.moves[ply];
   bool get hintsAllowed => mode == TrainingMode.practice;
 
+  /// Whether the next move is shown rather than asked for.
+  bool get guided =>
+      mode == TrainingMode.learn || (newFrom != null && ply >= newFrom!);
+
   /// Drill and puzzles allow a single attempt.
   bool get strict => mode == TrainingMode.drill || mode == TrainingMode.puzzle;
 
@@ -53,13 +61,11 @@ class TrainingSession {
     return (p, last);
   }
 
-  /// The move to point at: while learning, after two hints in practice, or to
-  /// show the answer after a failed attempt.
+  /// The move to point at: while learning or meeting a new move, after two
+  /// hints in practice, or to show the answer after a failed attempt.
   MoveSquares? get arrow {
     final show =
-        failed ||
-        (isUserTurn &&
-            (mode == TrainingMode.learn || (hintsAllowed && hintLevel >= 2)));
+        failed || (isUserTurn && (guided || (hintsAllowed && hintLevel >= 2)));
     return show && expected != null
         ? _position.squaresFor(expected!.san)
         : null;

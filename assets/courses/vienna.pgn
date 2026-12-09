@@ -1,9 +1,14 @@
-1. e4 {Take the centre.} e5
-2. Nc3 {Defend e4 and keep the f-pawn free.} Nf6
- ( 2... Nc6 {[name: Nc6 line]} 3. Bc4 {Eye f7.} Nf6 4. d3 {Solid support.} Bc5 5. f4 {Strike on the kingside.} d6 6. Nf3 {Develop.} )
- ( 2... Bc5 {[name: Bc5 line]} 3. Nf3 {Develop and prepare to castle.} d6 4. d4 {Gain time on the bishop.} exd4 5. Nxd4 )
-3. f4 {[name: Vienna Gambit] Challenge e5 at once.} d5
-4. fxe5 {Take the pawn.} Nxe4
-5. Nf3 {Stop ...Qh4+ and develop.} Be7
-6. d4 {Build a broad centre.} O-O
-7. Bd3 {Challenge the strong knight.}
+1. e4 {White takes the centre.} e5 {Black takes an equal share.}
+2. Nc3 {Defends e4 and keeps the f-pawn free to advance.} Nf6 {Attacks e4.}
+ ( 2... Nc6 {[name: Nc6 line] Black develops and guards e5.} 3. Bc4 {Eyes f7.} Nf6 {Attacks e4.} 4. d3 {Solid support.} Bc5 {Black aims at f2.} 5. f4 {Strikes on the kingside.} d6 {Holds e5.} 6. Nf3 {Develops.} a6 {Makes room for the bishop on a7 and prepares ...b5.} 7. f5 {Gains space and shuts in the c8 bishop.} h6 {Keeps White's pieces off g5.} 8. Qe2 {Prepares Be3 and keeps castling long possible.} b5 {Chases the bishop.} 9. Bb3 {Steps back, still aiming at f7.} Bb7 {Black develops.} 10. Nd5 {The knight jumps to the strong central square.} Na5 {Goes after the b3 bishop.} 11. Nxf6+ {Trades a pair of knights with check.} Qxf6 {The queen recaptures.} 12. Be3 {Offers to trade Black's active bishop.} Nxb3 {Black takes your bishop.} 13. axb3 {White's plan: the recapture opens the a-file. Trade on c5, castle, and use the space from your f5 pawn to advance on the kingside.} )
+ ( 2... Bc5 {[name: Bc5 line] Black aims at f2.} 3. Nf3 {Develops and prepares to castle.} d6 {Defends e5.} 4. d4 {Gains time on the bishop.} exd4 {Black takes.} 5. Nxd4 {Recaptures in the centre.} )
+3. f4 {[name: Vienna Gambit] Challenges e5 at once.} d5 {The best reply: Black counterattacks in the centre.}
+4. fxe5 {Takes the pawn.} Nxe4 {Black takes one back with an active knight.}
+5. Nf3 {Develops and stops ...Qh4+.} Be7 {Black develops.}
+6. d4 {Builds a broad centre.} O-O {Black's king goes to safety.}
+7. Bd3 {Challenges the strong knight.} f5 {Black supports the knight with a pawn.}
+8. exf6 {Captures en passant and opens the f-file.} Bxf6 {Recaptures, pressing on d4.}
+9. O-O {Castles, putting the rook on the open f-file.} Nc6 {Attacks d4.}
+10. Nxe4 {Removes the central knight.} dxe4 {Black recaptures.}
+11. Bxe4 {Takes the e4 pawn.} Nxd4 {Black takes the d4 pawn in return.}
+12. Ng5 {White's plan: the rook on f1 now bears on the f6 bishop and the knight eyes h7 and f7. Look for Qh5 against the king; if Black takes on g5, recapturing with the bishop attacks the queen.}

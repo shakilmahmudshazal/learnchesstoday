@@ -154,6 +154,7 @@ class _TrainerState extends ConsumerState<_Trainer> {
       mode: mode.training,
       startPly: startPly,
       endPly: endPly,
+      newFrom: progress.newFrom(chosen.id),
     );
   }
 

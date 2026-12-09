@@ -1,7 +1,14 @@
-1. e4 {Take the centre.} e5 2. Nf3 {Attack e5.} Nc6
-3. d4 {Open the centre immediately.} exd4
-4. Nxd4 {Recapture with a centralised knight.} Nf6
- ( 4... Bc5 {[name: Classical, Bc5]} 5. Be3 {Defend the knight and develop.} Qf6 6. c3 {Support d4.} Nge7 7. Bc4 {Develop towards f7.} )
- ( 4... Qh4 {[name: Steinitz Qh4]} 5. Nc3 {Give up nothing important and develop.} Bb4 6. Be2 {Block and prepare to castle.} )
-5. Nxc6 {[name: Mieses Variation] Damage Black's pawns.} bxc6
-6. e5 {Gain space and chase the knight.} Qe7 7. Qe2 {Defend e5.} Nd5 8. c4 {Kick the knight again.}
+1. e4 {White takes the centre.} e5 {Black takes an equal share.} 2. Nf3 {Develops and attacks e5.} Nc6 {Defends e5.}
+3. d4 {Opens the centre immediately.} exd4 {Black takes.}
+4. Nxd4 {Recaptures with a centralised knight.} Nf6 {Attacks e4.}
+ ( 4... Bc5 {[name: Classical, Bc5] Black develops with a hit on d4.} 5. Be3 {Defends the knight and develops.} Qf6 {More pressure on d4.} 6. c3 {Supports d4.} Nge7 {Develops without blocking the queen.} 7. Bc4 {Develops towards f7.} Ne5 {Attacks the bishop.} 8. Be2 {Steps back.} Qg6 {Attacks e4 and g2.} 9. O-O {Castling protects g2. If Black grabs e4, you get quick development for it.} d6 {Black declines and supports the knight.} 10. f3 {Defends e4.} O-O {Black's king goes to safety.} 11. Nd2 {Develops.} d5 {Black strikes at the centre.} 12. Bf4 {Attacks the e5 knight. White's plan: keep your central knight, press on e5, and trade pieces if Black's queen becomes active.} )
+ ( 4... Qh4 {[name: Steinitz Qh4] The queen comes out early to attack e4.} 5. Nc3 {Develops; White has no need to panic.} Bb4 {Pins the knight that guards e4.} 6. Be2 {Develops and prepares to castle.} )
+5. Nxc6 {[name: Mieses Variation] Trades to damage Black's pawns.} bxc6 {Black recaptures towards the centre.}
+6. e5 {Gains space and chases the knight.} Qe7 {Pins the e5 pawn to the king.}
+7. Qe2 {Breaks the pin and defends e5.} Nd5 {The knight moves to the centre.}
+8. c4 {Kicks the knight again.} Ba6 {Pins the c4 pawn to the queen.}
+9. b3 {Supports c4.} O-O-O {Black's king leaves the centre.}
+10. g3 {Prepares to put the bishop on g2.} Re8 {Attacks e5.}
+11. Bb2 {Defends e5 along the long diagonal.} f6 {Attacks e5 again.}
+12. Bg2 {Develops, aiming at the d5 knight and beyond.} fxe5 {Black takes the pawn for now.}
+13. O-O {White's plan: the extra pawn leaves Black's pieces tangled. Move the queen to free the c4 pawn, then attack the d5 knight and the e5 pawn with a rook on e1 and the knight developed.}
